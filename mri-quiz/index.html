@@ -114,6 +114,17 @@ section{display:flex;flex-direction:column;gap:12px}
 .fix{display:flex;flex-wrap:wrap;gap:8px}
 .flag-form{display:flex;flex-direction:column;gap:8px}
 #flag-note{font:1rem var(--font-body);color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;resize:vertical}
+#confetti-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.celebrate-msg{font:700 1.05rem var(--font-display);color:var(--good);margin:0}
+/* Topic buttons: the fill is how much of the topic you've seen; its color is how much of that you got right. */
+.topic-chip{--seen:0%;--tone:var(--line);display:inline-flex;align-items:baseline;gap:7px;color:var(--ink);border-color:var(--tone);
+  background:linear-gradient(to right,color-mix(in srgb,var(--tone) 34%,var(--surface)) var(--seen),var(--surface) var(--seen))}
+.topic-chip.lo{--tone:var(--bad)} .topic-chip.mid{--tone:var(--warn)} .topic-chip.hi{--tone:var(--good)}
+.topic-chip small{font:500 .72rem var(--font-mono);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip.topic-chip[aria-pressed="true"]{color:var(--ink);border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent);
+  background:linear-gradient(to right,color-mix(in srgb,var(--tone) 34%,var(--surface)) var(--seen),var(--surface) var(--seen))}
+.chip.topic-chip[aria-pressed="true"]::before{content:"✓";font-weight:700;color:var(--accent)}
+.topic-key{margin:-4px 0 0;font-size:.8rem;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -167,9 +178,11 @@ section{display:flex;flex-direction:column;gap:12px}
       <div class="row" id="chapters"></div>
       <div class="label">Topics</div>
       <div class="row" id="topics"></div>
+      <p class="topic-key">Fill shows how much you've seen. Color shows how many of those you got right on your latest try: red under 70%, amber 70–84%, green 85% or more.</p>
       <div class="label">Which questions</div>
       <div class="row" id="modes">
         <button class="chip" data-mode="smart" aria-pressed="true" id="smart-chip">Smart mix (missed &amp; new first)</button>
+        <button class="chip" data-mode="smart-new" aria-pressed="false" id="smart-new-chip">Smart mix, new only</button>
         <button class="chip" data-mode="new" aria-pressed="false">Only new (never answered)</button>
         <button class="chip" data-mode="missed" aria-pressed="false">Only ones I've missed</button>
         <button class="chip" data-mode="all" aria-pressed="false">Everything, shuffled</button>
@@ -242,6 +255,7 @@ section{display:flex;flex-direction:column;gap:12px}
     <div class="card">
       <div class="label">Round finished</div>
       <div class="big" id="score"></div>
+      <p class="celebrate-msg" id="celebrate-msg" role="status" hidden></p>
       <div class="topics" id="round-topics"></div>
       <div id="missed-wrap">
         <h3>Review these</h3>
@@ -268,7 +282,7 @@ const whoEl = $('#who');
 // to Mer's title and name once boot() knows which mode it's in.
 let DEFAULT_WHO = 'Me';
 whoEl.value = store.get('quiz-who', DEFAULT_WHO);
-whoEl.addEventListener('change', () => { store.set('quiz-who', whoEl.value.trim() || DEFAULT_WHO); renderStats(); });
+whoEl.addEventListener('change', () => { store.set('quiz-who', whoEl.value.trim() || DEFAULT_WHO); renderPicker(); renderStats(); });
 const who = () => whoEl.value.trim() || DEFAULT_WHO;
 
 function shuffle(a){ a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]} return a }
@@ -467,15 +481,27 @@ function renderPicker(){
     }
   }
   const topics = [...new Set(inCourse.filter(q=>!sel.chapters.size||sel.chapters.has(q.chapter)).map(q=>q.topic))];
+  const lastAnswers = latest();
   const t = $('#topics'); t.innerHTML='';
   for (const name of topics){
-    const b = document.createElement('button'); b.className='chip'; b.textContent=name;
+    const b = document.createElement('button');
+    // Counted within the current course and chapters, using each question's latest answer.
+    const qs = inCourse.filter(q => q.topic===name && (!sel.chapters.size||sel.chapters.has(q.chapter)));
+    const seen = qs.filter(q => lastAnswers[q.id]), right = seen.filter(q => lastAnswers[q.id].correct).length;
+    const pct = seen.length ? Math.round(100*right/seen.length) : null;
+    b.className = 'chip topic-chip' + (pct===null ? '' : pct<70 ? ' lo' : pct<85 ? ' mid' : ' hi');
+    b.style.setProperty('--seen', (100*seen.length/qs.length) + '%');
+    const label = document.createElement('span'); label.textContent = name;
+    const nums = document.createElement('small'); nums.textContent = `${seen.length}/${qs.length}` + (pct===null ? '' : ` · ${pct}%`);
+    b.append(label, nums);
+    b.title = pct===null ? `${qs.length} questions, none seen yet` : `Seen ${seen.length} of ${qs.length}. ${right} right on your latest try (${pct}%).`;
+    b.setAttribute('aria-label', `${name}: ${b.title}`);
     b.setAttribute('aria-pressed', String(sel.topics.has(name)));
     b.onclick = () => { sel.topics.has(name)?sel.topics.delete(name):sel.topics.add(name); renderPicker(); };
     t.append(b);
   }
   const n = pool().length;
-  $('#pool-note').textContent = sel.mode==='new'
+  $('#pool-note').textContent = isNewMode()
     ? (n ? `${n} new ${n===1?'question':'questions'} you haven't answered yet` : 'No new questions here. You\'ve answered them all.')
     : `${n} questions match`;
   if (!sel.topics.size && n) $('#pool-note').textContent += sel.chapters.size ? ` (${sel.chapters.size} ${sel.chapters.size===1?'chapter':'chapters'}, all topics)` : ' (all topics)';
@@ -483,11 +509,12 @@ function renderPicker(){
 for (const b of document.querySelectorAll('#modes .chip')) b.onclick = () => { sel.mode=b.dataset.mode; document.querySelectorAll('#modes .chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); renderPicker(); };
 for (const b of document.querySelectorAll('#counts .chip')) b.onclick = () => { sel.n=+b.dataset.n; document.querySelectorAll('#counts .chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); };
 
+const isNewMode = () => sel.mode==='new' || sel.mode==='smart-new';
 function pool(){
   const last = latest();
   let p = BANK.filter(q => (sel.course==='all'||q.course===sel.course) && (!sel.chapters.size||sel.chapters.has(q.chapter)) && (!sel.topics.size||sel.topics.has(q.topic)));
   if (sel.mode==='missed') p = p.filter(q => last[q.id] && !last[q.id].correct);
-  if (sel.mode==='new') p = p.filter(q => !last[q.id]);   // never answered by this person, right or wrong
+  if (isNewMode()) p = p.filter(q => !last[q.id]);   // never answered by this person, right or wrong
   return p;
 }
 
@@ -495,12 +522,17 @@ function pool(){
 // falls back to missed-then-new ordering.
 let WEIGHTS = null;
 async function loadWeights(){
-  try { const w = await getJSON('weights/exam3.json' + (STATIC ? '?v=' + encodeURIComponent(CONFIG.version || '') : '')); WEIGHTS = w.weights; cacheSet('weights', w) }
-  catch { const w = await cacheGet('weights'); WEIGHTS = w ? w.weights : null }
-  if (WEIGHTS) $('#smart-chip').textContent = 'Smart mix (likely on Exam 3, missed & new first)';
+  // current.json is the upcoming exam; exam3.json is the fallback for copies built before it existed.
+  const bust = STATIC ? '?v=' + encodeURIComponent(CONFIG.version || '') : '';
+  let w = null;
+  for (const f of ['weights/current.json', 'weights/exam3.json']) { try { w = await getJSON(f + bust); break } catch {} }
+  if (w) cacheSet('weights', w); else w = await cacheGet('weights');
+  WEIGHTS = w ? w.weights : null;
+  const exam = w?.meta?.short || 'the exam';
+  if (WEIGHTS) { $('#smart-chip').textContent = `Smart mix (likely on ${exam}, missed & new first)`; $('#smart-new-chip').textContent = `Smart mix, new only (likely on ${exam} first)` }
 }
 function pickRound(p){
-  if (sel.mode==='smart'){
+  if (sel.mode==='smart' || sel.mode==='smart-new'){   // smart-new: pool() has already removed anything answered
     const last = latest();
     const counts = {}; for (const h of HISTORY) if (h.who===who() && h.correct) counts[h.qid]=(counts[h.qid]||0)+1;
     // How much they still need it: missed last time > never seen > right once > right twice or more.
@@ -542,7 +574,7 @@ function show(id){ for (const s of ['start','quiz','done']) $('#'+s).hidden = s!
 
 function startRound(qs){
   if (!qs.length) return;
-  round = { qs, i:0, results:[], session: Date.now().toString(36) };
+  round = { qs, i:0, results:[], session: Date.now().toString(36), who: who(), openTopics: unfinishedTopics(who()) };
   show('quiz'); renderQ();
 }
 $('#go').onclick = () => { const p = pickRound(pool()); if(!p.length){ $('#pool-note').textContent='Nothing to quiz with these settings.'; return } startRound(p) };
@@ -604,7 +636,9 @@ async function loadGlossary(){
     // All-caps abbreviations (IM, PE, TR) only match in capitals, so ordinary words never light up.
     const exact = e.cs || /^[A-Z0-9][A-Z0-9/\-]+$/.test(k);
     (exact ? cs : ci).push(k);
-    map.set(exact ? 'cs:' + k : k.toLowerCase(), e);
+    // An alias can belong to several entries (EPI: epinephrine vs echo planar imaging); keep them all.
+    const key = exact ? 'cs:' + k : k.toLowerCase();
+    map.set(key, [...(map.get(key) || []), e]);
   }
   const alt = list => list.sort((a, b) => b.length - a.length).map(esc).join('|');
   // Words may take a plural ending; abbreviations match exactly.
@@ -618,8 +652,10 @@ function glossaryFor(text, course){
   for (const [re, exact] of [[GLOSS.reCS, true], [GLOSS.re, false]]) {
     if (!re) continue; re.lastIndex = 0; let m;
     while ((m = re.exec(text))) {
-      const e = GLOSS.map.get(exact ? 'cs:' + m[1] : m[1].toLowerCase());
-      if (e && (!e.courses || e.courses.includes(course))) hits.push({ s: m.index, end: m.index + m[0].length, e });
+      // Prefer the entry scoped to this course, then one with no course list.
+      const list = GLOSS.map.get(exact ? 'cs:' + m[1] : m[1].toLowerCase()) || [];
+      const e = list.find(x => x.courses?.includes(course)) || list.find(x => !x.courses);
+      if (e) hits.push({ s: m.index, end: m.index + m[0].length, e });
     }
   }
   hits.sort((a, b) => a.s - b.s || (b.end - b.s) - (a.end - a.s));
@@ -774,13 +810,115 @@ $('#flag-send').onclick = async () => {
   fixMsg(STATIC ? 'Thanks. Your note is saved in this browser.' : 'Thanks. The report was saved for review.' + (sent ? '' : waitNote));
 };
 $('#next').onclick = () => { round.i++; round.i<round.qs.length ? renderQ() : finish() };
-$('#quit').onclick = () => round.results.length ? finish() : (show('start'), renderStats());
+$('#quit').onclick = () => round.results.length ? finish() : (show('start'), renderPicker(), renderStats());
 $('#fill').addEventListener('keydown', e => { if (e.key==='Enter' && !$('#submit').disabled && !answered) { e.preventDefault(); check() } });
 document.addEventListener('keydown', e => {
   if ($('#quiz').hidden || e.target.tagName==='INPUT') return;
   if (/^[1-9]$/.test(e.key) && !answered){ const b=$('#q-opts').children[+e.key-1]; if(b) toggle(+b.dataset.i) }
   if (e.key==='Enter'){ e.preventDefault(); if(!answered && !$('#submit').disabled) check(); else if(answered) $('#next').click() }
 });
+
+// ---------- celebrations ----------
+// Finishing every question in a round: confetti from the top and a ta-dah.
+// Answering the last unanswered question in a topic: the same, plus cannons from both bottom corners.
+function unfinishedTopics(person){
+  const answered = new Set(HISTORY.filter(h => h.who === person).map(h => h.qid)), open = new Set();
+  for (const q of BANK) if (!answered.has(q.id)) open.add(q.course + '\u0000' + q.topic);
+  return open;
+}
+function celebrate(){
+  const now = unfinishedTopics(round.who);
+  const done = [...round.openTopics].filter(k => !now.has(k)).map(k => k.split('\u0000'));
+  const fullRound = round.results.length === round.qs.length;
+  const msg = $('#celebrate-msg');
+  msg.hidden = !done.length;
+  msg.textContent = done.length ? 'Topic complete: ' + done.map(([c, t]) => c + ' · ' + t).join(', ') : '';
+  if (!fullRound && !done.length) return;
+  playTaDah();
+  Confetti.fall(done.length ? 240 : 160);
+  if (done.length) Confetti.cannons();
+}
+// A short brass-style "ta-DAH", synthesized so there's no audio file to load.
+let audioCtx = null;
+function playTaDah(){
+  try {
+    audioCtx ||= new (window.AudioContext || window.webkitAudioContext)();
+    audioCtx.resume?.();
+    const t0 = audioCtx.currentTime + 0.03, out = audioCtx.createGain(), filter = audioCtx.createBiquadFilter();
+    out.gain.value = 0.2; filter.type = 'lowpass'; filter.frequency.value = 2600;
+    filter.connect(out); out.connect(audioCtx.destination);
+    const chord = (freqs, start, len) => { for (const f of freqs) for (const [type, level, cents] of [['sawtooth', 0.11, -5], ['triangle', 0.16, 5]]) {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = type; o.frequency.value = f; o.detune.value = cents;
+      g.gain.setValueAtTime(0.0001, start);
+      g.gain.exponentialRampToValueAtTime(level, start + 0.025);
+      g.gain.setValueAtTime(level, start + Math.max(0.04, len * 0.45));
+      g.gain.exponentialRampToValueAtTime(0.0001, start + len);
+      o.connect(g); g.connect(filter); o.start(start); o.stop(start + len + 0.02);
+    } };
+    chord([392, 523.25, 659.25], t0, 0.13);                // ta
+    chord([523.25, 659.25, 783.99, 1046.5], t0 + 0.17, 1.25); // DAH
+  } catch {}
+}
+const Confetti = (() => {
+  const COLORS = ['#ff5a5f', '#ffb400', '#2ec4b6', '#3a86ff', '#8338ec', '#ff7ac6', '#7bd850'];
+  const GRAVITY = 900, MAX = 900;
+  let canvas, ctx, pieces = [], raf = 0, last = 0, timers = [];
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){
+    const d = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = innerWidth * d; canvas.height = innerHeight * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  function setup(){
+    if (canvas) return;
+    canvas = document.createElement('canvas'); canvas.id = 'confetti-canvas'; canvas.setAttribute('aria-hidden', 'true');
+    document.body.append(canvas); ctx = canvas.getContext('2d'); size();
+    addEventListener('resize', size);
+  }
+  function add(x, y, vx, vy, drag, delay = 0){
+    if (pieces.length >= MAX) return;
+    pieces.push({ x, y, vx, vy, drag, delay, w: rand(6, 11), h: rand(9, 16), color: COLORS[Math.random() * COLORS.length | 0],
+      spin: rand(0, 6.28), spinV: rand(-9, 9), flip: rand(0, 6.28), flipV: rand(5, 13), sway: rand(0, 6.28), round: Math.random() < 0.2 });
+  }
+  function frame(t){
+    const dt = Math.min((t - last) / 1000 || 0.016, 0.04); last = t;
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    for (const c of pieces) {
+      if (c.delay > 0) { c.delay -= dt; continue; }
+      c.vy += GRAVITY * c.drag * dt; c.vx *= Math.pow(0.35, dt); c.vy = Math.min(c.vy, 300);
+      c.sway += dt * 3; c.x += (c.vx + Math.sin(c.sway) * 35) * dt; c.y += c.vy * dt;
+      c.spin += c.spinV * dt; c.flip += c.flipV * dt;
+      ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.spin); ctx.scale(1, Math.cos(c.flip)); ctx.fillStyle = c.color;
+      if (c.round) { ctx.beginPath(); ctx.arc(0, 0, c.w / 2, 0, 6.29); ctx.fill() } else ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+      ctx.restore();
+    }
+    pieces = pieces.filter(c => c.y < innerHeight + 30);
+    if (pieces.length || timers.length) raf = requestAnimationFrame(frame);
+    else { raf = 0; ctx.clearRect(0, 0, innerWidth, innerHeight) }
+  }
+  function go(){ if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame) } }
+  function fall(n){
+    if (calm()) return; setup();
+    for (let i = 0; i < n; i++) add(rand(0, innerWidth), rand(-40, -10), rand(-40, 40), rand(70, 180), 0.32, rand(0, 2.2));
+    go();
+  }
+  function volley(){
+    const w = innerWidth, h = innerHeight, power = Math.max(760, h * 1.45), count = w < 600 ? 30 : 48;
+    for (const side of [-1, 1]) for (let i = 0; i < count; i++) {
+      const angle = rand(52, 78) * Math.PI / 180, v = power * rand(0.6, 1);   // up and inward from the corner
+      add(side < 0 ? 4 : w - 4, h + 4, -side * Math.cos(angle) * v, -Math.sin(angle) * v, 0.75);
+    }
+    // launches are fast, so let them exceed the falling speed cap until they arc over
+    go();
+  }
+  function cannons(){
+    if (calm()) return; setup();
+    [0, 380, 760].forEach(ms => { const id = setTimeout(() => { timers = timers.filter(x => x !== id); volley() }, ms); timers.push(id) });
+    go();
+  }
+  return { fall, cannons, count: () => pieces.length };
+})();
 
 function finish(){
   const r = round.results, right = r.filter(x=>x.correct).length;
@@ -792,6 +930,7 @@ function finish(){
   for (const x of miss){ const li=document.createElement('li'); li.textContent = x.q.q; ol.append(li) }
   round.missed = miss.map(x=>x.q);
   show('done');
+  celebrate();
 }
 $('#home').onclick = () => { show('start'); renderPicker(); renderStats() };
 $('#again').onclick = () => startRound(shuffle(round.missed));

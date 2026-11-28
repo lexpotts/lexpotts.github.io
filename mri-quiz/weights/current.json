@@ -1,0 +1,4750 @@
+{
+ "meta": {
+  "id": "physics-exam4",
+  "exam": "Physics Exam IV (Pulse Sequences)",
+  "short": "Physics Exam IV",
+  "date": "2026-12-08",
+  "bankPerLecture": {
+   "GRE, EPI & steady state": 38,
+   "Pulse Sequences part I": 15,
+   "Earlier physics": 9
+  },
+  "built": "2026-11-28T17:50:58.449Z",
+  "model": "see tools/exam-models/physics-exam4.js header"
+ },
+ "weights": {
+  "an-001": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Anatomy",
+   "why": [
+    "Anatomy is a different course, not on this exam"
+   ]
+  },
+  "an-002": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Anatomy",
+   "why": [
+    "Anatomy is a different course, not on this exam"
+   ]
+  },
+  "an-003": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Anatomy",
+   "why": [
+    "Anatomy is a different course, not on this exam"
+   ]
+  },
+  "an-004": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Anatomy",
+   "why": [
+    "Anatomy is a different course, not on this exam"
+   ]
+  },
+  "an-005": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Anatomy",
+   "why": [
+    "Anatomy is a different course, not on this exam"
+   ]
+  },
+  "an-006": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Anatomy",
+   "why": [
+    "Anatomy is a different course, not on this exam"
+   ]
+  },
+  "an-007": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Anatomy",
+   "why": [
+    "Anatomy is a different course, not on this exam"
+   ]
+  },
+  "an-008": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Anatomy",
+   "why": [
+    "Anatomy is a different course, not on this exam"
+   ]
+  },
+  "an-009": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Anatomy",
+   "why": [
+    "Anatomy is a different course, not on this exam"
+   ]
+  },
+  "an-010": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Anatomy",
+   "why": [
+    "Anatomy is a different course, not on this exam"
+   ]
+  },
+  "an-011": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Anatomy",
+   "why": [
+    "Anatomy is a different course, not on this exam"
+   ]
+  },
+  "an-012": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Anatomy",
+   "why": [
+    "Anatomy is a different course, not on this exam"
+   ]
+  },
+  "an-013": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Anatomy",
+   "why": [
+    "Anatomy is a different course, not on this exam"
+   ]
+  },
+  "an-014": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Anatomy",
+   "why": [
+    "Anatomy is a different course, not on this exam"
+   ]
+  },
+  "an-015": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Anatomy",
+   "why": [
+    "Anatomy is a different course, not on this exam"
+   ]
+  },
+  "an-016": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Anatomy",
+   "why": [
+    "Anatomy is a different course, not on this exam"
+   ]
+  },
+  "an-017": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Anatomy",
+   "why": [
+    "Anatomy is a different course, not on this exam"
+   ]
+  },
+  "an-018": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Anatomy",
+   "why": [
+    "Anatomy is a different course, not on this exam"
+   ]
+  },
+  "an-019": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Anatomy",
+   "why": [
+    "Anatomy is a different course, not on this exam"
+   ]
+  },
+  "an-020": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Anatomy",
+   "why": [
+    "Anatomy is a different course, not on this exam"
+   ]
+  },
+  "an-021": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Anatomy",
+   "why": [
+    "Anatomy is a different course, not on this exam"
+   ]
+  },
+  "an-022": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Anatomy",
+   "why": [
+    "Anatomy is a different course, not on this exam"
+   ]
+  },
+  "an-023": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Anatomy",
+   "why": [
+    "Anatomy is a different course, not on this exam"
+   ]
+  },
+  "an-024": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Anatomy",
+   "why": [
+    "Anatomy is a different course, not on this exam"
+   ]
+  },
+  "an-025": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Anatomy",
+   "why": [
+    "Anatomy is a different course, not on this exam"
+   ]
+  },
+  "an-026": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Anatomy",
+   "why": [
+    "Anatomy is a different course, not on this exam"
+   ]
+  },
+  "an-027": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Anatomy",
+   "why": [
+    "Anatomy is a different course, not on this exam"
+   ]
+  },
+  "an-028": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Anatomy",
+   "why": [
+    "Anatomy is a different course, not on this exam"
+   ]
+  },
+  "an-029": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Anatomy",
+   "why": [
+    "Anatomy is a different course, not on this exam"
+   ]
+  },
+  "an-030": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Anatomy",
+   "why": [
+    "Anatomy is a different course, not on this exam"
+   ]
+  },
+  "sf-001": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "MRI Safety",
+   "why": [
+    "MRI Safety is a different course, not on this exam"
+   ]
+  },
+  "sf-002": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "MRI Safety",
+   "why": [
+    "MRI Safety is a different course, not on this exam"
+   ]
+  },
+  "sf-003": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "MRI Safety",
+   "why": [
+    "MRI Safety is a different course, not on this exam"
+   ]
+  },
+  "sf-004": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "MRI Safety",
+   "why": [
+    "MRI Safety is a different course, not on this exam"
+   ]
+  },
+  "sf-005": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "MRI Safety",
+   "why": [
+    "MRI Safety is a different course, not on this exam"
+   ]
+  },
+  "sf-006": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "MRI Safety",
+   "why": [
+    "MRI Safety is a different course, not on this exam"
+   ]
+  },
+  "sf-007": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "MRI Safety",
+   "why": [
+    "MRI Safety is a different course, not on this exam"
+   ]
+  },
+  "sf-008": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "MRI Safety",
+   "why": [
+    "MRI Safety is a different course, not on this exam"
+   ]
+  },
+  "sf-009": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "MRI Safety",
+   "why": [
+    "MRI Safety is a different course, not on this exam"
+   ]
+  },
+  "sf-010": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "MRI Safety",
+   "why": [
+    "MRI Safety is a different course, not on this exam"
+   ]
+  },
+  "sf-011": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "MRI Safety",
+   "why": [
+    "MRI Safety is a different course, not on this exam"
+   ]
+  },
+  "sf-012": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "MRI Safety",
+   "why": [
+    "MRI Safety is a different course, not on this exam"
+   ]
+  },
+  "sf-013": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "MRI Safety",
+   "why": [
+    "MRI Safety is a different course, not on this exam"
+   ]
+  },
+  "sf-014": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "MRI Safety",
+   "why": [
+    "MRI Safety is a different course, not on this exam"
+   ]
+  },
+  "sf-015": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "MRI Safety",
+   "why": [
+    "MRI Safety is a different course, not on this exam"
+   ]
+  },
+  "pc-076": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-077": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-078": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-079": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-080": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-081": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-082": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-083": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-084": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-085": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-086": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-087": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-088": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-089": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-090": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-091": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-092": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-093": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-094": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-095": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-096": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-097": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-098": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-099": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-100": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-101": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-102": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-103": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-104": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-105": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-106": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-107": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-108": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-109": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-110": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-111": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-112": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-113": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-114": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-115": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-116": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-117": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-118": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-119": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-120": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-121": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-122": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-123": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-124": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-125": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-126": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-127": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-128": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-129": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-130": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-131": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-132": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-133": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-134": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-135": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-136": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-137": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-138": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-139": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-140": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-141": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-142": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-143": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-144": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-145": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-146": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-147": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-148": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-149": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-150": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-151": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-152": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-153": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-154": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-155": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-156": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-157": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-158": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-159": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-160": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-161": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-162": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-163": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-164": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-165": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-166": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-167": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-168": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-169": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-170": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-171": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-172": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-173": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-174": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-175": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-176": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-177": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-178": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-179": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-180": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-181": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-182": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-183": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-184": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-185": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-186": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-187": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-188": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-189": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-190": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-191": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-192": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-193": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-194": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-195": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-196": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-197": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-198": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-199": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-200": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-201": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-202": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-203": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-204": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-205": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-206": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-207": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-208": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-209": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-210": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-211": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-212": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-213": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-214": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-215": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-216": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-217": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-218": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-219": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-220": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-221": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-222": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-223": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-224": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-225": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-226": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-227": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-228": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-229": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-230": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-231": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-232": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-233": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-234": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-235": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-236": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-237": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-238": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-239": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-240": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-241": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-242": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-243": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-244": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-245": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-246": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-247": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-248": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-249": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-250": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-251": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-252": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-253": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-254": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-255": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-256": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-257": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-258": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-259": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-260": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-261": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-262": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-263": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-264": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-265": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-266": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-267": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-268": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-269": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-270": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-271": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-272": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-273": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-274": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-275": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-276": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-277": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-278": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-279": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-280": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-281": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-282": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-283": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-284": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-285": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-286": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-287": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-288": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-289": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-290": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-291": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-292": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-293": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-294": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-295": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-296": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-297": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-298": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-299": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-300": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-301": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-302": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-303": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-304": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-305": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-306": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-307": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-308": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-309": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-310": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-311": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-312": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-313": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-314": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-315": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-316": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-317": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-318": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-319": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-320": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-321": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-322": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-323": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-324": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-325": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-326": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-327": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-328": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-329": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-330": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-331": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-332": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-333": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-334": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-335": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-336": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-337": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-338": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-339": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-340": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-341": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-342": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-343": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-344": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-345": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-346": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-347": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-348": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-349": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-350": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-351": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-352": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-353": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-354": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-355": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-356": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-357": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-358": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-359": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-360": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-361": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-362": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-363": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-364": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-365": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-366": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-367": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-368": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-369": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-370": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-371": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-372": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-373": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-374": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-375": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-376": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-377": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-378": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-379": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-380": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-381": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-382": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-383": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-384": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-385": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-386": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-387": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-388": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-389": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-390": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-391": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-392": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-393": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-394": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-395": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-396": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-397": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-398": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-399": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-400": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-401": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-402": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-403": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-404": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-405": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-406": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-407": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-408": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-409": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-410": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-411": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-412": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-413": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-414": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-415": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-416": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-417": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-418": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-419": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-420": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-421": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-422": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-423": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-424": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-425": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-426": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-427": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-428": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-429": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-430": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-431": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-432": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-433": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-434": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-435": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-436": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-437": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-438": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-439": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-440": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-441": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-442": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-443": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-444": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-445": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-446": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-447": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-448": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-449": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-450": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-451": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-452": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-453": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-454": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-455": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-456": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-457": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-458": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-459": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-460": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-461": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-462": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-463": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-464": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-465": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-466": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-467": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-468": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-469": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-470": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-471": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-472": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-473": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-474": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-475": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-001": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-002": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-003": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-004": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-005": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-006": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-007": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-008": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-009": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-010": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-011": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-012": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-013": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-014": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-015": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-016": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-017": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-018": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-019": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-020": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-021": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-022": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-023": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-024": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-025": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-026": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-027": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-028": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-029": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-030": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-031": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-032": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-033": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-034": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-035": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-036": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-037": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-038": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-039": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-040": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-041": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-042": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-043": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-044": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-045": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-046": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-047": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-048": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-049": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-050": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-051": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-052": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-053": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-054": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-055": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-056": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-057": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-058": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-059": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-060": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-061": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-062": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-063": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-064": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-065": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-066": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-067": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-068": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-069": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-070": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-071": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-072": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-073": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-074": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "pc-075": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Patient Care",
+   "why": [
+    "Patient Care is a different course, not on this exam"
+   ]
+  },
+  "ph-013": {
+   "w": 77,
+   "tier": "High",
+   "section": "GRE, EPI & steady state",
+   "why": [
+    "GRE, EPI & steady state (slide 3): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-014": {
+   "w": 77,
+   "tier": "High",
+   "section": "GRE, EPI & steady state",
+   "why": [
+    "GRE, EPI & steady state (slide 6): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-015": {
+   "w": 77,
+   "tier": "High",
+   "section": "GRE, EPI & steady state",
+   "why": [
+    "GRE, EPI & steady state (slide 5): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-016": {
+   "w": 65,
+   "tier": "Medium",
+   "section": "GRE, EPI & steady state",
+   "why": [
+    "GRE, EPI & steady state (slide 4): one of the three Exam IV lectures",
+    "slide is outside the listed learning objectives (×0.85)"
+   ]
+  },
+  "ph-017": {
+   "w": 77,
+   "tier": "High",
+   "section": "GRE, EPI & steady state",
+   "why": [
+    "GRE, EPI & steady state (slide 3): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-018": {
+   "w": 77,
+   "tier": "High",
+   "section": "GRE, EPI & steady state",
+   "why": [
+    "GRE, EPI & steady state (slide 7): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-019": {
+   "w": 77,
+   "tier": "High",
+   "section": "GRE, EPI & steady state",
+   "why": [
+    "GRE, EPI & steady state (slide 8): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-020": {
+   "w": 77,
+   "tier": "High",
+   "section": "GRE, EPI & steady state",
+   "why": [
+    "GRE, EPI & steady state (slide 8): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-021": {
+   "w": 77,
+   "tier": "High",
+   "section": "GRE, EPI & steady state",
+   "why": [
+    "GRE, EPI & steady state (slide 9): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-022": {
+   "w": 77,
+   "tier": "High",
+   "section": "GRE, EPI & steady state",
+   "why": [
+    "GRE, EPI & steady state (slide 34): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-023": {
+   "w": 65,
+   "tier": "Medium",
+   "section": "GRE, EPI & steady state",
+   "why": [
+    "GRE, EPI & steady state (slide 10): one of the three Exam IV lectures",
+    "slide is outside the listed learning objectives (×0.85)"
+   ]
+  },
+  "ph-024": {
+   "w": 77,
+   "tier": "High",
+   "section": "GRE, EPI & steady state",
+   "why": [
+    "GRE, EPI & steady state (slide 11): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-025": {
+   "w": 77,
+   "tier": "High",
+   "section": "GRE, EPI & steady state",
+   "why": [
+    "GRE, EPI & steady state (slide 12): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-026": {
+   "w": 77,
+   "tier": "High",
+   "section": "GRE, EPI & steady state",
+   "why": [
+    "GRE, EPI & steady state (slide 12): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-027": {
+   "w": 77,
+   "tier": "High",
+   "section": "GRE, EPI & steady state",
+   "why": [
+    "GRE, EPI & steady state (slide 15): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-028": {
+   "w": 77,
+   "tier": "High",
+   "section": "GRE, EPI & steady state",
+   "why": [
+    "GRE, EPI & steady state (slide 15): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-029": {
+   "w": 77,
+   "tier": "High",
+   "section": "GRE, EPI & steady state",
+   "why": [
+    "GRE, EPI & steady state (slide 13): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-030": {
+   "w": 77,
+   "tier": "High",
+   "section": "GRE, EPI & steady state",
+   "why": [
+    "GRE, EPI & steady state (slide 17): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-031": {
+   "w": 77,
+   "tier": "High",
+   "section": "GRE, EPI & steady state",
+   "why": [
+    "GRE, EPI & steady state (slide 17): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-032": {
+   "w": 77,
+   "tier": "High",
+   "section": "GRE, EPI & steady state",
+   "why": [
+    "GRE, EPI & steady state (slide 17): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-033": {
+   "w": 77,
+   "tier": "High",
+   "section": "GRE, EPI & steady state",
+   "why": [
+    "GRE, EPI & steady state (slide 20): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-034": {
+   "w": 77,
+   "tier": "High",
+   "section": "GRE, EPI & steady state",
+   "why": [
+    "GRE, EPI & steady state (slide 22): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-035": {
+   "w": 100,
+   "tier": "High",
+   "section": "GRE, EPI & steady state",
+   "why": [
+    "GRE, EPI & steady state (slide 18): one of the three Exam IV lectures",
+    "slide note: \"ARRT mostly uses GE terms\" (vendor names) (×1.3)"
+   ]
+  },
+  "ph-036": {
+   "w": 100,
+   "tier": "High",
+   "section": "GRE, EPI & steady state",
+   "why": [
+    "GRE, EPI & steady state (slide 18): one of the three Exam IV lectures",
+    "slide note: \"ARRT mostly uses GE terms\" (vendor names) (×1.3)"
+   ]
+  },
+  "ph-037": {
+   "w": 100,
+   "tier": "High",
+   "section": "GRE, EPI & steady state",
+   "why": [
+    "GRE, EPI & steady state (slide 18): one of the three Exam IV lectures",
+    "slide note: \"ARRT mostly uses GE terms\" (vendor names) (×1.3)"
+   ]
+  },
+  "ph-038": {
+   "w": 77,
+   "tier": "High",
+   "section": "GRE, EPI & steady state",
+   "why": [
+    "GRE, EPI & steady state (slide 19): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-039": {
+   "w": 100,
+   "tier": "High",
+   "section": "GRE, EPI & steady state",
+   "why": [
+    "GRE, EPI & steady state (slide 23): one of the three Exam IV lectures",
+    "slide note: \"Know the Hahn echo\" (SSFP) (×1.3)"
+   ]
+  },
+  "ph-040": {
+   "w": 100,
+   "tier": "High",
+   "section": "GRE, EPI & steady state",
+   "why": [
+    "GRE, EPI & steady state (slide 23): one of the three Exam IV lectures",
+    "slide note: \"Know the Hahn echo\" (SSFP) (×1.3)"
+   ]
+  },
+  "ph-041": {
+   "w": 65,
+   "tier": "Medium",
+   "section": "GRE, EPI & steady state",
+   "why": [
+    "GRE, EPI & steady state (slide 24): one of the three Exam IV lectures",
+    "slide is outside the listed learning objectives (×0.85)"
+   ]
+  },
+  "ph-042": {
+   "w": 65,
+   "tier": "Medium",
+   "section": "GRE, EPI & steady state",
+   "why": [
+    "GRE, EPI & steady state (slide 25): one of the three Exam IV lectures",
+    "slide is outside the listed learning objectives (×0.85)"
+   ]
+  },
+  "ph-043": {
+   "w": 65,
+   "tier": "Medium",
+   "section": "GRE, EPI & steady state",
+   "why": [
+    "GRE, EPI & steady state (slide 26): one of the three Exam IV lectures",
+    "slide is outside the listed learning objectives (×0.85)"
+   ]
+  },
+  "ph-044": {
+   "w": 77,
+   "tier": "High",
+   "section": "GRE, EPI & steady state",
+   "why": [
+    "GRE, EPI & steady state (slide 27): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-045": {
+   "w": 77,
+   "tier": "High",
+   "section": "GRE, EPI & steady state",
+   "why": [
+    "GRE, EPI & steady state (slide 28): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-046": {
+   "w": 77,
+   "tier": "High",
+   "section": "GRE, EPI & steady state",
+   "why": [
+    "GRE, EPI & steady state (slide 29): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-047": {
+   "w": 77,
+   "tier": "High",
+   "section": "GRE, EPI & steady state",
+   "why": [
+    "GRE, EPI & steady state (slide 30): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-048": {
+   "w": 77,
+   "tier": "High",
+   "section": "GRE, EPI & steady state",
+   "why": [
+    "GRE, EPI & steady state (slide 41): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-049": {
+   "w": 77,
+   "tier": "High",
+   "section": "GRE, EPI & steady state",
+   "why": [
+    "GRE, EPI & steady state (slide 44): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-050": {
+   "w": 77,
+   "tier": "High",
+   "section": "GRE, EPI & steady state",
+   "why": [
+    "GRE, EPI & steady state (slide 43): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-051": {
+   "w": 77,
+   "tier": "High",
+   "section": "Pulse Sequences part I",
+   "why": [
+    "Pulse Sequences part I (slide 4): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-052": {
+   "w": 77,
+   "tier": "High",
+   "section": "Pulse Sequences part I",
+   "why": [
+    "Pulse Sequences part I (slide 10): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-053": {
+   "w": 77,
+   "tier": "High",
+   "section": "Pulse Sequences part I",
+   "why": [
+    "Pulse Sequences part I (slide 14): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-054": {
+   "w": 77,
+   "tier": "High",
+   "section": "Pulse Sequences part I",
+   "why": [
+    "Pulse Sequences part I (slide 13): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-055": {
+   "w": 100,
+   "tier": "High",
+   "section": "Pulse Sequences part I",
+   "why": [
+    "Pulse Sequences part I (slide 16): one of the three Exam IV lectures",
+    "slide note: \"Understand these values\" (IR summary) (×1.3)"
+   ]
+  },
+  "ph-056": {
+   "w": 77,
+   "tier": "High",
+   "section": "Pulse Sequences part I",
+   "why": [
+    "Pulse Sequences part I (slide 18): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-057": {
+   "w": 77,
+   "tier": "High",
+   "section": "Pulse Sequences part I",
+   "why": [
+    "Pulse Sequences part I (slide 22): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-058": {
+   "w": 77,
+   "tier": "High",
+   "section": "Pulse Sequences part I",
+   "why": [
+    "Pulse Sequences part I (slide 24): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-059": {
+   "w": 77,
+   "tier": "High",
+   "section": "Pulse Sequences part I",
+   "why": [
+    "Pulse Sequences part I (slide 29): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-060": {
+   "w": 77,
+   "tier": "High",
+   "section": "Pulse Sequences part I",
+   "why": [
+    "Pulse Sequences part I (slide 34): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-061": {
+   "w": 77,
+   "tier": "High",
+   "section": "Pulse Sequences part I",
+   "why": [
+    "Pulse Sequences part I (slide 31): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-062": {
+   "w": 77,
+   "tier": "High",
+   "section": "Pulse Sequences part I",
+   "why": [
+    "Pulse Sequences part I (slide 32): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-001": {
+   "w": 8,
+   "tier": "Low",
+   "section": "Earlier physics",
+   "why": [
+    "Basic Principles 2: earlier lecture, background for pulse sequences (×0.1)"
+   ]
+  },
+  "ph-002": {
+   "w": 8,
+   "tier": "Low",
+   "section": "Earlier physics",
+   "why": [
+    "Image weighting and contrast: earlier lecture, background for pulse sequences (×0.1)"
+   ]
+  },
+  "ph-003": {
+   "w": 27,
+   "tier": "Low",
+   "section": "Earlier physics",
+   "why": [
+    "Image weighting and contrast: earlier lecture, background for pulse sequences (×0.35)"
+   ]
+  },
+  "ph-004": {
+   "w": 65,
+   "tier": "Medium",
+   "section": "Pulse Sequences part I",
+   "why": [
+    "Pulse Sequences part I (slide 6): one of the three Exam IV lectures",
+    "slide is outside the listed learning objectives (×0.85)"
+   ]
+  },
+  "ph-005": {
+   "w": 8,
+   "tier": "Low",
+   "section": "Earlier physics",
+   "why": [
+    "Tissues and Properties sheet: earlier lecture, background for pulse sequences (×0.1)"
+   ]
+  },
+  "ph-006": {
+   "w": 8,
+   "tier": "Low",
+   "section": "Earlier physics",
+   "why": [
+    "Image weighting and contrast: earlier lecture, background for pulse sequences (×0.1)"
+   ]
+  },
+  "ph-007": {
+   "w": 8,
+   "tier": "Low",
+   "section": "Earlier physics",
+   "why": [
+    "Image optimization: earlier lecture, background for pulse sequences (×0.1)"
+   ]
+  },
+  "ph-008": {
+   "w": 8,
+   "tier": "Low",
+   "section": "Earlier physics",
+   "why": [
+    "Image optimization: earlier lecture, background for pulse sequences (×0.1)"
+   ]
+  },
+  "ph-009": {
+   "w": 8,
+   "tier": "Low",
+   "section": "Earlier physics",
+   "why": [
+    "Spatial Encoding: earlier lecture, background for pulse sequences (×0.1)"
+   ]
+  },
+  "ph-010": {
+   "w": 77,
+   "tier": "High",
+   "section": "Pulse Sequences part I",
+   "why": [
+    "Pulse Sequences part I (slide 3): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-011": {
+   "w": 100,
+   "tier": "High",
+   "section": "Pulse Sequences part I",
+   "why": [
+    "Pulse Sequences part I (slide 16): one of the three Exam IV lectures",
+    "slide note: \"Understand these values\" (IR summary) (×1.3)"
+   ]
+  },
+  "ph-012": {
+   "w": 27,
+   "tier": "Low",
+   "section": "Earlier physics",
+   "why": [
+    "Image weighting and contrast: earlier lecture, background for pulse sequences (×0.35)"
+   ]
+  },
+  "pr-001": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "why": [
+    "Procedures is a different course, not on this exam"
+   ]
+  },
+  "pr-002": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "why": [
+    "Procedures is a different course, not on this exam"
+   ]
+  },
+  "pr-003": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "why": [
+    "Procedures is a different course, not on this exam"
+   ]
+  },
+  "pr-004": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "why": [
+    "Procedures is a different course, not on this exam"
+   ]
+  },
+  "pr-005": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "why": [
+    "Procedures is a different course, not on this exam"
+   ]
+  },
+  "pr-006": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "why": [
+    "Procedures is a different course, not on this exam"
+   ]
+  },
+  "pr-007": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "why": [
+    "Procedures is a different course, not on this exam"
+   ]
+  },
+  "pr-008": {
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "why": [
+    "Procedures is a different course, not on this exam"
+   ]
+  }
+ }
+}
