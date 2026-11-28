@@ -3799,5 +3799,580 @@
     "courses": [
       "Physics"
     ]
+  },
+  {
+    "t": "AC joint",
+    "a": [
+      "AC",
+      "acromioclavicular",
+      "acromioclavicular joint",
+      "acromio-clavicular"
+    ],
+    "d": "Acromioclavicular joint: where the acromion of the scapula meets the clavicle, at the top of the shoulder.",
+    "courses": [
+      "Anatomy",
+      "Procedures",
+      "MRI Safety",
+      "Physics"
+    ]
+  },
+  {
+    "t": "ASIS",
+    "a": [
+      "anterior superior iliac spine"
+    ],
+    "cs": true,
+    "d": "Anterior superior iliac spine: the prominent front point of the iliac crest (the pelvis's 'headlights'); origin of sartorius and tensor fasciae latae."
+  },
+  {
+    "t": "AIIS",
+    "a": [
+      "anterior inferior iliac spine"
+    ],
+    "cs": true,
+    "d": "Anterior inferior iliac spine: the bony point just below the ASIS; the iliofemoral ligament attaches here."
+  },
+  {
+    "t": "innominate bone",
+    "a": [
+      "innominate",
+      "hip bone"
+    ],
+    "d": "The hip bone, made of the fused ilium, ischium and pubis, which together form the acetabulum."
+  },
+  {
+    "t": "acetabulum",
+    "a": [
+      "acetabular"
+    ],
+    "d": "The cup-shaped socket of the hip joint, formed by the ilium, ischium and pubis; it covers about 40% of the femoral head."
+  },
+  {
+    "t": "labrum",
+    "a": [
+      "labral",
+      "acetabular labrum",
+      "glenoid labrum",
+      "labra"
+    ],
+    "d": "A ring of fibrocartilage on the rim of a ball-and-socket joint (hip acetabulum, shoulder glenoid) that deepens the socket."
+  },
+  {
+    "t": "fovea capitis",
+    "a": [
+      "fovea",
+      "capitis"
+    ],
+    "d": "A small depression on the medial femoral head, the only part not covered by cartilage, where the ligamentum teres attaches."
+  },
+  {
+    "t": "ligamentum teres",
+    "d": "Ligament from the acetabular fossa to the fovea capitis of the femoral head; it carries the artery to the femoral head."
+  },
+  {
+    "t": "trochanter",
+    "a": [
+      "greater trochanter",
+      "lesser trochanter",
+      "trochanters"
+    ],
+    "d": "Bony prominences of the proximal femur: the greater trochanter laterally (gluteal muscles insert) and the lesser trochanter medially (iliopsoas inserts)."
+  },
+  {
+    "t": "epicondyle",
+    "a": [
+      "epicondyles",
+      "medial epicondyle",
+      "lateral epicondyle"
+    ],
+    "d": "A raised bony prominence beside a condyle (humerus or femur) where ligaments and muscles attach."
+  },
+  {
+    "t": "malleolus",
+    "a": [
+      "malleoli",
+      "medial malleolus",
+      "lateral malleolus"
+    ],
+    "d": "The bony bumps at the ankle: the medial malleolus is the end of the tibia, the lateral malleolus the end of the fibula."
+  },
+  {
+    "t": "sesamoid bone",
+    "a": [
+      "sesamoid"
+    ],
+    "d": "A bone that develops inside a tendon. The patella is the largest sesamoid bone."
+  },
+  {
+    "t": "meniscus",
+    "a": [
+      "menisci",
+      "meniscal"
+    ],
+    "d": "C-shaped fibrocartilage pads between the femoral condyles and tibial plateaus, with anterior and posterior horns."
+  },
+  {
+    "t": "cruciate ligaments",
+    "a": [
+      "cruciate",
+      "ACL",
+      "PCL",
+      "anterior cruciate ligament",
+      "posterior cruciate ligament"
+    ],
+    "d": "The ACL and PCL, internal knee ligaments that cross between the tibial spines and the femoral condyles; the PCL is the stronger."
+  },
+  {
+    "t": "collateral ligaments",
+    "a": [
+      "collateral",
+      "collateral ligament",
+      "MCL",
+      "LCL",
+      "radial collateral ligament",
+      "ulnar collateral ligament"
+    ],
+    "d": "Ligaments on the sides of a hinge joint (knee, elbow) that resist sideways stress: medial (tibial/ulnar) and lateral (fibular/radial)."
+  },
+  {
+    "t": "sinus tarsi",
+    "d": "A canal between the talus and calcaneus holding blood vessels, fat and the interosseous ligament."
+  },
+  {
+    "t": "subtalar joint",
+    "a": [
+      "subtalar"
+    ],
+    "d": "The articulation between the talus and the calcaneus."
+  },
+  {
+    "t": "sustentaculum tali",
+    "a": [
+      "sustentaculum"
+    ],
+    "d": "A shelf-like process of the calcaneus that supports the talus."
+  },
+  {
+    "t": "talocrural joint",
+    "a": [
+      "mortise",
+      "ankle mortise",
+      "talocrural"
+    ],
+    "d": "The ankle joint proper: the talus held in the 'mortise' formed by the tibia and fibula."
+  },
+  {
+    "t": "iliotibial tract",
+    "a": [
+      "IT tract",
+      "iliotibial band",
+      "IT band"
+    ],
+    "d": "A thick band of fascia on the lateral thigh into which gluteus maximus and tensor fasciae latae insert; it attaches to the tibia."
+  },
+  {
+    "t": "pes anserinus",
+    "d": "The shared insertion of sartorius, gracilis and semitendinosus on the proximal medial tibia ('Say Grace before Tea')."
+  },
+  {
+    "t": "aponeurosis",
+    "a": [
+      "plantar aponeurosis",
+      "plantar fascia"
+    ],
+    "d": "A flat sheet of dense connective tissue. The plantar aponeurosis (plantar fascia) on the sole is the thickest fascia in the body."
+  },
+  {
+    "t": "Achilles tendon",
+    "a": [
+      "Achilles",
+      "calcaneal tendon"
+    ],
+    "d": "The largest and strongest tendon, formed by gastrocnemius and soleus and inserting on the calcaneal tuberosity."
+  },
+  {
+    "t": "rotator cuff",
+    "d": "The four shoulder muscles and tendons (supraspinatus, infraspinatus, teres minor, subscapularis) that hold the humeral head in the glenoid."
+  },
+  {
+    "t": "supraspinatus",
+    "d": "Rotator cuff muscle above the spine of the scapula; its tendon passes under the acromion and is the one most often impinged or torn. Shoulder obliques are planned off it."
+  },
+  {
+    "t": "deltoid ligament",
+    "d": "The strong medial ligament of the ankle, fanning from the medial malleolus to the talus, calcaneus and navicular."
+  },
+  {
+    "t": "flexor retinaculum",
+    "d": "A ligament-like band across the wrist from the pisiform and hamate to the scaphoid and trapezium, forming the roof of the carpal tunnel."
+  },
+  {
+    "t": "TFCC",
+    "a": [
+      "triangular fibrocartilage complex"
+    ],
+    "cs": true,
+    "d": "Triangular fibrocartilage complex: an 'articular disk' from the distal radius to the ulnar styloid that stabilizes the radioulnar joint; best seen on coronals.",
+    "courses": [
+      "Procedures",
+      "Anatomy"
+    ]
+  },
+  {
+    "t": "adductor hiatus",
+    "d": "An opening in adductor magnus through which the femoral artery passes to become the popliteal artery."
+  },
+  {
+    "t": "popliteal fossa",
+    "a": [
+      "popliteal"
+    ],
+    "d": "The diamond-shaped space behind the knee holding the popliteal artery, vein and the tibial nerve."
+  },
+  {
+    "t": "tarsal tunnel",
+    "d": "The passage behind the medial malleolus: tibialis posterior, flexor digitorum longus, posterior tibial artery, tibial nerve, flexor hallucis longus ('Tom, Dick, And Very Nervous Harry')."
+  },
+  {
+    "t": "sacral plexus",
+    "d": "The network of nerves from the lower lumbar and sacral spine that gives rise to the sciatic nerve."
+  },
+  {
+    "t": "dorsiflexion",
+    "a": [
+      "dorsiflex",
+      "dorsiflexed",
+      "dorsiflexes",
+      "dorsiflexor",
+      "dorsiflexors"
+    ],
+    "d": "Bending the foot up toward the shin (the opposite of pointing the toes)."
+  },
+  {
+    "t": "plantarflexion",
+    "a": [
+      "plantarflex",
+      "plantarflexed",
+      "plantarflexes",
+      "plantarflexing",
+      "plantarflexors"
+    ],
+    "d": "Pointing the foot and toes downward."
+  },
+  {
+    "t": "eversion",
+    "a": [
+      "evert",
+      "everts",
+      "everters",
+      "everter"
+    ],
+    "d": "Turning the sole of the foot outward."
+  },
+  {
+    "t": "inversion of the foot",
+    "a": [
+      "invert",
+      "inverts",
+      "inverter",
+      "inverts foot"
+    ],
+    "d": "Turning the sole of the foot inward.",
+    "courses": [
+      "Procedures",
+      "Anatomy"
+    ]
+  },
+  {
+    "t": "abduction",
+    "a": [
+      "abduct",
+      "abducts",
+      "abductor",
+      "abductors"
+    ],
+    "d": "Moving a limb away from the midline of the body."
+  },
+  {
+    "t": "adduction",
+    "a": [
+      "adduct",
+      "adducts",
+      "adductor",
+      "adductors"
+    ],
+    "d": "Moving a limb toward the midline of the body."
+  },
+  {
+    "t": "avascular necrosis",
+    "a": [
+      "AVN",
+      "osteonecrosis"
+    ],
+    "d": "Death of bone tissue because its blood supply is disrupted, e.g. the femoral head after a fracture or the scaphoid. Necrotic marrow goes dark on T1."
+  },
+  {
+    "t": "impingement",
+    "a": [
+      "impingement syndrome"
+    ],
+    "d": "Pinching of a tendon between bones, most often the supraspinatus under the acromion in the shoulder."
+  },
+  {
+    "t": "tendonitis",
+    "a": [
+      "tendinitis",
+      "tendinopathy",
+      "tendonopathy"
+    ],
+    "d": "Inflammation or degeneration of a tendon, which makes it brighter than its normal dark signal on MRI."
+  },
+  {
+    "t": "Kienböck's disease",
+    "a": [
+      "Kienbock's disease",
+      "Kienböck's",
+      "Kienboch's",
+      "Kienböck"
+    ],
+    "d": "Osteonecrosis (avascular necrosis) of the lunate bone of the wrist."
+  },
+  {
+    "t": "carpal tunnel syndrome",
+    "a": [
+      "carpal tunnel"
+    ],
+    "d": "Compression of the median nerve as it passes through the carpal tunnel under the flexor retinaculum, causing pain and numbness in the fingers."
+  },
+  {
+    "t": "median nerve",
+    "d": "The nerve that runs through the carpal tunnel with the flexor tendons; compressed in carpal tunnel syndrome."
+  },
+  {
+    "t": "Baker's cyst",
+    "a": [
+      "Baker cyst",
+      "Baker"
+    ],
+    "d": "A synovial cyst in the back of the knee, often associated with rheumatoid arthritis; usually an incidental MRI finding."
+  },
+  {
+    "t": "Morton's neuroma",
+    "a": [
+      "Morton neuroma",
+      "Morton",
+      "neuroma",
+      "metatarsalgia"
+    ],
+    "d": "A benign, painful mass usually between the 3rd and 4th metatarsal heads (a cause of metatarsalgia, forefoot pain)."
+  },
+  {
+    "t": "osteochondritis dissecans",
+    "a": [
+      "OCD",
+      "osteochondritis"
+    ],
+    "d": "A piece of cartilage and underlying bone that separates ('detached cartilage'), e.g. on the talus or knee.",
+    "courses": [
+      "Procedures",
+      "Anatomy"
+    ]
+  },
+  {
+    "t": "rheumatoid arthritis",
+    "a": [
+      "RA",
+      "arthritis"
+    ],
+    "d": "An autoimmune inflammatory arthritis of the joint linings; linked to Baker's cysts and wrist changes.",
+    "courses": [
+      "Procedures",
+      "Anatomy"
+    ]
+  },
+  {
+    "t": "chondral",
+    "a": [
+      "chondral defect",
+      "osteochondral",
+      "chondromalacia",
+      "chondromalacia patellae",
+      "CMP"
+    ],
+    "d": "Relating to cartilage. Chondral defects are damaged areas of joint cartilage; chondromalacia patellae is softening and flattening of the cartilage under the kneecap.",
+    "courses": [
+      "Procedures",
+      "Anatomy"
+    ]
+  },
+  {
+    "t": "ganglion",
+    "a": [
+      "ganglia",
+      "ganglion cyst"
+    ],
+    "d": "A fluid-filled cyst next to a joint or tendon sheath, often on the back (dorsum) of the wrist.",
+    "courses": [
+      "Procedures",
+      "Anatomy"
+    ]
+  },
+  {
+    "t": "occult fracture",
+    "a": [
+      "occult fractures"
+    ],
+    "d": "A fracture not visible on x-ray but seen on MRI, usually as marrow edema on STIR.",
+    "courses": [
+      "Procedures",
+      "Anatomy"
+    ]
+  },
+  {
+    "t": "magic angle",
+    "a": [
+      "magic angle effect"
+    ],
+    "d": "Tendons at about 55° to B0 look brighter than normal on short-TE images and can mimic tendonitis. Fix by repositioning or using a TE above about 60 ms.",
+    "courses": [
+      "Anatomy",
+      "Procedures",
+      "MRI Safety",
+      "Physics"
+    ]
+  },
+  {
+    "t": "ABER",
+    "a": [
+      "abduction external rotation"
+    ],
+    "cs": true,
+    "d": "Abduction and external rotation: an extra shoulder arthrogram view with the arm raised and turned out.",
+    "courses": [
+      "Procedures",
+      "Anatomy"
+    ]
+  },
+  {
+    "t": "Swimmer's position",
+    "a": [
+      "Swimmer's",
+      "Swimmer",
+      "Superman position",
+      "Superman"
+    ],
+    "d": "Prone with the arm raised above the head, so the elbow, wrist or hand is at the magnet's isocenter.",
+    "courses": [
+      "Procedures",
+      "Anatomy"
+    ]
+  },
+  {
+    "t": "isocenter",
+    "a": [
+      "magnet isocenter",
+      "magnetic isocenter"
+    ],
+    "d": "The center of the magnet bore, where the field is most uniform; the anatomy of interest should be placed here when possible.",
+    "courses": [
+      "Anatomy",
+      "Procedures",
+      "MRI Safety",
+      "Physics"
+    ]
+  },
+  {
+    "t": "presaturation",
+    "a": [
+      "presat",
+      "presats",
+      "pre-sat",
+      "pre-sats",
+      "sat band",
+      "sat bands",
+      "spatial presat",
+      "spatial saturation"
+    ],
+    "d": "An RF saturation band placed outside the FOV (e.g. superior or inferior) so blood flowing in gives no signal, reducing flow ghosting.",
+    "courses": [
+      "Anatomy",
+      "Procedures",
+      "MRI Safety",
+      "Physics"
+    ]
+  },
+  {
+    "t": "gradient moment nulling",
+    "a": [
+      "GMN",
+      "flow compensation",
+      "flow comp"
+    ],
+    "d": "Extra gradient lobes that rephase moving spins, reducing flow artifact on T2 images (also called flow compensation).",
+    "courses": [
+      "Anatomy",
+      "Procedures",
+      "MRI Safety",
+      "Physics"
+    ]
+  },
+  {
+    "t": "surface coil",
+    "a": [
+      "surface coils"
+    ],
+    "d": "A receive-only coil placed on the body part; the body coil transmits the RF.",
+    "courses": [
+      "Anatomy",
+      "Procedures",
+      "MRI Safety",
+      "Physics"
+    ]
+  },
+  {
+    "t": "extremity coil",
+    "d": "A transmit/receive coil that surrounds a limb (knee, elbow, ankle, foot).",
+    "courses": [
+      "Procedures",
+      "Anatomy"
+    ]
+  },
+  {
+    "t": "vitamin E markers",
+    "a": [
+      "vitamin E pellets",
+      "vitamin E",
+      "vitamin E capsules"
+    ],
+    "d": "Oil capsules taped to the skin to mark a palpable lump or area of concern; they show up bright on the images.",
+    "courses": [
+      "Procedures",
+      "Anatomy"
+    ]
+  },
+  {
+    "t": "SE",
+    "cs": true,
+    "d": "Spin echo: a 90° excitation followed by a 180° refocusing pulse.",
+    "courses": [
+      "Anatomy",
+      "Procedures",
+      "MRI Safety",
+      "Physics"
+    ]
+  },
+  {
+    "t": "spin echo",
+    "a": [
+      "conventional spin echo",
+      "CSE"
+    ],
+    "d": "A sequence that uses a 180° refocusing pulse to rephase spins, cancelling field inhomogeneities.",
+    "courses": [
+      "Anatomy",
+      "Procedures",
+      "MRI Safety",
+      "Physics"
+    ]
   }
 ]

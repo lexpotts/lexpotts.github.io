@@ -125,6 +125,14 @@ section{display:flex;flex-direction:column;gap:12px}
   background:linear-gradient(to right,color-mix(in srgb,var(--tone) 34%,var(--surface)) var(--seen),var(--surface) var(--seen))}
 .chip.topic-chip[aria-pressed="true"]::before{content:"✓";font-weight:700;color:var(--accent)}
 .topic-key{margin:-4px 0 0;font-size:.8rem;color:var(--muted)}
+/* exam checkboxes for the smart mix: a chip with a real checkbox inside */
+#exam-weights{display:flex;flex-direction:column;gap:10px}
+#exam-weights[hidden]{display:none}
+.check-chip{display:inline-flex;align-items:center;gap:8px;user-select:none}
+.check-chip input{width:16px;height:16px;margin:0;accent-color:var(--accent);cursor:pointer}
+.check-chip:has(input:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.check-chip:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.check-chip .when{color:var(--muted);font-size:.82rem}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -186,6 +194,11 @@ section{display:flex;flex-direction:column;gap:12px}
         <button class="chip" data-mode="new" aria-pressed="false">Only new (never answered)</button>
         <button class="chip" data-mode="missed" aria-pressed="false">Only ones I've missed</button>
         <button class="chip" data-mode="all" aria-pressed="false">Everything, shuffled</button>
+      </div>
+      <div id="exam-weights" hidden>
+        <div class="label" id="exam-weights-label">Weight the smart mix for</div>
+        <div class="row" id="exam-checks" role="group" aria-labelledby="exam-weights-label"></div>
+        <p class="topic-key">Questions likely on the ticked exams come first. Untick every exam to order by missed and new only.</p>
       </div>
       <div class="label">How many</div>
       <div class="row" id="counts">
@@ -506,7 +519,7 @@ function renderPicker(){
     : `${n} questions match`;
   if (!sel.topics.size && n) $('#pool-note').textContent += sel.chapters.size ? ` (${sel.chapters.size} ${sel.chapters.size===1?'chapter':'chapters'}, all topics)` : ' (all topics)';
 }
-for (const b of document.querySelectorAll('#modes .chip')) b.onclick = () => { sel.mode=b.dataset.mode; document.querySelectorAll('#modes .chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); renderPicker(); };
+for (const b of document.querySelectorAll('#modes .chip')) b.onclick = () => { sel.mode=b.dataset.mode; document.querySelectorAll('#modes .chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); renderPicker(); renderExamChecks(); };
 for (const b of document.querySelectorAll('#counts .chip')) b.onclick = () => { sel.n=+b.dataset.n; document.querySelectorAll('#counts .chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); };
 
 const isNewMode = () => sel.mode==='new' || sel.mode==='smart-new';
@@ -520,16 +533,54 @@ function pool(){
 
 // Exam-likelihood weights (0–100, tools/exam-weights.js). Optional: without them the smart mix
 // falls back to missed-then-new ordering.
-let WEIGHTS = null;
+let WEIGHTS = null, WMETA = null;
+// Exams the student has unticked (stored as "off" so a newly added exam starts ticked).
+function examsOff(){ try { return new Set(JSON.parse(store.get('quiz-exams-off', '[]')) || []) } catch { return new Set() } }
+const activeExams = () => { const off = examsOff(); return (WMETA?.exams || []).filter(e => !off.has(e.id)) };
+// A question's weight for the ticked exams: its highest weight on any of them (files without per-exam
+// weights fall back to the single combined weight).
+function weightOf(q){
+  const v = WEIGHTS?.[q.id]; if (!v) return undefined;
+  if (!v.by || !WMETA?.exams) return v.w;
+  let m = 0; for (const e of activeExams()) m = Math.max(m, v.by[e.id] || 0); return m;
+}
+const weightsOn = () => !!WEIGHTS && (!WMETA?.exams || activeExams().length > 0);
+const examDate = (d, opt) => new Date(d + 'T12:00:00').toLocaleDateString([], opt);
+function labelSmartChips(){
+  const all = WMETA?.exams, act = activeExams();
+  const name = !WEIGHTS ? null : !all ? (WMETA?.short || 'the exam') : !act.length ? null
+    : act.length === 1 ? act[0].short : act.length === all.length ? 'upcoming exams' : `${act.length} exams`;
+  $('#smart-chip').textContent = name ? `Smart mix (likely on ${name}, missed & new first)` : 'Smart mix (missed & new first)';
+  $('#smart-new-chip').textContent = name ? `Smart mix, new only (likely on ${name} first)` : 'Smart mix, new only';
+  const list = act.map(e => e.short + (e.date ? ` (${examDate(e.date, { month: 'numeric', day: 'numeric' })})` : '')).join(', ');
+  for (const id of ['#smart-chip', '#smart-new-chip']) $(id).title = list ? 'Weighted for: ' + list : '';
+}
+function renderExamChecks(){
+  const exams = WMETA?.exams || [];
+  $('#exam-weights').hidden = !(WEIGHTS && exams.length && (sel.mode === 'smart' || sel.mode === 'smart-new'));
+  const off = examsOff();
+  $('#exam-checks').replaceChildren(...exams.map(e => {
+    const box = document.createElement('input'); box.type = 'checkbox'; box.checked = !off.has(e.id);
+    box.onchange = () => {
+      const o = examsOff(); box.checked ? o.delete(e.id) : o.add(e.id);
+      store.set('quiz-exams-off', JSON.stringify([...o])); labelSmartChips();
+    };
+    const when = document.createElement('span'); when.className = 'when';
+    when.textContent = e.date ? examDate(e.date, { weekday: 'short', month: 'numeric', day: 'numeric' }) : 'date TBD';
+    const lab = document.createElement('label'); lab.className = 'chip check-chip';
+    lab.append(box, document.createTextNode(e.short), when);
+    return lab;
+  }));
+  labelSmartChips();
+}
 async function loadWeights(){
   // current.json is the upcoming exam; exam3.json is the fallback for copies built before it existed.
   const bust = STATIC ? '?v=' + encodeURIComponent(CONFIG.version || '') : '';
   let w = null;
   for (const f of ['weights/current.json', 'weights/exam3.json']) { try { w = await getJSON(f + bust); break } catch {} }
   if (w) cacheSet('weights', w); else w = await cacheGet('weights');
-  WEIGHTS = w ? w.weights : null;
-  const exam = w?.meta?.short || 'the exam';
-  if (WEIGHTS) { $('#smart-chip').textContent = `Smart mix (likely on ${exam}, missed & new first)`; $('#smart-new-chip').textContent = `Smart mix, new only (likely on ${exam} first)` }
+  WEIGHTS = w ? w.weights : null; WMETA = w ? w.meta || {} : null;
+  renderExamChecks();
 }
 function pickRound(p){
   if (sel.mode==='smart' || sel.mode==='smart-new'){   // smart-new: pool() has already removed anything answered
@@ -537,10 +588,10 @@ function pickRound(p){
     const counts = {}; for (const h of HISTORY) if (h.who===who() && h.correct) counts[h.qid]=(counts[h.qid]||0)+1;
     // How much they still need it: missed last time > never seen > right once > right twice or more.
     const need = q => { const l=last[q.id]; if(!l) return 0.9; if(!l.correct) return 1; return counts[q.id]>1 ? 0.1 : 0.35 };
-    if (WEIGHTS) {
-      // Need × exam likelihood, with a little randomness so rounds vary. A likely exam question not yet
-      // seen can outrank an unlikely one that was missed; questions not on the exam (weight 0) come last.
-      const score = q => need(q) * ((WEIGHTS[q.id]?.w ?? 50) + 10) * (0.85 + Math.random() * 0.3);
+    if (weightsOn()) {
+      // Need × exam likelihood (for the ticked exams), with a little randomness so rounds vary. A likely exam
+      // question not yet seen can outrank an unlikely one that was missed; weight 0 comes last.
+      const score = q => need(q) * ((weightOf(q) ?? 50) + 10) * (0.85 + Math.random() * 0.3);
       const s = new Map(p.map(q => [q.id, score(q)]));
       p = p.sort((a,b) => s.get(b.id) - s.get(a.id));
     } else {
