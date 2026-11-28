@@ -4374,5 +4374,18 @@
       "MRI Safety",
       "Physics"
     ]
+  },
+  {
+    "t": "metatarsophalangeal joint",
+    "a": [
+      "MTP",
+      "MTP joint",
+      "metatarsophalangeal"
+    ],
+    "d": "The joint between a metatarsal head and the proximal phalanx of a toe.",
+    "courses": [
+      "Anatomy",
+      "Procedures"
+    ]
   }
 ]

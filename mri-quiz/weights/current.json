@@ -24,10 +24,517 @@
    }
   ],
   "date": "2026-12-04",
-  "built": "2026-11-28T22:41:00.463Z",
+  "built": "2026-11-28T22:56:48.091Z",
   "model": "highest weight across meta.exams; see tools/exam-weights.js"
  },
  "weights": {
+  "an-069": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
+  "an-070": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
+  "an-071": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
+  "an-072": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
+  "an-073": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
+  "an-074": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
+  "an-075": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
+  "an-076": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
+  "an-077": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
+  "an-078": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
+  "an-079": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
+  "an-080": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
+  "an-081": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
+  "an-082": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
+  "an-083": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
+  "an-084": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
+  "an-085": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
+  "an-086": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
+  "an-087": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
+  "an-088": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
+  "an-089": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
+  "an-090": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
+  "an-091": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
+  "an-092": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
+  "an-093": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
+  "an-094": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
+  "an-095": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
+  "an-096": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
+  "an-097": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
+  "an-098": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
+  "an-099": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
+  "an-100": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
+  "an-101": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
+  "an-102": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
+  "an-103": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
+  "an-104": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
+  "an-105": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
+  "an-106": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
+  "an-107": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification, like the exam (×1.2)"
+   ]
+  },
   "an-001": {
    "w": 0,
    "tier": "Not on exam",
