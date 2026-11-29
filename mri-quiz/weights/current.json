@@ -24,10 +24,846 @@
    }
   ],
   "date": "2026-12-04",
-  "built": "2026-11-28T22:56:48.091Z",
+  "built": "2026-11-29T16:36:38.699Z",
   "model": "highest weight across meta.exams; see tools/exam-weights.js"
  },
  "weights": {
+  "an-166": {
+   "w": 85,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 85
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)"
+   ]
+  },
+  "an-167": {
+   "w": 85,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 85
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)"
+   ]
+  },
+  "an-168": {
+   "w": 85,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 85
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)"
+   ]
+  },
+  "an-169": {
+   "w": 85,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 85
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)"
+   ]
+  },
+  "an-170": {
+   "w": 65,
+   "tier": "Medium",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 65
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)",
+    "4th image question on tensor fasciae latae (×0.77)"
+   ]
+  },
+  "an-171": {
+   "w": 85,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 85
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)"
+   ]
+  },
+  "an-172": {
+   "w": 69,
+   "tier": "Medium",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 69
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)",
+    "3rd image question on pectineus (×0.81)"
+   ]
+  },
+  "an-173": {
+   "w": 65,
+   "tier": "Medium",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 65
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)",
+    "8th image question on sartorius (×0.77)"
+   ]
+  },
+  "an-174": {
+   "w": 76,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 76
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)",
+    "2nd image question on adductor longus (×0.90)"
+   ]
+  },
+  "an-175": {
+   "w": 85,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 85
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)"
+   ]
+  },
+  "an-176": {
+   "w": 65,
+   "tier": "Medium",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 65
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)",
+    "4th image question on gracilis (×0.77)"
+   ]
+  },
+  "an-177": {
+   "w": 76,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 76
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)",
+    "2nd image question on adductor magnus (×0.90)"
+   ]
+  },
+  "an-178": {
+   "w": 65,
+   "tier": "Medium",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 65
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)",
+    "6th image question on rectus femoris (×0.77)"
+   ]
+  },
+  "an-179": {
+   "w": 65,
+   "tier": "Medium",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 65
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)",
+    "6th image question on vastus lateralis (×0.77)"
+   ]
+  },
+  "an-180": {
+   "w": 65,
+   "tier": "Medium",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 65
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)",
+    "6th image question on vastus medialis (×0.77)"
+   ]
+  },
+  "an-181": {
+   "w": 85,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 85
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)"
+   ]
+  },
+  "an-182": {
+   "w": 85,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 85
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)"
+   ]
+  },
+  "an-183": {
+   "w": 85,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 85
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)"
+   ]
+  },
+  "an-184": {
+   "w": 85,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 85
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)"
+   ]
+  },
+  "an-185": {
+   "w": 85,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 85
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)"
+   ]
+  },
+  "an-186": {
+   "w": 85,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 85
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)"
+   ]
+  },
+  "an-187": {
+   "w": 69,
+   "tier": "Medium",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 69
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)",
+    "3rd image question on obturator internus (×0.81)"
+   ]
+  },
+  "an-188": {
+   "w": 76,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 76
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)",
+    "2nd image question on gluteus medius (×0.90)"
+   ]
+  },
+  "an-189": {
+   "w": 69,
+   "tier": "Medium",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 69
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)",
+    "3rd image question on obturator externus (×0.81)"
+   ]
+  },
+  "an-190": {
+   "w": 85,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 85
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)"
+   ]
+  },
+  "an-191": {
+   "w": 65,
+   "tier": "Medium",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 65
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)",
+    "4th image question on pectineus (×0.77)"
+   ]
+  },
+  "an-192": {
+   "w": 76,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 76
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)",
+    "2nd image question on adductor brevis (×0.90)"
+   ]
+  },
+  "an-193": {
+   "w": 65,
+   "tier": "Medium",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 65
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)",
+    "7th image question on vastus lateralis (×0.77)"
+   ]
+  },
+  "an-194": {
+   "w": 69,
+   "tier": "Medium",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 69
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)",
+    "3rd image question on adductor longus (×0.81)"
+   ]
+  },
+  "an-195": {
+   "w": 65,
+   "tier": "Medium",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 65
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)",
+    "5th image question on gracilis (×0.77)"
+   ]
+  },
+  "an-196": {
+   "w": 76,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 76
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)",
+    "2nd image question on vastus intermedius (×0.90)"
+   ]
+  },
+  "an-197": {
+   "w": 69,
+   "tier": "Medium",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 69
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)",
+    "3rd image question on adductor magnus (×0.81)"
+   ]
+  },
+  "an-198": {
+   "w": 65,
+   "tier": "Medium",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 65
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)",
+    "9th image question on sartorius (×0.77)"
+   ]
+  },
+  "an-199": {
+   "w": 65,
+   "tier": "Medium",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 65
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)",
+    "7th image question on vastus medialis (×0.77)"
+   ]
+  },
+  "an-200": {
+   "w": 76,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 76
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)",
+    "2nd image question on base of patella (×0.90)"
+   ]
+  },
+  "an-201": {
+   "w": 85,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 85
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)"
+   ]
+  },
+  "an-202": {
+   "w": 85,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 85
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)"
+   ]
+  },
+  "an-203": {
+   "w": 85,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 85
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)"
+   ]
+  },
+  "an-204": {
+   "w": 85,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 85
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)"
+   ]
+  },
+  "an-205": {
+   "w": 85,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 85
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)"
+   ]
+  },
+  "an-206": {
+   "w": 85,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 85
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)"
+   ]
+  },
+  "an-207": {
+   "w": 85,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 85
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)"
+   ]
+  },
+  "an-208": {
+   "w": 85,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 85
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)"
+   ]
+  },
+  "an-209": {
+   "w": 76,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 76
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)",
+    "2nd image question on gerdy s tubercle (×0.90)"
+   ]
+  },
+  "an-210": {
+   "w": 85,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 85
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)"
+   ]
+  },
+  "an-211": {
+   "w": 76,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 76
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)",
+    "2nd image question on fibula (×0.90)"
+   ]
+  },
+  "an-212": {
+   "w": 85,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 85
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)"
+   ]
+  },
+  "an-213": {
+   "w": 85,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 85
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)"
+   ]
+  },
+  "an-214": {
+   "w": 85,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 85
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)"
+   ]
+  },
+  "an-215": {
+   "w": 85,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 85
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)"
+   ]
+  },
+  "an-216": {
+   "w": 85,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 85
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)"
+   ]
+  },
+  "an-217": {
+   "w": 76,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 76
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)",
+    "2nd image question on metatarsophalangeal joint (×0.90)"
+   ]
+  },
+  "an-218": {
+   "w": 85,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 85
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)"
+   ]
+  },
+  "an-219": {
+   "w": 76,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 76
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)",
+    "2nd image question on intermediate cuneiform (×0.90)"
+   ]
+  },
+  "an-220": {
+   "w": 76,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 76
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)",
+    "2nd image question on medial cuneiform (×0.90)"
+   ]
+  },
+  "an-221": {
+   "w": 69,
+   "tier": "Medium",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 69
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)",
+    "3rd image question on lateral cuneiform (×0.81)"
+   ]
+  },
+  "an-222": {
+   "w": 65,
+   "tier": "Medium",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 65
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)",
+    "4th image question on navicular (×0.77)"
+   ]
+  },
+  "an-223": {
+   "w": 76,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 76
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)",
+    "2nd image question on cuboid (×0.90)"
+   ]
+  },
+  "an-224": {
+   "w": 85,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 85
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)"
+   ]
+  },
+  "an-225": {
+   "w": 85,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 85
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)"
+   ]
+  },
+  "an-226": {
+   "w": 85,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 85
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)"
+   ]
+  },
+  "an-227": {
+   "w": 85,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 85
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on a labeled figure from the instructor's outline (×1.1)"
+   ]
+  },
   "an-069": {
    "w": 92,
    "tier": "High",
@@ -38,7 +874,7 @@
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)"
    ]
   },
   "an-070": {
@@ -51,7 +887,7 @@
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)"
    ]
   },
   "an-071": {
@@ -64,7 +900,7 @@
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)"
    ]
   },
   "an-072": {
@@ -77,7 +913,7 @@
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)"
    ]
   },
   "an-073": {
@@ -90,7 +926,7 @@
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)"
    ]
   },
   "an-074": {
@@ -103,7 +939,7 @@
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)"
    ]
   },
   "an-075": {
@@ -116,7 +952,7 @@
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)"
    ]
   },
   "an-076": {
@@ -129,7 +965,7 @@
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)"
    ]
   },
   "an-077": {
@@ -142,7 +978,7 @@
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)"
    ]
   },
   "an-078": {
@@ -155,7 +991,7 @@
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)"
    ]
   },
   "an-079": {
@@ -168,7 +1004,7 @@
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)"
    ]
   },
   "an-080": {
@@ -181,7 +1017,7 @@
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)"
    ]
   },
   "an-081": {
@@ -194,7 +1030,7 @@
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)"
    ]
   },
   "an-082": {
@@ -207,7 +1043,7 @@
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)"
    ]
   },
   "an-083": {
@@ -220,7 +1056,7 @@
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)"
    ]
   },
   "an-084": {
@@ -233,7 +1069,7 @@
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)"
    ]
   },
   "an-085": {
@@ -246,20 +1082,21 @@
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)"
    ]
   },
   "an-086": {
-   "w": 92,
+   "w": 83,
    "tier": "High",
    "section": "Anatomy Exam 4 › Lower extremity",
    "exam": "anatomy-exam4",
    "by": {
-    "anatomy-exam4": 92
+    "anatomy-exam4": 83
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "2nd image question on iliopsoas (×0.90)"
    ]
   },
   "an-087": {
@@ -272,7 +1109,7 @@
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)"
    ]
   },
   "an-088": {
@@ -285,33 +1122,35 @@
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)"
    ]
   },
   "an-089": {
-   "w": 92,
+   "w": 83,
    "tier": "High",
    "section": "Anatomy Exam 4 › Lower extremity",
    "exam": "anatomy-exam4",
    "by": {
-    "anatomy-exam4": 92
+    "anatomy-exam4": 83
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "2nd image question on obturator internus (×0.90)"
    ]
   },
   "an-090": {
-   "w": 92,
+   "w": 83,
    "tier": "High",
    "section": "Anatomy Exam 4 › Lower extremity",
    "exam": "anatomy-exam4",
    "by": {
-    "anatomy-exam4": 92
+    "anatomy-exam4": 83
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "2nd image question on tensor fasciae latae (×0.90)"
    ]
   },
   "an-091": {
@@ -324,59 +1163,63 @@
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)"
    ]
   },
   "an-092": {
-   "w": 92,
+   "w": 83,
    "tier": "High",
    "section": "Anatomy Exam 4 › Lower extremity",
    "exam": "anatomy-exam4",
    "by": {
-    "anatomy-exam4": 92
+    "anatomy-exam4": 83
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "2nd image question on semimembranosus (×0.90)"
    ]
   },
   "an-093": {
-   "w": 92,
+   "w": 83,
    "tier": "High",
    "section": "Anatomy Exam 4 › Lower extremity",
    "exam": "anatomy-exam4",
    "by": {
-    "anatomy-exam4": 92
+    "anatomy-exam4": 83
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "2nd image question on sartorius (×0.90)"
    ]
   },
   "an-094": {
-   "w": 92,
+   "w": 83,
    "tier": "High",
    "section": "Anatomy Exam 4 › Lower extremity",
    "exam": "anatomy-exam4",
    "by": {
-    "anatomy-exam4": 92
+    "anatomy-exam4": 83
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "2nd image question on pectineus (×0.90)"
    ]
   },
   "an-095": {
-   "w": 92,
+   "w": 83,
    "tier": "High",
    "section": "Anatomy Exam 4 › Lower extremity",
    "exam": "anatomy-exam4",
    "by": {
-    "anatomy-exam4": 92
+    "anatomy-exam4": 83
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "2nd image question on vastus medialis (×0.90)"
    ]
   },
   "an-096": {
@@ -389,7 +1232,7 @@
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)"
    ]
   },
   "an-097": {
@@ -402,20 +1245,21 @@
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)"
    ]
   },
   "an-098": {
-   "w": 92,
+   "w": 83,
    "tier": "High",
    "section": "Anatomy Exam 4 › Lower extremity",
    "exam": "anatomy-exam4",
    "by": {
-    "anatomy-exam4": 92
+    "anatomy-exam4": 83
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "2nd image question on gastrocnemius medial head (×0.90)"
    ]
   },
   "an-099": {
@@ -428,7 +1272,7 @@
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)"
    ]
   },
   "an-100": {
@@ -441,7 +1285,7 @@
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)"
    ]
   },
   "an-101": {
@@ -454,7 +1298,7 @@
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)"
    ]
   },
   "an-102": {
@@ -467,7 +1311,7 @@
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)"
    ]
   },
   "an-103": {
@@ -480,7 +1324,7 @@
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)"
    ]
   },
   "an-104": {
@@ -493,7 +1337,7 @@
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)"
    ]
   },
   "an-105": {
@@ -506,7 +1350,7 @@
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)"
    ]
   },
   "an-106": {
@@ -519,7 +1363,7 @@
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)"
    ]
   },
   "an-107": {
@@ -532,7 +1376,801 @@
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)"
+   ]
+  },
+  "an-108": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)"
+   ]
+  },
+  "an-109": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)"
+   ]
+  },
+  "an-110": {
+   "w": 83,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 83
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "2nd image question on ischial tuberosity (×0.90)"
+   ]
+  },
+  "an-111": {
+   "w": 83,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 83
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "2nd image question on rectus femoris (×0.90)"
+   ]
+  },
+  "an-112": {
+   "w": 75,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 75
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "3rd image question on sartorius (×0.81)"
+   ]
+  },
+  "an-113": {
+   "w": 75,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 75
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "3rd image question on rectus femoris (×0.81)"
+   ]
+  },
+  "an-114": {
+   "w": 75,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 75
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "3rd image question on tensor fasciae latae (×0.81)"
+   ]
+  },
+  "an-115": {
+   "w": 83,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 83
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "2nd image question on vastus lateralis (×0.90)"
+   ]
+  },
+  "an-116": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)"
+   ]
+  },
+  "an-117": {
+   "w": 75,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 75
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "3rd image question on semimembranosus (×0.81)"
+   ]
+  },
+  "an-118": {
+   "w": 67,
+   "tier": "Medium",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 67
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "4th image question on sartorius (×0.73)"
+   ]
+  },
+  "an-119": {
+   "w": 83,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 83
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "2nd image question on biceps femoris (×0.90)"
+   ]
+  },
+  "an-120": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)"
+   ]
+  },
+  "an-121": {
+   "w": 65,
+   "tier": "Medium",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 65
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "5th image question on sartorius (×0.71)"
+   ]
+  },
+  "an-122": {
+   "w": 67,
+   "tier": "Medium",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 67
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "4th image question on semimembranosus (×0.73)"
+   ]
+  },
+  "an-123": {
+   "w": 75,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 75
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "3rd image question on biceps femoris (×0.81)"
+   ]
+  },
+  "an-124": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)"
+   ]
+  },
+  "an-125": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)"
+   ]
+  },
+  "an-126": {
+   "w": 83,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 83
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "2nd image question on navicular (×0.90)"
+   ]
+  },
+  "an-127": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)"
+   ]
+  },
+  "an-128": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)"
+   ]
+  },
+  "an-129": {
+   "w": 67,
+   "tier": "Medium",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 67
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "4th image question on rectus femoris (×0.73)"
+   ]
+  },
+  "an-130": {
+   "w": 65,
+   "tier": "Medium",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 65
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "6th image question on sartorius (×0.71)"
+   ]
+  },
+  "an-131": {
+   "w": 83,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 83
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "2nd image question on gracilis (×0.90)"
+   ]
+  },
+  "an-132": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)"
+   ]
+  },
+  "an-133": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)"
+   ]
+  },
+  "an-134": {
+   "w": 67,
+   "tier": "Medium",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 67
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "4th image question on biceps femoris (×0.73)"
+   ]
+  },
+  "an-135": {
+   "w": 83,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 83
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "2nd image question on gluteus maximus (×0.90)"
+   ]
+  },
+  "an-136": {
+   "w": 65,
+   "tier": "Medium",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 65
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "5th image question on rectus femoris (×0.71)"
+   ]
+  },
+  "an-137": {
+   "w": 75,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 75
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "3rd image question on vastus medialis (×0.81)"
+   ]
+  },
+  "an-138": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)"
+   ]
+  },
+  "an-139": {
+   "w": 75,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 75
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "3rd image question on vastus lateralis (×0.81)"
+   ]
+  },
+  "an-140": {
+   "w": 65,
+   "tier": "Medium",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 65
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "5th image question on biceps femoris (×0.71)"
+   ]
+  },
+  "an-141": {
+   "w": 67,
+   "tier": "Medium",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 67
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "4th image question on vastus medialis (×0.73)"
+   ]
+  },
+  "an-142": {
+   "w": 67,
+   "tier": "Medium",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 67
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "4th image question on vastus lateralis (×0.73)"
+   ]
+  },
+  "an-143": {
+   "w": 75,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 75
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "3rd image question on gracilis (×0.81)"
+   ]
+  },
+  "an-144": {
+   "w": 65,
+   "tier": "Medium",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 65
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "7th image question on sartorius (×0.71)"
+   ]
+  },
+  "an-145": {
+   "w": 83,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 83
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "2nd image question on obturator externus (×0.90)"
+   ]
+  },
+  "an-146": {
+   "w": 65,
+   "tier": "Medium",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 65
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "5th image question on vastus lateralis (×0.71)"
+   ]
+  },
+  "an-147": {
+   "w": 65,
+   "tier": "Medium",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 65
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "5th image question on semimembranosus (×0.71)"
+   ]
+  },
+  "an-148": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)"
+   ]
+  },
+  "an-149": {
+   "w": 65,
+   "tier": "Medium",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 65
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "6th image question on biceps femoris (×0.71)"
+   ]
+  },
+  "an-150": {
+   "w": 65,
+   "tier": "Medium",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 65
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "5th image question on vastus medialis (×0.71)"
+   ]
+  },
+  "an-151": {
+   "w": 65,
+   "tier": "Medium",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 65
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "6th image question on semimembranosus (×0.71)"
+   ]
+  },
+  "an-152": {
+   "w": 65,
+   "tier": "Medium",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 65
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "7th image question on semimembranosus (×0.71)"
+   ]
+  },
+  "an-153": {
+   "w": 83,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 83
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "2nd image question on semitendinosus tendon (×0.90)"
+   ]
+  },
+  "an-154": {
+   "w": 83,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 83
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "2nd image question on popliteus (×0.90)"
+   ]
+  },
+  "an-155": {
+   "w": 83,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 83
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "2nd image question on gastrocnemius (×0.90)"
+   ]
+  },
+  "an-156": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)"
+   ]
+  },
+  "an-157": {
+   "w": 83,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 83
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "2nd image question on lateral meniscus posterior horn (×0.90)"
+   ]
+  },
+  "an-158": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)"
+   ]
+  },
+  "an-159": {
+   "w": 83,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 83
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "2nd image question on talus (×0.90)"
+   ]
+  },
+  "an-160": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)"
+   ]
+  },
+  "an-161": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)"
+   ]
+  },
+  "an-162": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)"
+   ]
+  },
+  "an-163": {
+   "w": 75,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 75
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "3rd image question on navicular (×0.81)"
+   ]
+  },
+  "an-164": {
+   "w": 83,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 83
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)",
+    "2nd image question on lateral cuneiform (×0.90)"
+   ]
+  },
+  "an-165": {
+   "w": 92,
+   "tier": "High",
+   "section": "Anatomy Exam 4 › Lower extremity",
+   "exam": "anatomy-exam4",
+   "by": {
+    "anatomy-exam4": 92
+   },
+   "why": [
+    "Lower extremity: the Exam #4 block",
+    "image identification on the review deck's scans, like the exam (×1.2)"
    ]
   },
   "an-001": {
@@ -752,7 +2390,7 @@
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)"
    ]
   },
   "an-025": {
@@ -765,7 +2403,7 @@
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)"
    ]
   },
   "an-026": {
@@ -778,7 +2416,7 @@
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)"
    ]
   },
   "an-027": {
@@ -791,7 +2429,7 @@
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)"
    ]
   },
   "an-028": {
@@ -804,7 +2442,7 @@
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)"
    ]
   },
   "an-029": {
@@ -817,7 +2455,7 @@
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)"
    ]
   },
   "an-030": {
@@ -830,7 +2468,7 @@
    },
    "why": [
     "Lower extremity: the Exam #4 block",
-    "image identification, like the exam (×1.2)"
+    "image identification on the review deck's scans, like the exam (×1.2)"
    ]
   },
   "an-031": {

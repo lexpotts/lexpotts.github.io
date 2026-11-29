@@ -4387,5 +4387,109 @@
       "Anatomy",
       "Procedures"
     ]
+  },
+  {
+    "t": "TFL",
+    "a": [
+      "tensor fasciae latae",
+      "tensor fascia latae"
+    ],
+    "cs": true,
+    "d": "Tensor fasciae latae: the small anterolateral hip muscle from the ASIS into the iliotibial tract."
+  },
+  {
+    "t": "Gerdy's tubercle",
+    "a": [
+      "Gerdy tubercle",
+      "Gerdy"
+    ],
+    "d": "The bump on the anterolateral proximal tibia where the iliotibial band inserts."
+  },
+  {
+    "t": "DIP",
+    "a": [
+      "DIP joint",
+      "distal interphalangeal joint"
+    ],
+    "cs": true,
+    "d": "Distal interphalangeal joint: between the middle and distal phalanges of a finger or toe."
+  },
+  {
+    "t": "PIP",
+    "a": [
+      "PIP joint",
+      "proximal interphalangeal joint"
+    ],
+    "cs": true,
+    "d": "Proximal interphalangeal joint: between the proximal and middle phalanges of a finger or toe."
+  },
+  {
+    "t": "interphalangeal joint",
+    "a": [
+      "interphalangeal joints"
+    ],
+    "d": "A joint between two phalanges of the same finger or toe."
+  },
+  {
+    "t": "linea aspera",
+    "d": "The rough ridge down the back of the femoral shaft where the adductors and other thigh muscles attach."
+  },
+  {
+    "t": "adductor tubercle",
+    "d": "A small bump above the medial femoral condyle where adductor magnus inserts."
+  },
+  {
+    "t": "trochanteric fossa",
+    "d": "A pit on the medial side of the greater trochanter where obturator externus inserts."
+  },
+  {
+    "t": "intercondylar eminence",
+    "a": [
+      "intercondylar tubercle",
+      "intercondylar tubercles",
+      "medial intercondylar tubercle",
+      "lateral intercondylar tubercle"
+    ],
+    "d": "The raised area between the two tibial plateaus, with medial and lateral intercondylar tubercles; the cruciate ligaments and menisci attach around it."
+  },
+  {
+    "t": "tibial plateau",
+    "a": [
+      "tibial plateaus"
+    ],
+    "d": "The flat upper surface of the tibia (its medial and lateral condyles) that the femoral condyles rest on."
+  },
+  {
+    "t": "tibial tuberosity",
+    "d": "The bump on the front of the proximal tibia where the patellar ligament inserts."
+  },
+  {
+    "t": "iliac fossa",
+    "d": "The smooth hollow on the inner surface of the ilium, filled by the iliacus muscle."
+  },
+  {
+    "t": "obturator membrane",
+    "d": "The sheet of connective tissue closing most of the obturator foramen; the obturator internus and externus lie on either side of it."
+  },
+  {
+    "t": "fascia lata",
+    "d": "The deep fascia wrapping the thigh muscles; it thickens laterally into the iliotibial tract."
+  },
+  {
+    "t": "hamstrings",
+    "a": [
+      "hamstring",
+      "hamstring group"
+    ],
+    "d": "The posterior thigh muscles: biceps femoris (lateral), semitendinosus and semimembranosus (medial). They extend the hip and flex the knee."
+  },
+  {
+    "t": "quadriceps femoris",
+    "a": [
+      "quadriceps",
+      "vasti",
+      "quadriceps group"
+    ],
+    "d": "The four anterior thigh muscles: rectus femoris and vastus lateralis, medialis and intermedius. They join in the quadriceps tendon and extend the knee."
   }
 ]

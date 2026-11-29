@@ -198,7 +198,7 @@ section{display:flex;flex-direction:column;gap:12px}
       <div id="exam-weights" hidden>
         <div class="label" id="exam-weights-label">Weight the smart mix for</div>
         <div class="row" id="exam-checks" role="group" aria-labelledby="exam-weights-label"></div>
-        <p class="topic-key">Questions likely on the ticked exams come first. Untick every exam to order by missed and new only.</p>
+        <p class="topic-key">Questions likely on the ticked exams come first, with a nudge toward whichever exam is soonest. Untick every exam to order by missed and new only.</p>
       </div>
       <div class="label">How many</div>
       <div class="row" id="counts">
@@ -537,12 +537,20 @@ let WEIGHTS = null, WMETA = null;
 // Exams the student has unticked (stored as "off" so a newly added exam starts ticked).
 function examsOff(){ try { return new Set(JSON.parse(store.get('quiz-exams-off', '[]')) || []) } catch { return new Set() } }
 const activeExams = () => { const off = examsOff(); return (WMETA?.exams || []).filter(e => !off.has(e.id)) };
-// A question's weight for the ticked exams: its highest weight on any of them (files without per-exam
-// weights fall back to the single combined weight).
+// Nearer exams count a little more: up to ×1.25 as an exam's date comes within three weeks (none for an
+// exam without a date). Without it, a big bank for a later exam (Anatomy's image questions) would fill
+// every round ahead of the next exam's questions.
+function soonness(e){
+  if (!e.date) return 1;
+  const days = (new Date(e.date + 'T12:00:00') - Date.now()) / 864e5;
+  return days < 0 ? 1 : 1 + 0.25 * Math.max(0, Math.min(1, (21 - days) / 21));
+}
+// A question's weight for the ticked exams: its highest (date-adjusted) weight on any of them (files
+// without per-exam weights fall back to the single combined weight).
 function weightOf(q){
   const v = WEIGHTS?.[q.id]; if (!v) return undefined;
   if (!v.by || !WMETA?.exams) return v.w;
-  let m = 0; for (const e of activeExams()) m = Math.max(m, v.by[e.id] || 0); return m;
+  let m = 0; for (const e of activeExams()) m = Math.max(m, (v.by[e.id] || 0) * soonness(e)); return m;
 }
 const weightsOn = () => !!WEIGHTS && (!WMETA?.exams || activeExams().length > 0);
 const examDate = (d, opt) => new Date(d + 'T12:00:00').toLocaleDateString([], opt);
