@@ -39,6 +39,7 @@ h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0;line-height:
 h1{font-size:1.25rem;letter-spacing:-.01em}
 h1 small{font:500 .75rem var(--font-mono);color:var(--muted);margin-left:8px;letter-spacing:.04em}
 .sync{flex-basis:100%;font:500 .8rem var(--font-mono);color:var(--warn);letter-spacing:.02em}
+.sync.ok{color:var(--good)}
 h2{font-size:1.15rem}
 .who{display:flex;align-items:center;gap:8px;font-size:.9rem;color:var(--muted)}
 .who input{width:8em;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
@@ -636,7 +637,7 @@ function startRound(qs){
   round = { qs, i:0, results:[], session: Date.now().toString(36), who: who(), openTopics: unfinishedTopics(who()) };
   show('quiz'); renderQ();
 }
-$('#go').onclick = () => { const p = pickRound(pool()); if(!p.length){ $('#pool-note').textContent='Nothing to quiz with these settings.'; return } startRound(p) };
+$('#go').onclick = async () => { await unlocking; const p = pickRound(pool()); if(!p.length){ $('#pool-note').textContent='Nothing to quiz with these settings.'; return } startRound(p) };
 
 $('#q-img').addEventListener('click', e => e.currentTarget.classList.toggle('zoom'));
 let picked = new Set(), order = [], t0 = 0, answered = false;
@@ -1035,6 +1036,13 @@ $('#export').onclick = async () => {
   const a = Object.assign(document.createElement('a'), { href: url, download: `mri-quiz-progress-${new Date().toISOString().slice(0, 10)}.json` });
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000);
 };
+// Merge: answers are keyed by uid, so loading the same ones twice adds nothing.
+async function mergeAnswers(list){
+  const have = new Set((await answersAll()).map(a => a.uid));
+  let added = 0;
+  for (const a of list) if (a && a.uid && a.qid && !have.has(a.uid)) { await answersPut(a); added++ }
+  return added;
+}
 $('#import').onclick = () => $('#import-file').click();
 $('#import-file').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
@@ -1042,15 +1050,49 @@ $('#import-file').onchange = async e => {
   try {
     const data = JSON.parse(await f.text());
     if (data.app !== PROGRESS_APP || !Array.isArray(data.answers)) throw new Error('not a progress file');
-    // Merge: answers are keyed by uid, so loading the same file twice adds nothing.
-    const have = new Set((await answersAll()).map(a => a.uid));
-    let added = 0;
-    for (const a of data.answers) if (a && a.uid && a.qid && !have.has(a.uid)) { await answersPut(a); added++ }
+    const added = await mergeAnswers(data.answers);
     for (const fl of data.flags || []) if (fl && fl.uid) await flagsPut(fl);
     msg.textContent = added ? `Loaded ${added} answers from the file.` : 'Nothing new in that file: those answers are already here.';
     await loadStatic();
   } catch { msg.textContent = 'That file could not be read as quiz progress.' }
 };
+
+// ---------- static mode: saved history unlocked by name ----------
+// The site may carry one encrypted history (history-pack.json, tools/export-history.js). The name typed in
+// the "Quizzing" box is the passphrase: the page doesn't know the right one, it just tries each name entered
+// and stays silent if the file doesn't open. On a match the answers are merged into this browser under that
+// name, and progress continues here as usual. A newer pack (new CONFIG.history id) is merged on the next visit.
+let unlocking = Promise.resolve();   // Start waits for this, so the first round already uses the history
+async function unlockHistory(typed){
+  const name = typed.trim().toLowerCase();   // phones like to capitalize the first letter
+  if (!STATIC || !CONFIG.history || !name || name === DEFAULT_WHO.toLowerCase() || !crypto.subtle) return;
+  const tried = CONFIG.history + ':' + name;
+  if (store.get('quiz-history-tried', '') === tried) return;   // known not to match
+  const useName = n => { if (who().toLowerCase() === name) { whoEl.value = n; store.set('quiz-who', n) } };
+  if (store.get('quiz-history-loaded', '') === tried && HISTORY.some(h => h.who === name)) {   // already here
+    useName(name); renderPicker(); renderStats(); renderProgressCard(); return;
+  }
+  try {
+    const p = await getJSON('history-pack.json?v=' + CONFIG.history);
+    if (p.format !== 1) return;
+    const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(name), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(p.salt), iterations: p.iterations },
+      base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    let plain;
+    try { plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(p.iv) }, key, bytes(p.data)) }
+    catch { store.set('quiz-history-tried', tried); return }   // not this name: an ordinary user
+    const data = JSON.parse(new TextDecoder().decode(plain));
+    const added = await mergeAnswers(data.answers);
+    requestPersist();
+    useName(data.who);
+    await loadStatic();
+    const el = $('#sync'); el.hidden = false; el.classList.add('ok');
+    el.textContent = added ? `Loaded ${added} saved ${added === 1 ? 'answer' : 'answers'}. New answers are saved in this browser.` : 'Your saved answers are already here.';
+    store.set('quiz-history-loaded', tried);
+  } catch {}   // offline or storage trouble: tried again on the next visit or when the name is entered again
+}
+function checkHistory(){ const name = who(); return unlocking = unlocking.then(() => unlockHistory(name)) }
 
 // ---------- start: decide the mode, then load ----------
 (async function boot(){
@@ -1072,9 +1114,13 @@ $('#import-file').onchange = async e => {
     if (!store.get('quiz-who', '')) whoEl.value = DEFAULT_WHO;
   }
   maybeUpdate();
-  load();
+  await load();
+  checkHistory();
 })();
-whoEl.addEventListener('change', () => renderProgressCard());
+whoEl.addEventListener('change', () => {
+  if (STATIC) { $('#sync').hidden = true; checkHistory() }
+  renderProgressCard();
+});
 </script>
 </body>
 </html>
