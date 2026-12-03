@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>window.STATIC_SITE = true;</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slice prescription trainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#f3f6f8; --surface:#ffffff; --ink:#14212b; --muted:#5b6b78; --line:#d6e0e7;
+  --accent:#2456c9; --accent-ink:#ffffff; --accent-soft:#e3eafb;
+  --good:#1f7a4d; --good-soft:#e2f4ea; --mid:#a86a00; --mid-soft:#fbf0d9; --bad:#b3261e; --bad-soft:#fbe4e2;
+  --font-display:"Space Grotesk",system-ui,sans-serif;
+  --font-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --r:14px}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0d151b; --surface:#15212a; --ink:#e6eef3; --muted:#93a5b2; --line:#26353f;
+  --accent:#7ea2ff; --accent-ink:#0a1633; --accent-soft:#1a2747;
+  --good:#5fd39a; --good-soft:#123326; --mid:#e7b84b; --mid-soft:#33290f; --bad:#ff8a80; --bad-soft:#3a1a18; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 var(--font-body)}
+a{color:var(--accent)}
+button{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bar h1{font:700 1.15rem var(--font-display);margin:0;margin-right:auto}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  padding:7px 14px;cursor:pointer;text-decoration:none;color:var(--ink);font-size:.92rem}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn[hidden]{display:none}
+.layout{max-width:1180px;margin:0 auto;padding:16px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px;align-items:start}
+nav{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;display:flex;flex-direction:column;gap:2px}
+nav h3{margin:10px 10px 4px}
+nav a{display:flex;gap:8px;padding:6px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:.9rem;line-height:1.3;align-items:center}
+nav a:hover{background:var(--surface)}
+nav a[aria-current="true"]{background:var(--accent-soft);font-weight:700}
+nav a .best{margin-left:auto;font:500 .75rem var(--font-mono);color:var(--muted)}
+nav a .best.good{color:var(--good)} nav a .best.mid{color:var(--mid)} nav a .best.bad{color:var(--bad)}
+main{min-width:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,1fr);gap:16px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.where{font:500 .78rem var(--font-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+h2{font:700 1.4rem/1.2 var(--font-display);margin:4px 0 10px}
+h3{font:700 .78rem var(--font-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 6px}
+.stage{position:relative;background:#000;border-radius:var(--r);overflow:hidden;user-select:none;-webkit-user-select:none}
+.stage img{display:block;width:100%;height:auto;pointer-events:none}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.stage svg.dragging{cursor:grabbing}
+.readout{display:flex;gap:14px;flex-wrap:wrap;font:500 .8rem var(--font-mono);color:var(--muted);margin-top:8px}
+.how{font-size:.88rem;color:var(--muted);margin:8px 0 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+ul.rule{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+.result{border-radius:10px;padding:12px 14px;margin-top:14px}
+.result.good{background:var(--good-soft)} .result.mid{background:var(--mid-soft)} .result.bad{background:var(--bad-soft)}
+.result .score{font:700 1.6rem var(--font-display)}
+.result ul{margin:6px 0 0;padding-left:1.1em}
+.result li.ok::marker{content:"✓  ";color:var(--good)}
+.result li.no::marker{content:"✗  ";color:var(--bad)}
+.result li.meh::marker{content:"~  ";color:var(--mid)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin-top:8px}
+.legend[hidden]{display:none}
+.legend i{display:inline-block;width:18px;height:0;border-top:3px solid;vertical-align:middle;margin-right:5px}
+figure{margin:14px 0 0}
+figure img{width:100%;border-radius:10px;border:1px solid var(--line)}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:4px}
+.src{font:500 .78rem var(--font-mono);color:var(--muted);margin-top:10px}
+details summary{cursor:pointer;color:var(--accent)}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  nav{position:static;max-height:none;flex-direction:row;flex-wrap:wrap}
+  nav h3{display:none}
+  nav a{background:var(--surface);border:1px solid var(--line)}
+  main{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <h1>Slice prescription trainer</h1>
+  <a class="btn" href="./">Home</a>
+  <a class="btn" href="quiz.html">Quiz</a>
+</div></header>
+<div class="layout">
+  <nav id="nav" aria-label="Drills"></nav>
+  <main>
+    <section>
+      <div class="stage" id="stage">
+        <img id="img" alt="">
+        <svg id="svg" aria-label="Slice stack: drag to move, drag the round handle to rotate, drag the square handles to set the first and last slice"></svg>
+      </div>
+      <div class="readout" id="readout"></div>
+      <p class="how">Drag the stack to move it. Drag the <b>round handle</b> to angle it, and the two <b>square handles</b> to set the first and last slice.
+        Keyboard: arrows move, <kbd>[</kbd> <kbd>]</kbd> rotate.</p>
+      <div class="legend" id="legend" hidden>
+        <span><i style="border-color:#4fa3ff"></i>Your slices</span>
+        <span><i style="border-color:#3ddc84;border-top-style:dashed"></i>Reference slices</span>
+        <span><i style="border-color:#ffd23f"></i>Line they follow</span>
+        <span>● must cover &nbsp; <span style="color:#ff6b6b">●</span> past here is wasted</span>
+      </div>
+    </section>
+    <section class="card" id="card"></section>
+  </main>
+</div>
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const $ = id => document.getElementById(id);
+const BEST_KEY = 'prescribe-best';
+const best = JSON.parse(localStorage.getItem(BEST_KEY) || '{}');
+let TASKS = [], task = null, W = 0, H = 0;
+// The stack: center (px), angle of the slice lines (radians), first/last slice offsets along the normal (px), half length.
+let st = null, checked = null, showRule = false;
+
+const tone = s => s >= 85 ? 'good' : s >= 60 ? 'mid' : 'bad';
+const P = p => [p[0] / 100 * W, p[1] / 100 * H];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1];
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1]];
+const dirs = th => { const u = [Math.cos(th), Math.sin(th)]; return { u, n: [-u[1], u[0]] }; };
+const deg = r => r * 180 / Math.PI;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function refAngle(t) {
+  const a = P(t.axis.a), b = P(t.axis.b);
+  return Math.atan2(b[1] - a[1], b[0] - a[0]) + (t.axis.rel === 'perp' ? Math.PI / 2 : 0);
+}
+// Angle between two line directions, 0–90°.
+function lineErr(a, b) { let d = Math.abs(deg(a - b)) % 180; return d > 90 ? 180 - d : d; }
+
+function startState() {
+  // Start straight-ish but off, so every drill needs a real move: random tilt, a thin stack off-center.
+  const tilt = (Math.random() < .5 ? -1 : 1) * (12 + Math.random() * 18);
+  const th = (Math.random() < .5 ? 0 : Math.PI / 2) + tilt * Math.PI / 180;
+  const d = Math.min(W, H);
+  return { c: [W * (.4 + Math.random() * .2), H * (.4 + Math.random() * .2)], th, n0: -d * .12, n1: d * .12, L: Math.hypot(W, H) * .6 };
+}
+
+// ---------- drawing ----------
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.append(e); return e; }
+function px() { return W / $('svg').getBoundingClientRect().width || 1; } // image px per screen px
+
+function drawStack(g, s, color, dashed, k, count) {
+  const { u, n } = dirs(s.th), N = count;
+  for (let i = 0; i < N; i++) {
+    const off = s.n0 + (s.n1 - s.n0) * i / (N - 1);
+    const c = [s.c[0] + n[0] * off, s.c[1] + n[1] * off];
+    el('line', { x1: c[0] - u[0] * s.L, y1: c[1] - u[1] * s.L, x2: c[0] + u[0] * s.L, y2: c[1] + u[1] * s.L,
+      stroke: color, 'stroke-width': (i === 0 || i === N - 1 ? 2.2 : 1.1) * k, 'stroke-dasharray': dashed ? `${5 * k} ${4 * k}` : '',
+      opacity: i === 0 || i === N - 1 ? 1 : .75 }, g);
+  }
+}
+
+function draw() {
+  const svg = $('svg'); svg.innerHTML = ''; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const k = px(), t = task, s = st;
+  const { u, n } = dirs(s.th);
+  // slab body (for dragging)
+  const corners = [[s.n0, -s.L], [s.n0, s.L], [s.n1, s.L], [s.n1, -s.L]].map(([a, b]) => `${s.c[0] + n[0] * a + u[0] * b},${s.c[1] + n[1] * a + u[1] * b}`);
+  el('polygon', { points: corners.join(' '), fill: '#4fa3ff', 'fill-opacity': .12, 'data-h': 'move' }, svg);
+  if (checked) drawReveal(svg, k);
+  drawStack(el('g', { 'pointer-events': 'none' }, svg), s, '#4fa3ff', false, k, nSlices());
+  // slice numbers
+  for (const [off, lab] of [[s.n0, '1'], [s.n1, String(nSlices())]]) {
+    const p = [s.c[0] + n[0] * off - u[0] * s.L * .55, s.c[1] + n[1] * off - u[1] * s.L * .55];
+    el('text', { x: p[0], y: p[1], fill: '#fff', 'font-size': 13 * k, 'font-family': 'JetBrains Mono, monospace', stroke: '#000', 'stroke-width': 3 * k, 'paint-order': 'stroke', 'pointer-events': 'none' }, svg).textContent = lab;
+  }
+  if (!checked) {
+    // handles: squares at the first/last slice, circle at the end of the center line
+    const R = 11 * k;
+    for (const [off, h] of [[s.n0, 'n0'], [s.n1, 'n1']]) {
+      const p = [s.c[0] + n[0] * off, s.c[1] + n[1] * off];
+      el('rect', { x: p[0] - R, y: p[1] - R, width: 2 * R, height: 2 * R, rx: 3 * k, fill: '#4fa3ff', stroke: '#fff', 'stroke-width': 2 * k, 'data-h': h }, svg);
+    }
+    const rl = Math.min(s.L * .45, Math.min(W, H) * .4);
+    const rp = [s.c[0] + u[0] * rl, s.c[1] + u[1] * rl];
+    el('line', { x1: s.c[0], y1: s.c[1], x2: rp[0], y2: rp[1], stroke: '#fff', 'stroke-width': 1.5 * k, 'stroke-dasharray': `${3 * k} ${3 * k}`, 'pointer-events': 'none' }, svg);
+    el('circle', { cx: rp[0], cy: rp[1], r: R * 1.1, fill: '#ffd23f', stroke: '#000', 'stroke-width': 2 * k, 'data-h': 'rot' }, svg);
+  }
+  readout();
+}
+function nSlices() { return Math.max(2, Math.round((st.n1 - st.n0) / (Math.min(W, H) * .02)) + 1); }
+
+function drawReveal(svg, k) {
+  const t = task, g = el('g', { 'pointer-events': 'none' }, svg);
+  const r = refStack();
+  drawStack(g, r, '#3ddc84', true, k, 9);
+  const a = P(t.axis.a), b = P(t.axis.b);
+  el('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: '#ffd23f', 'stroke-width': 3.5 * k, 'stroke-linecap': 'round' }, g);
+  label(g, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], t.axis.label, '#ffd23f', k);
+  for (const q of t.need) { const p = P(q.p); el('circle', { cx: p[0], cy: p[1], r: 6 * k, fill: '#3ddc84', stroke: '#000', 'stroke-width': 1.5 * k }, g); label(g, p, q.t, '#3ddc84', k); }
+  for (const q of t.limit || []) { const p = P(q.p); el('circle', { cx: p[0], cy: p[1], r: 5 * k, fill: '#ff6b6b', stroke: '#000', 'stroke-width': 1.5 * k }, g); }
+}
+function label(g, p, text, color, k) {
+  // Put the label on the outer side of the point (left half → text runs left), flipping if it would run off the image.
+  const wText = text.length * 13 * k * .55;
+  let right = p[0] >= W / 2;
+  if (right && p[0] + 10 * k + wText > W) right = false;
+  if (!right && p[0] - 10 * k - wText < 0) right = true;
+  el('text', { x: p[0] + (right ? 10 : -10) * k, y: p[1] - 8 * k, fill: color, 'font-size': 13 * k, 'font-weight': 700, 'text-anchor': right ? 'start' : 'end',
+    'font-family': 'Atkinson Hyperlegible, sans-serif', stroke: '#000', 'stroke-width': 3.5 * k, 'paint-order': 'stroke' }, g).textContent = text;
+}
+// The reference stack: the reference angle, spanning the "need" points.
+function refStack() {
+  const th = refAngle(task), { n } = dirs(th), c = [W / 2, H / 2];
+  const pr = task.need.map(q => dot(sub(P(q.p), c), n));
+  const lo = Math.min(...pr), hi = Math.max(...pr), mid = (lo + hi) / 2;
+  return { c: [c[0] + n[0] * mid, c[1] + n[1] * mid], th, n0: lo - mid, n1: hi - mid, L: Math.hypot(W, H) * .6 };
+}
+
+function readout() {
+  let a = ((deg(st.th) % 180) + 180) % 180; // 0 = horizontal lines, 90 = vertical
+  const tiltFromH = a > 90 ? a - 180 : a;
+  $('readout').innerHTML = `<span>${nSlices()} slices</span><span>angle ${tiltFromH.toFixed(0)}° from horizontal</span>`;
+}
+
+// ---------- dragging ----------
+let drag = null;
+function toImg(e) { const r = $('svg').getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; }
+$('svg').addEventListener('pointerdown', e => {
+  if (checked) return;
+  const h = e.target.getAttribute('data-h'); if (!h) return;
+  e.preventDefault(); $('svg').setPointerCapture(e.pointerId); $('svg').classList.add('dragging');
+  drag = { h, start: toImg(e), s: { ...st, c: [...st.c] } };
+});
+$('svg').addEventListener('pointermove', e => {
+  if (!drag) return;
+  const p = toImg(e), s0 = drag.s, { n } = dirs(s0.th), minGap = Math.min(W, H) * .03;
+  if (drag.h === 'move') { const d = sub(p, drag.start); st.c = [s0.c[0] + d[0], s0.c[1] + d[1]]; }
+  else if (drag.h === 'rot') st.th = Math.atan2(p[1] - s0.c[1], p[0] - s0.c[0]);
+  else {
+    // Moving one end keeps the other end fixed: recenter so the far slice stays put.
+    const off = dot(sub(p, s0.c), n);
+    let n0 = s0.n0, n1 = s0.n1;
+    if (drag.h === 'n0') n0 = Math.min(off, n1 - minGap); else n1 = Math.max(off, n0 + minGap);
+    const mid = (n0 + n1) / 2;
+    st.c = [s0.c[0] + n[0] * mid, s0.c[1] + n[1] * mid]; st.n0 = n0 - mid; st.n1 = n1 - mid;
+  }
+  draw();
+});
+const end = () => { drag = null; $('svg').classList.remove('dragging'); };
+$('svg').addEventListener('pointerup', end); $('svg').addEventListener('pointercancel', end);
+document.addEventListener('keydown', e => {
+  if (checked || !st || e.target.closest('input,textarea')) return;
+  const step = Math.min(W, H) * .01, m = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
+  if (m) { st.c = [st.c[0] + m[0], st.c[1] + m[1]]; e.preventDefault(); draw(); }
+  else if (e.key === '[' || e.key === ']') { st.th += (e.key === ']' ? 1 : -1) * Math.PI / 180; draw(); }
+  else if (e.key === 'Enter') check();
+});
+addEventListener('resize', () => st && draw());
+
+// ---------- grading ----------
+function grade() {
+  const t = task, s = st, { u, n } = dirs(s.th);
+  const tolPx = Math.hypot(W, H) * .025;
+  const err = lineErr(s.th, refAngle(t));
+  const items = [];
+  const angPts = err <= t.tol ? 50 : Math.max(0, 50 * (1 - (err - t.tol) / (2 * t.tol)));
+  const how = t.axis.rel === 'perp' ? 'perpendicular to' : 'parallel to';
+  if (err <= t.tol) items.push(['ok', `Angle: ${err.toFixed(0)}° off, within ${t.tol}°. Slices run ${how} the ${t.axis.label.toLowerCase()}.`]);
+  else items.push([err <= 2 * t.tol ? 'meh' : 'no', `Angle: ${err.toFixed(0)}° off. The slices should run ${how} the ${t.axis.label.toLowerCase()}.`]);
+  let covPts = 0;
+  for (const q of t.need) {
+    const d = sub(P(q.p), s.c), off = dot(d, n), along = Math.abs(dot(d, u));
+    const inside = off >= s.n0 - tolPx && off <= s.n1 + tolPx && along <= s.L;
+    if (inside) covPts += 40 / t.need.length;
+    items.push([inside ? 'ok' : 'no', inside ? `Covers: ${q.t}` : `Misses: ${q.t}`]);
+  }
+  let effPts = 10;
+  for (const q of t.limit || []) {
+    const off = dot(sub(P(q.p), s.c), n);
+    if (off > s.n0 + tolPx && off < s.n1 - tolPx) { effPts -= 5; items.push(['meh', `Goes past: ${q.t}. Extra slices add scan time.`]); }
+  }
+  const score = Math.round(angPts + covPts + Math.max(0, effPts));
+  return { score, items, err };
+}
+
+function check() {
+  if (checked) return;
+  checked = grade();
+  if (!(task.id in best) || checked.score > best[task.id]) { best[task.id] = checked.score; localStorage.setItem(BEST_KEY, JSON.stringify(best)); }
+  showRule = true; render(); renderNav();
+}
+
+// ---------- page ----------
+function renderNav() {
+  const nav = $('nav'); nav.innerHTML = '';
+  let region = null;
+  for (const t of TASKS) {
+    if (t.region !== region) { region = t.region; const h = document.createElement('h3'); h.textContent = region; nav.append(h); }
+    const a = document.createElement('a'); a.href = '#' + t.id;
+    if (task && t.id === task.id) a.setAttribute('aria-current', 'true');
+    const b = best[t.id];
+    a.innerHTML = `<span>${esc(t.region)} ${esc(t.plan.toLowerCase())}</span><span class="best ${b == null ? '' : tone(b)}">${b == null ? '' : b + '%'}</span>`;
+    nav.append(a);
+  }
+}
+
+function render() {
+  const t = task, c = $('card'), r = checked;
+  const rule = `<h3>The rule</h3><ul class="rule">${t.rule.map(x => `<li>${esc(x)}</li>`).join('')}</ul><div class="src">${esc(t.source)}</div>`;
+  c.innerHTML = `
+    <div class="where">${esc(t.region)} · plan on the ${esc(t.on)}</div>
+    <h2>Prescribe the ${esc(t.plan.toLowerCase())}</h2>
+    <p style="margin:0">Line up the stack the way you would on the scanner, then check it.</p>
+    ${r ? `<div class="result ${r.shown ? 'mid' : tone(r.score)}"><div class="score">${r.shown ? 'Reference plan' : r.score + '%'}</div><ul>${r.items.map(([k, x]) => `<li class="${k}">${esc(x)}</li>`).join('')}</ul></div>` : ''}
+    <div class="actions">
+      ${r ? `<button class="btn" id="again">Try again</button><button class="btn primary" id="next">Next drill →</button>`
+          : `<button class="btn primary" id="check">Check</button><button class="btn" id="reset">Reset</button>
+             <button class="btn" id="hint">${showRule ? 'Hide' : 'Show'} the rule</button><button class="btn" id="giveup">Show me</button>`}
+    </div>
+    ${showRule ? `<div style="margin-top:16px">${rule}</div>` : ''}
+    ${r && t.answer ? `<figure><img src="${esc(t.answer.src.replace(/^\//, ''))}" alt="Course prescription example" loading="lazy"><figcaption>${esc(t.answer.caption)}</figcaption></figure>` : ''}`;
+  $('legend').hidden = !r;
+  const on = (id, f) => { const b = $(id); b && b.addEventListener('click', f); };
+  on('check', check);
+  on('reset', () => { st = startState(); draw(); });
+  on('hint', () => { showRule = !showRule; render(); });
+  on('giveup', () => { st = refStack(); checked = { ...grade(), shown: true }; checked.items = [['meh', 'Shown, not scored. Try again to do it yourself.']]; showRule = true; render(); renderNav(); });
+  on('again', () => { checked = null; showRule = false; st = startState(); render(); });
+  on('next', nextTask);
+  draw();
+}
+
+function nextTask() {
+  // Next one not yet done well, starting after this one.
+  const i = TASKS.indexOf(task), order = [...TASKS.slice(i + 1), ...TASKS.slice(0, i + 1)];
+  const t = order.find(x => !(best[x.id] >= 85)) || order[0];
+  location.hash = t.id;
+}
+
+function open(id) {
+  task = TASKS.find(t => t.id === id) || TASKS[0];
+  checked = null; showRule = false;
+  const img = $('img');
+  img.onload = () => { W = img.naturalWidth; H = img.naturalHeight; st = startState(); render(); };
+  img.alt = `${task.region} ${task.on} image`;
+  img.src = 'prescribe/img/' + task.img;
+  renderNav();
+}
+
+fetch('prescribe/tasks.json').then(r => r.json()).then(d => {
+  TASKS = d.tasks;
+  addEventListener('hashchange', () => open(location.hash.slice(1)));
+  open(location.hash.slice(1));
+});
+
+// Reload when the page or drills change (only between drills, never mid-drag).
+let ver = null;
+if (!window.STATIC_SITE) setInterval(async () => {
+  try {
+    const v = (await (await fetch('/api/version?page=prescribe')).json()).version;
+    if (ver && v !== ver && !drag && !checked) location.reload();
+    ver = v;
+  } catch {}
+}, 4000);
+</script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+{
+  "about": "Slice-prescription drills for /prescribe. Points are % of the image (x from left, y from top). axis: the anatomic line the slices are lined up with; rel 'par' = slices parallel to it, 'perp' = perpendicular. need: points the stack must cover (first to last slice). limit: points past which slices are wasted (optional). tol: degrees of angle error that still counts as right.",
+  "tasks": [
+    {
+      "id": "knee-ax", "region": "Knee", "plan": "Axials", "on": "sagittal",
+      "img": "knee-sag.jpg",
+      "rule": ["Prescribe axials from the sagittal localizer", "From above the patella through the tibial tuberosity", "Angle to match the tibial plateau"],
+      "source": "RSM 431 Lower Limb, slide 9",
+      "tol": 7,
+      "axis": {"a": [33, 62], "b": [57, 57], "rel": "par", "label": "Tibial plateau"},
+      "need": [{"p": [20, 15], "t": "Above the patella"}, {"p": [30, 77], "t": "Tibial tuberosity"}],
+      "limit": [{"p": [20, 4], "t": "Too far up the thigh"}, {"p": [30, 92], "t": "Too far down the shin"}],
+      "answer": {"src": "/slides/img/lower-limb/s9-1.jpg", "caption": "The course's knee axials (slide 9): slice 1 above the patella, slice 40 at the tibial tuberosity, tilted with the plateau."}
+    },
+    {
+      "id": "knee-sag", "region": "Knee", "plan": "Sagittals", "on": "axial",
+      "img": "knee-ax.jpg",
+      "rule": ["Prescribe sagittals from the axials", "Draw a line across the backs of the femoral condyles; sagittals run perpendicular to it", "Cover both condyles, collateral ligament to collateral ligament, and no farther than you need"],
+      "source": "RSM 431 Lower Limb, slide 11",
+      "tol": 7,
+      "axis": {"a": [38, 57.5], "b": [65, 62.5], "rel": "perp", "label": "Posterior femoral condyles"},
+      "need": [{"p": [32, 49], "t": "Edge of the knee joint (one side)"}, {"p": [73, 47], "t": "Edge of the knee joint (other side)"}],
+      "limit": [{"p": [21, 52], "t": "Skin (one side)"}, {"p": [79, 52], "t": "Skin (other side)"}],
+      "answer": {"src": "/slides/img/lower-limb/s11-1.jpg", "caption": "The course's knee sagittals (slide 11): tilted to sit perpendicular to the posterior condyles, slices 1 to 30."}
+    },
+    {
+      "id": "knee-cor", "region": "Knee", "plan": "Coronals", "on": "axial",
+      "img": "knee-ax.jpg",
+      "rule": ["Coronals are prescribed from the axials", "Parallel to a line across the posterior femoral condyles", "From behind the condyles (include the popliteal artery) to the front of the patella"],
+      "source": "RSM 431 Lower Limb, slide 14",
+      "tol": 7,
+      "axis": {"a": [38, 57.5], "b": [65, 62.5], "rel": "par", "label": "Posterior femoral condyles"},
+      "need": [{"p": [53, 61], "t": "Popliteal artery"}, {"p": [55, 25], "t": "Front of the patella"}],
+      "limit": [{"p": [52, 79], "t": "Posterior skin"}, {"p": [55, 19], "t": "Anterior skin"}],
+      "answer": {"src": "/slides/img/lower-limb/s14-1.jpg", "caption": "The course's knee coronals (slide 14): parallel to the posterior condyles, from behind the knee to the front."}
+    },
+    {
+      "id": "ankle-ax", "region": "Ankle", "plan": "Axials", "on": "sagittal",
+      "img": "ankle-sag.jpg",
+      "rule": ["Axials are prescribed from the sagittals", "From the origin of the Achilles tendon (well above the joint) to the bottom of the calcaneus", "May need two stacks, or a longer TR, to fit that many slices"],
+      "source": "RSM 431 Lower Limb, slide 36",
+      "tol": 10,
+      "axis": {"a": [0, 50], "b": [100, 50], "rel": "par", "label": "Straight across (the course keeps these straight)"},
+      "need": [{"p": [55, 12], "t": "Well above the ankle joint (toward the Achilles origin)"}, {"p": [72, 83], "t": "Bottom of the calcaneus"}],
+      "limit": [{"p": [72, 94], "t": "Below the heel"}],
+      "answer": {"src": "/slides/img/lower-limb/s36-1.jpg", "caption": "The course's ankle axial coverage (slide 36): from up the tibia down to the bottom of the calcaneus."}
+    },
+    {
+      "id": "ankle-cor", "region": "Ankle", "plan": "Coronals", "on": "sagittal",
+      "img": "ankle-sag.jpg",
+      "rule": ["Coronals from posterior to anterior", "Parallel to the ankle joint (straight up and down here)", "From the Achilles tendon to the base of the metatarsals; include the heel"],
+      "source": "RSM 431 Lower Limb, slide 39",
+      "tol": 10,
+      "axis": {"a": [50, 0], "b": [50, 100], "rel": "par", "label": "Up and down through the ankle joint"},
+      "need": [{"p": [89, 55], "t": "Achilles tendon and heel"}, {"p": [14, 48], "t": "Toward the base of the metatarsals"}],
+      "limit": [{"p": [97, 55], "t": "Behind the heel"}],
+      "answer": {"src": "/slides/img/lower-limb/s39-1.jpg", "caption": "The course's ankle coronals (slide 39): straight up and down, heel forward to the midfoot."}
+    },
+    {
+      "id": "ankle-sag", "region": "Ankle", "plan": "Sagittals", "on": "axial",
+      "img": "ankle-ax.jpg",
+      "rule": ["Sagittals from lateral to medial", "Perpendicular to the ankle joint (here: to a line from the medial tibia across to the fibula)", "The lines tilt to follow the foot, not the scanner's straight axis"],
+      "source": "RSM 431 Lower Limb, slide 33",
+      "tol": 10,
+      "axis": {"a": [38, 54], "b": [60, 63], "rel": "perp", "label": "Medial tibia to fibula (lateral malleolus)"},
+      "need": [{"p": [34, 52], "t": "Medial side of the ankle"}, {"p": [66, 60], "t": "Lateral malleolus"}],
+      "limit": [{"p": [29, 52], "t": "Medial skin"}, {"p": [71, 60], "t": "Lateral skin"}],
+      "answer": {"src": "/slides/img/lower-limb/s33-2.jpg", "caption": "The course's ankle sagittals (slide 33): tilted with the foot, side to side across the ankle."}
+    },
+    {
+      "id": "foot-sag", "region": "Foot", "plan": "Sagittals", "on": "long axis",
+      "img": "foot-long.jpg",
+      "rule": ["Line the sagittals up with the 2nd metatarsal (the straightest one)", "Perpendicular to the 2nd–5th metatarsal shafts on the short axis", "Scan through the entire foot"],
+      "source": "RSM 431 Lower Limb, slide 50",
+      "tol": 8,
+      "axis": {"a": [53, 38], "b": [51, 88], "rel": "par", "label": "Long axis of the metatarsals"},
+      "need": [{"p": [15, 60], "t": "Lateral edge of the foot"}, {"p": [85, 60], "t": "Medial edge (big toe side)"}],
+      "limit": [{"p": [6, 60], "t": "Past the lateral skin"}, {"p": [94, 60], "t": "Past the medial skin"}],
+      "answer": {"src": "/slides/img/lower-limb/s50-2.jpg", "caption": "The course's foot sagittals (slide 50): lined up with the 2nd metatarsal, across the whole foot."}
+    },
+    {
+      "id": "foot-ax", "region": "Foot", "plan": "Axials (short axis)", "on": "long axis",
+      "img": "foot-long.jpg",
+      "rule": ["In the foot, axials cut straight across the metatarsals (short axis), the opposite of ankle axials", "Scan from the navicular out through the phalanges", "Go all the way through the toes"],
+      "source": "RSM 431 Lower Limb, slide 52",
+      "tol": 8,
+      "axis": {"a": [53, 38], "b": [51, 88], "rel": "perp", "label": "Long axis of the metatarsals"},
+      "need": [{"p": [52, 10], "t": "Tips of the toes"}, {"p": [52, 96], "t": "Midfoot (toward the navicular)"}],
+      "limit": [],
+      "answer": {"src": "/slides/img/lower-limb/s52-1.jpg", "caption": "The course's foot axials (slide 52): across the metatarsals, from the navicular out through the toes."}
+    },
+    {
+      "id": "hip-cor", "region": "Hip", "plan": "Coronals", "on": "axial",
+      "img": "hip-ax.jpg",
+      "rule": ["Prescribe the plane parallel to the femoral heads", "From the posterior to the anterior musculature (P to A)"],
+      "source": "RSM 431 Upper Limb-Lower Limb, slide 31",
+      "tol": 7,
+      "axis": {"a": [20, 45], "b": [79, 45], "rel": "par", "label": "Line through both femoral heads"},
+      "need": [{"p": [20, 31], "t": "Anterior musculature"}, {"p": [20, 69], "t": "Posterior musculature (gluteals)"}],
+      "limit": [{"p": [20, 24], "t": "Anterior skin"}, {"p": [20, 80], "t": "Posterior skin"}],
+      "answer": null
+    },
+    {
+      "id": "hip-ax", "region": "Hip", "plan": "Axials", "on": "coronal",
+      "img": "hip-cor.jpg",
+      "rule": ["Axials are prescribed from the coronals", "Parallel to a line across both acetabular roofs (or both lesser trochanters)", "Cover the acetabulum down through the lesser trochanter"],
+      "source": "RSM 431 Upper Limb-Lower Limb, slide 34",
+      "tol": 7,
+      "axis": {"a": [22, 45], "b": [77, 45], "rel": "par", "label": "Acetabular roofs"},
+      "need": [{"p": [75, 38], "t": "Above the acetabular roof"}, {"p": [72, 68], "t": "Below the lesser trochanter"}],
+      "limit": [{"p": [75, 25], "t": "Too far into the pelvis"}, {"p": [72, 84], "t": "Too far down the thigh"}],
+      "answer": {"src": "/prescribe/img/ans-hip-cor.jpg", "caption": "From the deck (Handbook pages): axials planned across both hips on a coronal (top) and sagittals on one hip (bottom)."}
+    },
+    {
+      "id": "hip-axobl", "region": "Hip", "plan": "Axial obliques", "on": "coronal",
+      "img": "hip-cor.jpg",
+      "rule": ["Hip arthrogram, affected hip only", "Axial/oblique slices run along a line parallel to the femoral neck"],
+      "source": "RSM 431 Upper Limb-Lower Limb, slide 41",
+      "tol": 9,
+      "axis": {"a": [75, 50], "b": [84, 59], "rel": "par", "label": "Femoral neck"},
+      "need": [{"p": [73, 42], "t": "Top of the femoral head"}, {"p": [80, 64], "t": "Bottom of the femoral neck"}],
+      "limit": [],
+      "answer": null
+    },
+    {
+      "id": "hip-sagobl", "region": "Hip", "plan": "Sagittal obliques", "on": "coronal",
+      "img": "hip-cor.jpg",
+      "rule": ["Hip arthrogram, affected hip only", "Sagittal/oblique slices run along a line perpendicular to the femoral neck", "From the lateral greater trochanter through the acetabulum"],
+      "source": "RSM 431 Upper Limb-Lower Limb, slides 36 and 41",
+      "tol": 9,
+      "axis": {"a": [75, 50], "b": [84, 59], "rel": "perp", "label": "Femoral neck"},
+      "need": [{"p": [90, 58], "t": "Lateral greater trochanter"}, {"p": [68, 46], "t": "Medial acetabulum"}],
+      "limit": [{"p": [58, 42], "t": "Into the pelvis"}],
+      "answer": null
+    },
+    {
+      "id": "wrist-ax", "region": "Wrist", "plan": "Axials", "on": "coronal",
+      "img": "wrist-cor.jpg",
+      "rule": ["Axials are prescribed from the coronal localizer", "Parallel to the line along the proximal carpal row", "From the bases of the metacarpals to the distal forearm (radiocarpal joint)"],
+      "source": "RSM 431 Upper Limb-Lower Limb, slide 19",
+      "tol": 9,
+      "axis": {"a": [30, 54], "b": [70, 50], "rel": "par", "label": "Proximal carpal row"},
+      "need": [{"p": [50, 15], "t": "Bases of the metacarpals"}, {"p": [45, 64], "t": "Distal radius"}],
+      "limit": [{"p": [50, 2], "t": "Up the hand"}, {"p": [45, 86], "t": "Up the forearm"}],
+      "answer": {"src": "/prescribe/img/ans-wrist.jpg", "caption": "From the deck (Handbook page): wrist axial coverage on a coronal, bottom image."}
+    },
+    {
+      "id": "shoulder-ax", "region": "Shoulder", "plan": "Axials", "on": "coronal",
+      "img": "shoulder-cor.jpg",
+      "rule": ["Prescribe axials from the coronal localizer", "From the humeral surgical neck (just below the inferior glenoid) to the top of the AC joint", "Crop tight vertically"],
+      "source": "RSM 431 Upper Limb, slide 10",
+      "tol": 10,
+      "axis": {"a": [0, 50], "b": [100, 50], "rel": "par", "label": "Straight across"},
+      "need": [{"p": [44, 10], "t": "Top of the AC joint"}, {"p": [27, 71], "t": "Humeral surgical neck"}],
+      "limit": [{"p": [44, 1], "t": "Above the shoulder"}, {"p": [27, 88], "t": "Down the humeral shaft"}],
+      "answer": {"src": "/prescribe/img/ans-shoulder.jpg", "caption": "From the deck (Handbook page): shoulder axial coverage on a coronal, bottom image."}
+    },
+    {
+      "id": "elbow-cor", "region": "Elbow", "plan": "Coronal obliques", "on": "axial",
+      "img": "elbow-ax.jpg",
+      "rule": ["Place slices in relation to the humeral epicondyles", "Coronal/obliques parallel to the line connecting the epicondyles", "Front to back through the joint, olecranon included"],
+      "source": "RSM 431 Upper Limb, slides 46–47",
+      "tol": 8,
+      "axis": {"a": [33, 48], "b": [71, 46], "rel": "par", "label": "Line connecting the epicondyles"},
+      "need": [{"p": [50, 30], "t": "Front of the joint"}, {"p": [48, 80], "t": "Olecranon"}],
+      "limit": [{"p": [50, 16], "t": "Anterior skin"}, {"p": [48, 90], "t": "Posterior skin"}],
+      "answer": null
+    },
+    {
+      "id": "elbow-sag", "region": "Elbow", "plan": "Sagittal obliques", "on": "axial",
+      "img": "elbow-ax.jpg",
+      "rule": ["Sagittal/obliques perpendicular to the line connecting the epicondyles", "(so 90° to the coronal/obliques)", "Cover the joint side to side; the course note says skin to skin"],
+      "source": "RSM 431 Upper Limb, slides 46 and 50",
+      "tol": 8,
+      "axis": {"a": [33, 48], "b": [71, 46], "rel": "perp", "label": "Line connecting the epicondyles"},
+      "need": [{"p": [31, 48], "t": "Epicondyle (one side)"}, {"p": [73, 46], "t": "Epicondyle (other side)"}],
+      "limit": [],
+      "answer": {"src": "/prescribe/img/ans-elbow.jpg", "caption": "From the deck (Handbook page): elbow sagittals planned on a coronal (top) and an axial (bottom)."}
+    }
+  ]
+}
