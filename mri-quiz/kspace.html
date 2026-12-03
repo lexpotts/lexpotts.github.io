@@ -268,8 +268,6 @@ const SOURCES = [
   { id: 'hip-cor', name: 'Hips, coronal (course deck)', file: 'hip-cor.jpg' },
   { id: 'wrist-cor', name: 'Wrist, coronal (course deck)', file: 'wrist-cor.jpg' },
 ];
-// The static site publishes only the phantom: the other images come from the instructor's Procedures decks.
-if (window.STATIC_SITE) SOURCES.splice(0, SOURCES.length, ...SOURCES.filter(x => x.make));
 const cache = {};
 async function loadSource(id) {
   if (cache[id]) return cache[id];
@@ -277,7 +275,7 @@ async function loadSource(id) {
   let img;
   if (s.make) img = s.make();
   else {
-    const im = new Image(); im.src = '/prescribe/img/' + s.file; await im.decode();
+    const im = new Image(); im.src = 'prescribe/img/' + s.file; await im.decode();
     const c = document.createElement('canvas'); c.width = c.height = N; const ctx = c.getContext('2d');
     ctx.fillStyle = '#000'; ctx.fillRect(0, 0, N, N);
     const k = Math.min(N / im.width, N / im.height); const w = im.width * k, h = im.height * k;
