@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>window.STATIC_SITE = true;</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mer's MRI study tools</title>
+<title>MIRS Study Aid: tools</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500&display=swap">
 <style>
@@ -57,7 +57,7 @@ footer a:hover{color:var(--accent)}
 <body>
 <div class="wrap">
   <h1>MRI study tools</h1>
-  <p class="lede">For the Jefferson MRI program.</p>
+  <p class="lede">Free study tools for MRI students. Everything you do here stays in your own browser.</p>
   <div class="grid" id="tools"></div>
   <footer id="host" hidden>
     </footer>
@@ -76,7 +76,7 @@ const ICONS = {
   slides: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><circle cx="9" cy="10.5" r="1.6"/>',
 };
 // The static site (window.STATIC_SITE, set by tools/build-static.js) publishes only the tools marked pub:
-// no clinicals (Mer's own record), no study slides (course slides), no slice trainer (deck and textbook images).
+// no clinicals (a personal record), no study slides (course slides), no slice trainer (deck and textbook images).
 const STATIC = !!window.STATIC_SITE;
 const link = h => !STATIC ? h : h === '/quiz' ? 'quiz.html' : h.slice(1) + '.html';
 const api = (live, file) => STATIC ? file : live;
