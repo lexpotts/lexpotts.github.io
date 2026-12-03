@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>window.STATIC_SITE = true;</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-space explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#f4f3f9; --surface:#ffffff; --ink:#1a1730; --muted:#625d7a; --line:#dedbea;
+  --accent:#6a4bc4; --accent-ink:#ffffff; --accent-soft:#ece7fb;
+  --good:#1f7a4d; --good-soft:#e2f4ea; --mid:#a86a00; --mid-soft:#fbf0d9; --bad:#b3261e; --bad-soft:#fbe4e2;
+  --font-display:"Space Grotesk",system-ui,sans-serif;
+  --font-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --r:14px}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#100e1a; --surface:#1a1727; --ink:#ebe8f6; --muted:#a39dbd; --line:#2e2a42;
+  --accent:#b5a2f5; --accent-ink:#1d1438; --accent-soft:#2a2347;
+  --good:#5fd39a; --good-soft:#123326; --mid:#e7b84b; --mid-soft:#33290f; --bad:#ff8a80; --bad-soft:#3a1a18; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 var(--font-body)}
+a{color:var(--accent)}
+button,input,select{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bar h1{font:700 1.15rem var(--font-display);margin:0;margin-right:auto}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  padding:7px 14px;cursor:pointer;text-decoration:none;color:var(--ink);font-size:.92rem}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.on{background:var(--accent-soft);border-color:var(--accent);font-weight:700}
+.btn.small{padding:4px 10px;font-size:.85rem}
+.tabs{max-width:1180px;margin:0 auto;padding:12px 16px 0;display:flex;gap:8px;flex-wrap:wrap}
+.wrap{max-width:1180px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+h2{font:700 1.3rem/1.2 var(--font-display);margin:0 0 6px}
+h3{font:700 .75rem var(--font-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:12px 0 6px}
+p{margin:0 0 8px}
+.lede{color:var(--muted);margin:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.src{font:500 .75rem var(--font-mono);color:var(--muted)}
+.note{font-size:.88rem;color:var(--muted);margin-top:6px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:760px){.pair,.trio{grid-template-columns:1fr}}
+figure{margin:0;display:flex;flex-direction:column;gap:6px;align-items:center}
+figcaption{font:700 .75rem var(--font-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:center}
+canvas.view{width:100%;max-width:380px;aspect-ratio:1;background:#000;border-radius:10px;display:block}
+canvas.k{cursor:crosshair;image-rendering:pixelated}
+.axes{font:500 .72rem var(--font-mono);color:var(--muted);text-align:center}
+.ctl{display:grid;grid-template-columns:8.5em 1fr 6em;gap:10px;align-items:center;margin:6px 0}
+.ctl label{font-weight:700;font-size:.92rem}
+.ctl output{font:500 .9rem var(--font-mono);text-align:right}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.explain{border-left:4px solid var(--accent);background:var(--bg);border-radius:0 10px 10px 0;padding:10px 14px;margin-top:10px}
+.stat{font:500 .9rem/1.7 var(--font-mono)}
+.stat b{color:var(--accent)}
+.legend{display:flex;gap:6px;flex-wrap:wrap;font:500 .75rem var(--font-mono);color:var(--muted);justify-content:center}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:3px}
+.q{font-size:1.1rem;margin:6px 0 12px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opts button{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer}
+.opts button:hover{border-color:var(--accent)}
+.opts button.right{background:var(--good-soft);border-color:var(--good)}
+.opts button.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.numin{font:500 1.05rem var(--font-mono);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;max-width:220px}
+.result{border-radius:10px;padding:10px 14px;margin-top:10px}
+.result.good{background:var(--good-soft)} .result.bad{background:var(--bad-soft)}
+.check{display:inline-flex;gap:6px;align-items:center;font-size:.9rem;cursor:pointer}
+.check input{accent-color:var(--accent)}
+.meter{font:500 .85rem var(--font-mono);color:var(--muted)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <h1>K-space explorer</h1>
+  <a class="btn" href="tools.html">Home</a>
+  <a class="btn" href="physics.html">Physics sandbox</a>
+  <a class="btn" href="index.html">Quiz</a>
+</div></header>
+<nav class="tabs" id="tabs">
+  <button class="btn" data-tab="lab">K-space lab</button>
+  <button class="btn" data-tab="fse">FSE echo train</button>
+  <button class="btn" data-tab="fill">Watch it fill</button>
+  <button class="btn" data-tab="practice">Practice</button>
+</nav>
+
+<!-- ================= LAB ================= -->
+<div class="wrap" id="tab-lab" hidden>
+  <div class="card">
+    <h2>K-space lab</h2>
+    <p class="lede">Left is k-space (spatial frequencies, center = low frequencies), right is the image the FFT makes from it. Throw parts of k-space away and see what the image loses. Phase encoding (k<sub>y</sub>) runs up and down, frequency encoding (k<sub>x</sub>) left to right.</p>
+    <div class="row" style="margin-top:12px">
+      <label>Image <select id="labImg"></select></label>
+    </div>
+    <div class="row" style="margin-top:10px" id="labModes"></div>
+    <div id="labCtl"></div>
+  </div>
+  <div class="card">
+    <div class="pair">
+      <figure><canvas class="view k" id="labK" width="256" height="256"></canvas><figcaption>k-space</figcaption><div class="axes">↔ k<sub>x</sub> frequency · ↕ k<sub>y</sub> phase</div></figure>
+      <figure><canvas class="view" id="labI" width="256" height="256"></canvas><figcaption>image (after FFT)</figcaption></figure>
+    </div>
+    <div class="explain" id="labExplain"></div>
+  </div>
+</div>
+
+<!-- ================= FSE ================= -->
+<div class="wrap" id="tab-fse" hidden>
+  <div class="card">
+    <h2>FSE echo train</h2>
+    <p class="lede">Each 90° is followed by a train of 180°s; every echo fills a different band of k-space lines. The echo that lands on the center lines sets the contrast (the effective TE); later echoes on the edges blur fine detail. Brain phantom with five tissues; same values as the physics sandbox.</p>
+    <div class="ctl"><label for="fEtl">ETL</label><input type="range" id="fEtl" min="0" max="5" step="1" value="2"><output id="fEtlO"></output></div>
+    <div class="ctl"><label for="fEsp">Echo spacing</label><input type="range" id="fEsp" min="5" max="25" step="1" value="10"><output id="fEspO"></output></div>
+    <div class="ctl"><label for="fEcho">Echo at center</label><input type="range" id="fEcho" min="1" max="8" step="1" value="5"><output id="fEchoO"></output></div>
+    <div class="ctl"><label for="fTr">TR</label><input type="range" id="fTr" min="400" max="6000" step="100" value="4000"><output id="fTrO"></output></div>
+    <div class="row"><button class="btn small" id="fseEx">Slide 29 example (TEeff 100, ETL 8, ESP 10)</button><button class="btn small" id="fseT1">Short train, T1 (ETL 2, TR 600)</button><button class="btn small" id="fseLong">Long train (ETL 32)</button></div>
+  </div>
+  <div class="card">
+    <div class="trio">
+      <figure><canvas class="view" id="fseMap" width="256" height="256"></canvas><figcaption>which echo fills which lines</figcaption><div class="legend" id="fseLegend"></div></figure>
+      <figure><canvas class="view" id="fseImg" width="256" height="256"></canvas><figcaption>FSE image</figcaption></figure>
+      <figure><canvas class="view" id="cseImg" width="256" height="256"></canvas><figcaption>conventional SE at TE = TEeff</figcaption></figure>
+    </div>
+    <div class="explain" id="fseExplain"></div>
+  </div>
+</div>
+
+<!-- ================= FILL ================= -->
+<div class="wrap" id="tab-fill" hidden>
+  <div class="card">
+    <h2>Watch k-space fill</h2>
+    <p class="lede">The image is rebuilt from whatever has been collected so far. Notice how early the picture appears when the center is filled first.</p>
+    <div class="row" style="margin-top:12px">
+      <label>Image <select id="fillImg"></select></label>
+      <label>Order <select id="fillOrder">
+        <option value="seq">Spin-warp, top to bottom</option>
+        <option value="centric">Centric (center out)</option>
+        <option value="fse">FSE, ETL 8 (8 lines per TR)</option>
+        <option value="epi">EPI zig-zag (single shot)</option>
+        <option value="radial">Radial spokes</option>
+        <option value="spiral">Spiral (center out)</option>
+      </select></label>
+      <button class="btn primary" id="fillPlay">Play</button>
+      <button class="btn" id="fillStep">Step</button>
+      <label class="check">Speed <input type="range" id="fillSpeed" min="1" max="10" value="4" style="width:110px"></label>
+    </div>
+  </div>
+  <div class="card">
+    <div class="pair">
+      <figure><canvas class="view k" id="fillK" width="256" height="256"></canvas><figcaption>k-space collected</figcaption></figure>
+      <figure><canvas class="view" id="fillI" width="256" height="256"></canvas><figcaption>image so far</figcaption></figure>
+    </div>
+    <div class="explain" id="fillExplain"></div>
+  </div>
+</div>
+
+<!-- ================= PRACTICE ================= -->
+<div class="wrap" id="tab-practice" hidden>
+  <div class="card">
+    <h2>Practice</h2>
+    <p class="lede">Name the k-space change from the picture, plus pixel size, partial Fourier, sampling and FSE echo questions worked the course's way.</p>
+    <div class="row" style="margin-top:8px"><span class="meter" id="pScore"></span><button class="btn small" id="pReset">Reset score</button></div>
+  </div>
+  <div class="card" id="pCard"></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.random() * a.length | 0];
+const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const KDECK = 'Physics · Image formation and K-Space', PDECK = 'Physics · Pulse Sequences part I';
+const mmss = ms => { const s = ms / 1000, m = Math.floor(s / 60), r = s - 60 * m; return `${m}:${r < 10 ? '0' : ''}${r.toFixed(r % 1 ? 1 : 0)}`; };
+
+// ---------------------------------------------------------------- FFT (radix 2, N = 256)
+const N = 256, H = N / 2, LOG = 8;
+const REV = new Uint16Array(N); for (let i = 0; i < N; i++) { let r = 0; for (let b = 0; b < LOG; b++) r |= ((i >> b) & 1) << (LOG - 1 - b); REV[i] = r; }
+const COS = new Float64Array(H), SIN = new Float64Array(H); for (let i = 0; i < H; i++) { COS[i] = Math.cos(2 * Math.PI * i / N); SIN[i] = Math.sin(2 * Math.PI * i / N); }
+function fft1(re, im, inv) {
+  for (let i = 0; i < N; i++) { const j = REV[i]; if (j > i) { let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
+  for (let size = 2; size <= N; size <<= 1) {
+    const half = size >> 1, step = N / size;
+    for (let i = 0; i < N; i += size) for (let j = 0; j < half; j++) {
+      const k = j * step, wr = COS[k], wi = inv ? SIN[k] : -SIN[k];
+      const a = i + j, b = a + half, tr = re[b] * wr - im[b] * wi, ti = re[b] * wi + im[b] * wr;
+      re[b] = re[a] - tr; im[b] = im[a] - ti; re[a] += tr; im[a] += ti;
+    }
+  }
+}
+const tr = new Float64Array(N), ti = new Float64Array(N);
+function fft2(re, im, inv) {
+  for (let y = 0; y < N; y++) { const o = y * N; for (let x = 0; x < N; x++) { tr[x] = re[o + x]; ti[x] = im[o + x]; } fft1(tr, ti, inv); for (let x = 0; x < N; x++) { re[o + x] = tr[x]; im[o + x] = ti[x]; } }
+  for (let x = 0; x < N; x++) { for (let y = 0; y < N; y++) { tr[y] = re[y * N + x]; ti[y] = im[y * N + x]; } fft1(tr, ti, inv); for (let y = 0; y < N; y++) { re[y * N + x] = tr[y]; im[y * N + x] = ti[y]; } }
+  if (inv) { const s = 1 / (N * N); for (let i = 0; i < N * N; i++) { re[i] *= s; im[i] *= s; } }
+}
+// centerd k-space: index (y, x) holds ky = y - 128, kx = x - 128
+function shift(re, im) { const r2 = new Float64Array(N * N), i2 = new Float64Array(N * N);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const s = ((y + H) % N) * N + ((x + H) % N); r2[y * N + x] = re[s]; i2[y * N + x] = im[s]; } return [r2, i2]; }
+function toK(img) { const re = Float64Array.from(img), im = new Float64Array(N * N); fft2(re, im, false); return shift(re, im); }
+function toImg(kre, kim) { const [re, im] = shift(kre, kim); fft2(re, im, true); const m = new Float64Array(N * N); for (let i = 0; i < N * N; i++) m[i] = Math.hypot(re[i], im[i]); return m; }
+
+// ---------------------------------------------------------------- drawing
+function pct(a, p) { const s = []; for (let i = 0; i < a.length; i += 7) s.push(a[i]); s.sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.floor(p * s.length))] || 1; }
+function drawGray(cv, a, scale) {
+  const ctx = cv.getContext('2d'), d = ctx.createImageData(N, N), mx = scale || pct(a, 0.995) || 1;
+  for (let i = 0; i < N * N; i++) { const v = Math.min(255, Math.max(0, 255 * a[i] / mx)); d.data[4 * i] = d.data[4 * i + 1] = d.data[4 * i + 2] = v; d.data[4 * i + 3] = 255; }
+  ctx.putImageData(d, 0, 0);
+}
+// k-space as log magnitude; mask (0/1 per point) dims what wasn't acquired
+function drawK(cv, re, im, mask, tint) {
+  const ctx = cv.getContext('2d'), d = ctx.createImageData(N, N);
+  const lm = new Float64Array(N * N); let mx = 0;
+  for (let i = 0; i < N * N; i++) { lm[i] = Math.log1p(Math.hypot(re[i], im[i])); if (lm[i] > mx) mx = lm[i]; }
+  const tint_ = tint || [106, 75, 196];   // not acquired: dimmed, with a violet cast
+  for (let i = 0; i < N * N; i++) {
+    const v = 255 * Math.pow(lm[i] / mx, 1.6), on = !mask || mask[i];
+    for (let c = 0; c < 3; c++) d.data[4 * i + c] = on ? v : 0.15 * v + 0.22 * tint_[c];
+    d.data[4 * i + 3] = 255;
+  }
+  ctx.putImageData(d, 0, 0);
+}
+
+// ---------------------------------------------------------------- images: brain phantom + course scans
+const TISSUES = [
+  { id: 'fat', name: 'Fat', T1: 240, T2: 80, T2fse: 160, PD: 0.9 },
+  { id: 'wm', name: 'White matter', T1: 600, T2: 80, PD: 0.61 },
+  { id: 'gm', name: 'Gray matter', T1: 1000, T2: 100, PD: 0.69 },
+  { id: 'edema', name: 'Edema', T1: 1500, T2: 250, PD: 0.86 },
+  { id: 'csf', name: 'CSF', T1: 2650, T2: 2000, PD: 1.0 },
+];
+function phantomLabel(u, v) {
+  const e = (a, b, cx = 0, cy = 0) => ((u - cx) / a) ** 2 + ((v - cy) / b) ** 2;
+  const th = Math.atan2(v, u), wav = 1 + 0.035 * Math.sin(11 * th) + 0.02 * Math.sin(5 * th + 1);
+  if (e(0.86, 0.95) > 1) return -1;                 // air
+  if (e(0.80, 0.89) > 1) return 0;                  // scalp fat
+  if (e(0.76, 0.85) > 1) return -1;                 // skull: no signal
+  if (e(0.73, 0.82) > 1) return 4;                  // CSF around the brain
+  if (e(0.09, 0.07, 0.30, 0.28) < 1) return 3;      // edema lesion
+  const rot = (x, y, a) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)];
+  for (const s of [-1, 1]) { const [x, y] = rot(u - s * 0.11, v + 0.02, s * 0.25); if ((x / 0.06) ** 2 + (y / 0.24) ** 2 < 1) return 4; }   // ventricles
+  if (e(0.62 * wav, 0.71 * wav) > 1) return 2;      // cortex
+  return 1;                                         // white matter
+}
+let PH = null;   // per-tissue fraction maps
+function buildPhantom() {
+  PH = TISSUES.map(() => new Float64Array(N * N));
+  const S = 3;
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) for (let sy = 0; sy < S; sy++) for (let sx = 0; sx < S; sx++) {
+    const u = ((x + (sx + 0.5) / S) / N) * 2 - 1, v = ((y + (sy + 0.5) / S) / N) * 2 - 1, t = phantomLabel(u, v);
+    if (t >= 0) PH[t][y * N + x] += 1 / (S * S);
+  }
+}
+const se = (t, TR, TE, fse) => t.PD * (1 - Math.exp(-TR / t.T1)) * Math.exp(-TE / (fse && t.T2fse ? t.T2fse : t.T2));
+function phantomImage(TR, TE) { const img = new Float64Array(N * N); TISSUES.forEach((t, k) => { const s = se(t, TR, TE); const m = PH[k]; for (let i = 0; i < N * N; i++) img[i] += s * m[i]; }); return img; }
+const SOURCES = [
+  { id: 'ph-t2', name: 'Brain phantom, T2 (TR 3000 / TE 90)', make: () => phantomImage(3000, 90) },
+  { id: 'ph-t1', name: 'Brain phantom, T1 (TR 500 / TE 15)', make: () => phantomImage(500, 15) },
+  { id: 'knee-sag', name: 'Knee, sagittal (course deck)', file: 'knee-sag.jpg' },
+  { id: 'ankle-sag', name: 'Ankle, sagittal (course deck)', file: 'ankle-sag.jpg' },
+  { id: 'hip-cor', name: 'Hips, coronal (course deck)', file: 'hip-cor.jpg' },
+  { id: 'wrist-cor', name: 'Wrist, coronal (course deck)', file: 'wrist-cor.jpg' },
+];
+// The static site publishes only the phantom: the other images come from the instructor's Procedures decks.
+if (window.STATIC_SITE) SOURCES.splice(0, SOURCES.length, ...SOURCES.filter(x => x.make));
+const cache = {};
+async function loadSource(id) {
+  if (cache[id]) return cache[id];
+  const s = SOURCES.find(x => x.id === id);
+  let img;
+  if (s.make) img = s.make();
+  else {
+    const im = new Image(); im.src = '/prescribe/img/' + s.file; await im.decode();
+    const c = document.createElement('canvas'); c.width = c.height = N; const ctx = c.getContext('2d');
+    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, N, N);
+    const k = Math.min(N / im.width, N / im.height); const w = im.width * k, h = im.height * k;
+    ctx.drawImage(im, (N - w) / 2, (N - h) / 2, w, h);
+    const d = ctx.getImageData(0, 0, N, N).data; img = new Float64Array(N * N);
+    for (let i = 0; i < N * N; i++) img[i] = 0.299 * d[4 * i] + 0.587 * d[4 * i + 1] + 0.114 * d[4 * i + 2];
+  }
+  const [kre, kim] = toK(img);
+  return (cache[id] = { img, kre, kim });
+}
+for (const sel of ['labImg', 'fillImg']) $(sel).innerHTML = SOURCES.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('');
+if (SOURCES.some(x => x.id === 'knee-sag')) $('fillImg').value = 'knee-sag';
+
+// a tiny seeded random, so dragging a slider doesn't reshuffle which lines "moved"
+function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+
+// ---------------------------------------------------------------- k-space operations (shared by lab and practice)
+// Each returns {re, im, mask}: the k-space that would be reconstructed and which points were "acquired".
+function applyMode(src, mode, p) {
+  const re = Float64Array.from(src.kre), im = Float64Array.from(src.kim), mask = new Uint8Array(N * N).fill(1);
+  const zero = i => { re[i] = 0; im[i] = 0; mask[i] = 0; };
+  if (mode === 'center' || mode === 'edges') {
+    const r = p.radius / 100 * H;
+    // soft edge (raised cosine over 30% of the radius) so the cut itself doesn't add ringing
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const d = Math.hypot(y - H, x - H), t = Math.min(1, Math.max(0, (d - r) / (0.3 * r + 1))), keep = 0.5 + 0.5 * Math.cos(Math.PI * t);
+      const w = mode === 'center' ? keep : 1 - keep, i = y * N + x;
+      re[i] *= w; im[i] *= w; if (w < 0.5) mask[i] = 0;
+    }
+  } else if (mode === 'matrix') {
+    for (let y = 0; y < N; y++) { const ky = y - H; if (ky < -p.ny / 2 || ky >= p.ny / 2) for (let x = 0; x < N; x++) zero(y * N + x); }
+  } else if (mode === 'partial') {
+    const last = Math.round(p.frac / 100 * N);   // rows 0 .. last-1 acquired (top of k-space through the center)
+    for (let y = last; y < N; y++) for (let x = 0; x < N; x++) zero(y * N + x);
+    if (p.recon === 'conj') for (let y = last; y < N; y++) for (let x = 0; x < N; x++) {
+      const my = N - y, mx = (N - x) % N; if (my < 0 || my >= last) continue;
+      re[y * N + x] = src.kre[my * N + mx]; im[y * N + x] = -src.kim[my * N + mx];   // Hermitian (conjugate) symmetry
+    }
+  } else if (mode === 'skip') {
+    for (let y = 0; y < N; y++) if ((y - H) % p.r !== 0) for (let x = 0; x < N; x++) zero(y * N + x);
+  } else if (mode === 'motion') {
+    const rand = rng(7), rows = [];
+    for (let y = 0; y < N; y++) { const ky = Math.abs(y - H);
+      const inZone = p.where === 'center' ? ky < 12 : p.where === 'edges' ? ky > 40 : true;
+      if (inZone && rand() < p.pct / 100) rows.push(y); }
+    for (const y of rows) { const dx = (rand() - 0.5) * 2 * p.shift, dy = (rand() - 0.5) * 2 * p.shift;
+      for (let x = 0; x < N; x++) { const ph = -2 * Math.PI * ((x - H) * dx + (y - H) * dy) / N, c = Math.cos(ph), s = Math.sin(ph), i = y * N + x;
+        const a = re[i], b = im[i]; re[i] = a * c - b * s; im[i] = a * s + b * c; } }
+    p._rows = rows;
+  } else if (mode === 'one') {
+    for (let i = 0; i < N * N; i++) { re[i] = 0; im[i] = 0; mask[i] = 0; }
+    const pts = [[p.fy, p.fx], [(N - p.fy) % N, (N - p.fx) % N]];
+    for (const [y, x] of pts) { const i = y * N + x; re[i] = src.kre[i] || 1; im[i] = src.kim[i]; mask[i] = 1; const a = Math.hypot(re[i], im[i]) || 1; re[i] = 1000 * re[i] / a; im[i] = 1000 * im[i] / a; }
+  }
+  return { re, im, mask };
+}
+
+// ---------------------------------------------------------------- LAB
+const MODES = [
+  { id: 'full', name: 'Full k-space' },
+  { id: 'center', name: 'Center only' },
+  { id: 'edges', name: 'Edges only' },
+  { id: 'matrix', name: 'Fewer phase encodes' },
+  { id: 'partial', name: 'Partial Fourier' },
+  { id: 'skip', name: 'Skip lines' },
+  { id: 'motion', name: 'Motion' },
+  { id: 'one', name: 'One frequency' },
+];
+const lab = { img: 'ph-t2', mode: 'full', radius: 12, ny: 64, frac: 60, recon: 'zero', r: 2, pct: 25, shift: 6, where: 'random', fy: H - 6, fx: H + 10 };
+function labControls() {
+  const c = [];
+  const slider = (id, label, min, max, step, out) => c.push(`<div class="ctl"><label for="c_${id}">${label}</label><input type="range" id="c_${id}" data-p="${id}" min="${min}" max="${max}" step="${step}" value="${lab[id]}"><output id="o_${id}">${out(lab[id])}</output></div>`);
+  if (lab.mode === 'center' || lab.mode === 'edges') slider('radius', 'Center radius', 2, 60, 1, v => v + '%');
+  if (lab.mode === 'matrix') slider('ny', 'Phase encodes', 16, 256, 16, v => v);
+  if (lab.mode === 'partial') { slider('frac', 'Lines acquired', 50, 100, 1, v => v + '%');
+    c.push(`<div class="row"><label class="check"><input type="radio" name="recon" value="zero"${lab.recon === 'zero' ? ' checked' : ''}> Fill the rest with zeros</label><label class="check"><input type="radio" name="recon" value="conj"${lab.recon === 'conj' ? ' checked' : ''}> Estimate it by symmetry (Hermitian)</label></div>`); }
+  if (lab.mode === 'skip') slider('r', 'Keep 1 line in', 2, 4, 1, v => v);
+  if (lab.mode === 'motion') { slider('pct', 'Lines hit', 5, 60, 5, v => v + '%'); slider('shift', 'Movement', 1, 12, 1, v => v + ' px');
+    c.push(`<div class="row"><label class="check"><input type="radio" name="where" value="random"${lab.where === 'random' ? ' checked' : ''}> anywhere</label><label class="check"><input type="radio" name="where" value="center"${lab.where === 'center' ? ' checked' : ''}> only while the center lines are acquired</label><label class="check"><input type="radio" name="where" value="edges"${lab.where === 'edges' ? ' checked' : ''}> only during edge lines</label></div>`); }
+  if (lab.mode === 'one') c.push('<p class="note">Tap anywhere on k-space to pick a spatial frequency.</p>');
+  $('labCtl').innerHTML = c.join('');
+}
+function labExplain(p) {
+  const F = 240;   // mm, for the worked numbers
+  switch (lab.mode) {
+    case 'full': return `<p>All of k-space: the FFT gives back the whole image. The bright middle is the low spatial frequencies (big structures, contrast); the faint outside is the high frequencies (edges, fine detail).</p><p class="src">${KDECK}, slides 11–15, 55</p>`;
+    case 'center': return `<p><b>Only the center:</b> contrast and the overall brightness of each tissue survive, but edges and small structures are gone, so the image is blurry. Center k-space controls contrast.</p><p class="src">${KDECK}, slides 12–13, 55</p>`;
+    case 'edges': return `<p><b>Only the edges:</b> just outlines and fine detail are left; the contrast (which tissue is bright) is gone. High spatial frequencies give resolution.</p><p class="src">${KDECK}, slides 14–15, 55</p>`;
+    case 'matrix': return `<p><b>${lab.ny} phase encodes</b> (matrix 256 × ${lab.ny}). Fewer phase lines means bigger pixels in the phase direction and a blurrier image up and down, but a shorter scan.</p>
+      <div class="stat">pixel (phase) = FOV / matrix = ${F} mm / ${lab.ny} = <b>${(F / lab.ny).toFixed(2)} mm</b><br>scan time = TR × N<sub>y</sub> × NEX = 500 × ${lab.ny} × 1 = <b>${mmss(500 * lab.ny)}</b> (vs ${mmss(500 * 256)} at 256)</div>
+      <p class="note">The ripples next to sharp edges are truncation (Gibbs) artifact from cutting off high frequencies; the spine deck's fix is a higher phase matrix.</p>
+      <p class="src">${KDECK}, slides 44, 47–49 · Procedures · Spine, slide 56</p>`;
+    case 'partial': return `<p><b>Partial (half) Fourier:</b> ${lab.frac}% of the phase lines (just over half, through the center). ${lab.recon === 'conj'
+      ? 'The missing half is estimated from Hermitian (conjugate) symmetry, so the image stays sharp.'
+      : 'Filling the rest with zeros keeps the contrast but blurs detail in the phase direction.'} Real data are never perfectly symmetric (noise, motion), which is why scanners collect 51–60% rather than exactly 50%.</p>
+      <div class="stat">lines = ${lab.frac}% × 256 = <b>${Math.round(lab.frac / 100 * 256)}</b> · scan time ×${(lab.frac / 100).toFixed(2)} · SNR down by about √2 (÷1.41) at half</div>
+      <p class="src">${KDECK}, slides 57–59, 62</p>`;
+    case 'skip': return `<p><b>Every ${lab.r === 2 ? 'other' : lab.r === 3 ? 'third' : 'fourth'} phase line:</b> the spacing between k-space lines sets the FOV, so skipping lines shrinks the phase FOV to 1/${lab.r} and anatomy outside it wraps back in (aliasing) along the phase direction.</p>
+      <p class="src">${KDECK}, slides 31–32, 43</p>`;
+    case 'motion': return `<p><b>Motion between phase encodes:</b> ${p._rows ? p._rows.length : 0} lines were collected with the anatomy shifted. Rows no longer agree, so ghosts appear along the <b>phase</b> direction (up and down here). ${lab.where === 'center' ? 'Hits on the center lines are the worst: the artifact is profound.' : lab.where === 'edges' ? 'Hits on the edge lines mostly cost detail.' : ''} Frequency encoding takes only a few ms per echo, so it's hardly affected.</p>
+      <p class="src">${KDECK}, slides 13, 22, 27, 39</p>`;
+    case 'one': { const ky = lab.fy - H, kx = lab.fx - H, k = Math.hypot(kx, ky);
+      return `<p><b>One spatial frequency</b> (k<sub>x</sub> ${kx}, k<sub>y</sub> ${ky}): a single stripe pattern. ${k === 0 ? 'The very center is a flat field: the overall brightness.' : `Wavelength ≈ ${(N / k).toFixed(1)} pixels. Near the center the stripes are wide (long λ, small k); far out they are fine (short λ, large k).`} Every image is a sum of patterns like this.</p>
+      <p class="src">${KDECK}, slides 7–11</p>`; }
+  }
+  return '';
+}
+async function renderLab() {
+  $('labModes').innerHTML = MODES.map(m => `<button class="btn small${lab.mode === m.id ? ' on' : ''}" data-m="${m.id}">${m.name}</button>`).join('');
+  const src = await loadSource(lab.img);
+  const p = { ...lab }, r = applyMode(src, lab.mode, p);
+  drawK($('labK'), lab.mode === 'one' ? src.kre : r.re, lab.mode === 'one' ? src.kim : r.im, r.mask);
+  if (lab.mode === 'one') { const ctx = $('labK').getContext('2d'); ctx.strokeStyle = cssVar('--accent'); ctx.lineWidth = 2;
+    for (const [y, x] of [[lab.fy, lab.fx], [N - lab.fy, N - lab.fx]]) { ctx.beginPath(); ctx.arc(x + 0.5, y + 0.5, 5, 0, 7); ctx.stroke(); } }
+  const out = toImg(r.re, r.im);
+  drawGray($('labI'), out, lab.mode === 'full' || lab.mode === 'motion' || lab.mode === 'partial' || lab.mode === 'center' || lab.mode === 'matrix' ? pct(toImg(src.kre, src.kim), 0.995) : null);
+  $('labExplain').innerHTML = labExplain(p);
+}
+$('labModes').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b) return; lab.mode = b.dataset.m; labControls(); renderLab(); });
+$('labCtl').addEventListener('input', e => { const i = e.target;
+  if (i.dataset.p) { lab[i.dataset.p] = +i.value; const o = $('o_' + i.dataset.p); if (o) o.textContent = i.dataset.p === 'ny' || i.dataset.p === 'r' ? i.value : i.dataset.p === 'shift' ? i.value + ' px' : i.value + '%'; }
+  if (i.name === 'recon') lab.recon = i.value; if (i.name === 'where') lab.where = i.value;
+  renderLab(); });
+$('labImg').onchange = () => { lab.img = $('labImg').value; renderLab(); };
+$('labK').addEventListener('click', e => {
+  if (lab.mode !== 'one') return;
+  const r = $('labK').getBoundingClientRect(); lab.fx = Math.max(1, Math.min(N - 1, Math.floor((e.clientX - r.left) / r.width * N))); lab.fy = Math.max(1, Math.min(N - 1, Math.floor((e.clientY - r.top) / r.height * N))); renderLab(); });
+
+// ---------------------------------------------------------------- FSE
+const ETLS = [2, 4, 8, 16, 32, 64];
+const fse = { etl: 8, esp: 10, echo: 5, tr: 4000 };
+let PHK = null;   // per-tissue k-space of the phantom
+function echoOfLine(etl, center) {
+  // lines ranked by distance from k-space center; echoes ranked by distance (in echo number) from the center echo
+  const lines = [...Array(N).keys()].sort((a, b) => Math.abs(a - H) - Math.abs(b - H) || a - b);
+  const echoes = [...Array(etl).keys()].map(e => e + 1).sort((a, b) => Math.abs(a - center) - Math.abs(b - center) || a - b);
+  const per = N / etl, out = new Int16Array(N);
+  lines.forEach((y, i) => { out[y] = echoes[Math.min(etl - 1, Math.floor(i / per))]; });
+  return out;
+}
+function echoColor(e, etl) { const t = etl === 1 ? 0 : (e - 1) / (etl - 1); return `hsl(${260 - 220 * t},70%,56%)`; }
+function renderFse() {
+  if (!PH) buildPhantom();
+  if (!PHK) PHK = PH.map(m => toK(m));
+  fse.etl = ETLS[+$('fEtl').value]; fse.esp = +$('fEsp').value; fse.tr = +$('fTr').value;
+  $('fEcho').max = fse.etl; if (fse.echo > fse.etl) fse.echo = fse.etl; $('fEcho').value = fse.echo;
+  const teff = fse.esp * fse.echo;
+  $('fEtlO').textContent = fse.etl; $('fEspO').textContent = fse.esp + ' ms'; $('fEchoO').textContent = `#${fse.echo} · ${teff} ms`; $('fTrO').textContent = fse.tr + ' ms';
+  const eol = echoOfLine(fse.etl, fse.echo);
+  const fre = new Float64Array(N * N), fim = new Float64Array(N * N), cre = new Float64Array(N * N), cim = new Float64Array(N * N);
+  TISSUES.forEach((t, k) => {
+    const [kr, ki] = PHK[k], cs = se(t, fse.tr, teff, false);
+    const w = new Float64Array(fse.etl + 1); for (let e = 1; e <= fse.etl; e++) w[e] = se(t, fse.tr, e * fse.esp, true);
+    for (let y = 0; y < N; y++) { const fw = w[eol[y]]; for (let x = 0; x < N; x++) { const i = y * N + x; fre[i] += fw * kr[i]; fim[i] += fw * ki[i]; cre[i] += cs * kr[i]; cim[i] += cs * ki[i]; } }
+  });
+  const fImg = toImg(fre, fim), cImg = toImg(cre, cim), scale = Math.max(pct(fImg, 0.998), pct(cImg, 0.998));
+  drawGray($('fseImg'), fImg, scale); drawGray($('cseImg'), cImg, scale);
+  // echo map
+  const ctx = $('fseMap').getContext('2d'); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, N, N);
+  for (let y = 0; y < N; y++) { ctx.fillStyle = echoColor(eol[y], fse.etl); ctx.fillRect(0, y, N, 1); }
+  ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fillRect(0, H, N, 1);
+  const shown = fse.etl <= 16 ? [...Array(fse.etl).keys()].map(e => e + 1) : [1, fse.echo, fse.etl].filter((v, i, a) => a.indexOf(v) === i).sort((a, b) => a - b);
+  $('fseLegend').innerHTML = shown.map(e => `<span><i style="background:${echoColor(e, fse.etl)}"></i>${e * fse.esp}</span>`).join('') + '<span>ms</span>';
+  const times = [...Array(fse.etl).keys()].map(e => (e + 1) * fse.esp);
+  const train = fse.etl * fse.esp;
+  $('fseExplain').innerHTML = `<div class="stat">echoes at ${times.length <= 16 ? times.join(', ') : times.slice(0, 4).join(', ') + ' … ' + times[times.length - 1]} ms · echo #${fse.echo} on the center line → <b>TEeff ${teff} ms</b><br>
+    scan time = TR × N<sub>y</sub> × NEX / ETL = ${fse.tr} × 256 × 1 / ${fse.etl} = <b>${mmss(fse.tr * 256 / fse.etl)}</b> (conventional SE: ${mmss(fse.tr * 256)})<br>
+    echo train lasts ETL × ESP = <b>${train} ms</b> of each TR${train >= fse.tr ? ' (longer than TR: not possible)' : ''}</div>
+    <p style="margin-top:8px">${teff <= 30 && fse.tr <= 800 ? 'Short TR, short TEeff: T1 weighting (fat and white matter bright, CSF dark).' : teff <= 30 ? 'Short TEeff with long TR: PD weighting.' : teff >= 80 && fse.tr >= 2500 ? 'Long TR, long TEeff: T2 weighting (CSF and edema bright).' : 'Mixed weighting.'}
+    ${fse.etl >= 16 ? ' With a long train, the edge lines come from very late (or very early) echoes, so tissues with short T2 lose their fine detail: FSE blurring.' : ''}
+    Fat stays brighter on FSE than on the conventional SE image at the same TE: the rapid 180°s break up J-coupling.</p>
+    <p class="src">${PDECK}, slides 26–29, 31–32, 34, 37</p>`;
+}
+['fEtl', 'fEsp', 'fTr'].forEach(id => $(id).addEventListener('input', renderFse));
+$('fEcho').addEventListener('input', () => { fse.echo = +$('fEcho').value; renderFse(); });
+const fsePreset = (etl, esp, echo, tr) => { $('fEtl').value = ETLS.indexOf(etl); $('fEsp').value = esp; fse.echo = echo; $('fTr').value = tr; renderFse(); };
+$('fseEx').onclick = () => fsePreset(8, 10, 5, 4000);
+$('fseT1').onclick = () => fsePreset(2, 10, 1, 600);
+$('fseLong').onclick = () => fsePreset(32, 8, 12, 5000);
+
+// ---------------------------------------------------------------- FILL
+function fillOrder(kind) {
+  const idx = (y, x) => y * N + x, out = [], seen = new Uint8Array(N * N);
+  const add = (y, x) => { y = Math.round(y); x = Math.round(x); if (y < 0 || x < 0 || y >= N || x >= N) return; const i = idx(y, x); if (!seen[i]) { seen[i] = 1; out.push(i); } };
+  const row = (y, rev) => { for (let k = 0; k < N; k++) add(y, rev ? N - 1 - k : k); };
+  if (kind === 'seq') for (let y = 0; y < N; y++) row(y);
+  if (kind === 'epi') for (let y = 0; y < N; y++) row(y, y % 2);
+  if (kind === 'centric') { const ys = [...Array(N).keys()].sort((a, b) => Math.abs(a - H) - Math.abs(b - H) || a - b); for (const y of ys) row(y); }
+  if (kind === 'fse') { const eol = echoOfLine(8, 4), bands = Array.from({ length: 8 }, () => []);
+    for (let y = 0; y < N; y++) bands[eol[y] - 1].push(y);
+    for (let tr = 0; tr < N / 8; tr++) for (let e = 0; e < 8; e++) row(bands[e][tr]); }
+  if (kind === 'radial') { const spokes = 404; for (let s = 0; s < spokes; s++) { const a = Math.PI * s / spokes, c = Math.cos(a), sn = Math.sin(a);
+      for (let r = -H * 1.42; r <= H * 1.42; r += 0.5) add(H + r * sn, H + r * c); } }
+  if (kind === 'spiral') { for (let th = 0; ; th += 0.4 / Math.max(1, th / (2 * Math.PI))) { const r = th / (2 * Math.PI); if (r > H * 1.42) break; add(H + r * Math.sin(th), H + r * Math.cos(th)); } }
+  for (let i = 0; i < N * N; i++) if (!seen[i]) out.push(i);   // corners the trajectory never reaches
+  return out;
+}
+const fill = { order: null, kind: null, n: 0, playing: false, src: null };
+async function resetFill() {
+  fill.src = await loadSource($('fillImg').value); fill.kind = $('fillOrder').value; fill.order = fillOrder(fill.kind); fill.n = 0; drawFill();
+}
+function drawFill() {
+  const mask = new Uint8Array(N * N); for (let i = 0; i < fill.n; i++) mask[fill.order[i]] = 1;
+  const re = new Float64Array(N * N), im = new Float64Array(N * N);
+  for (let i = 0; i < fill.n; i++) { const j = fill.order[i]; re[j] = fill.src.kre[j]; im[j] = fill.src.kim[j]; }
+  drawK($('fillK'), fill.src.kre, fill.src.kim, mask);
+  if (fill.n > 0 && fill.n < fill.order.length) { const j = fill.order[fill.n - 1], ctx = $('fillK').getContext('2d'); ctx.fillStyle = cssVar('--accent'); ctx.beginPath(); ctx.arc(j % N + 0.5, (j / N | 0) + 0.5, 4, 0, 7); ctx.fill(); }
+  drawGray($('fillI'), toImg(re, im), pct(toImg(fill.src.kre, fill.src.kim), 0.995));
+  const done = fill.n / fill.order.length;
+  const what = { seq: 'Spin-warp: one line per TR, top to bottom. The image only takes shape once the scan reaches the middle.',
+    centric: 'Centric: the center lines first, so the contrast is captured right after a preparation pulse or contrast injection.',
+    fse: 'FSE with ETL 8: every TR fills 8 lines, one in each band, so all of k-space grows together and the scan takes 1/8 of the TRs.',
+    epi: 'EPI: one excitation, the readout gradient swings back and forth with small phase blips, filling all of k-space in a zig-zag.',
+    radial: 'Radial: every spoke passes through the center, so the center is sampled over and over (the idea behind PROPELLER/BLADE motion correction).',
+    spiral: 'Spiral: starts at the center and winds outward in one continuous trajectory.' }[fill.kind];
+  const lines = fill.kind === 'fse' ? ` · TRs used: ${Math.ceil(Math.min(fill.n, N * N) / (8 * N))} of 32` : ['seq', 'centric'].includes(fill.kind) ? ` · TRs used: ${Math.ceil(fill.n / N)} of 256` : '';
+  $('fillExplain').innerHTML = `<div class="stat">${Math.round(100 * done)}% collected${lines}</div><p style="margin-top:6px">${what}</p>
+    <p class="src">${KDECK}, slides 40, 63–65 · ${PDECK}, slide 27 · Physics · Gradient, EPI, SS</p>`;
+}
+function stepFill(frames = 1) {
+  const per = { seq: N, centric: N, fse: 8 * N, epi: N, radial: 220, spiral: 220 }[fill.kind] * Math.max(1, +$('fillSpeed').value / 4);
+  fill.n = Math.min(fill.order.length, fill.n + Math.round(per * frames)); drawFill();
+}
+function loopFill() { if (!fill.playing) return; if (fill.n >= fill.order.length) { fill.playing = false; $('fillPlay').textContent = 'Replay'; return; }
+  stepFill(1); setTimeout(() => requestAnimationFrame(loopFill), fill.kind === 'fse' ? 120 : 30); }
+$('fillPlay').onclick = async () => {
+  if (fill.playing) { fill.playing = false; $('fillPlay').textContent = 'Play'; return; }
+  if (!fill.order || fill.n >= fill.order.length) await resetFill();
+  fill.playing = true; $('fillPlay').textContent = 'Pause'; loopFill();
+};
+$('fillStep').onclick = async () => { if (!fill.order) await resetFill(); fill.playing = false; $('fillPlay').textContent = 'Play'; stepFill(4); };
+$('fillOrder').onchange = $('fillImg').onchange = () => { fill.playing = false; $('fillPlay').textContent = 'Play'; resetFill(); };
+
+// ---------------------------------------------------------------- PRACTICE
+const PK = 'kspace-practice';
+let ps = JSON.parse(localStorage.getItem(PK) || '{"n":0,"r":0}');
+let pq = null;
+const EFFECTS = [
+  { mode: 'center', p: { radius: 8 }, name: 'Only the center of k-space was kept', why: 'Contrast stays, fine detail is gone: the center holds the low spatial frequencies.' },
+  { mode: 'edges', p: { radius: 10 }, name: 'Only the edges (periphery) of k-space were kept', why: 'Outlines only, no contrast: the periphery holds the high spatial frequencies.' },
+  { mode: 'skip', p: { r: 2 }, name: 'Every other phase-encode line was skipped', why: 'Half the lines → half the phase FOV, so anatomy wraps (aliasing) up and down.' },
+  { mode: 'motion', p: { pct: 30, shift: 8, where: 'random' }, name: 'The patient moved between phase encodes', why: 'Ghosts repeat along the phase direction (up and down here).' },
+  { mode: 'matrix', p: { ny: 48 }, name: 'Too few phase encodes (small phase matrix)', why: 'Blurred and ringing up and down only: low phase matrix, truncation.' },
+];
+const CONCEPTS = [
+  ['Which part of k-space mainly controls image contrast?', 'The center (low spatial frequencies)', ['The periphery (high spatial frequencies)', 'The top rows only', 'The left and right columns'], 'slides 13, 55'],
+  ['Which part of k-space gives fine detail and sharp edges?', 'The periphery (high spatial frequencies)', ['The center (low spatial frequencies)', 'The Gy = 0 line', 'Only the first TR'], 'slides 14–15, 55'],
+  ['Large structures with a long wavelength have…', 'A low spatial frequency (small k)', ['A high spatial frequency (large k)', 'No spatial frequency', 'A negative k'], 'slide 10'],
+  ['Motion artifacts appear mostly along which direction?', 'Phase encoding', ['Frequency encoding', 'Slice select', 'Equally in all directions'], 'slides 27, 39'],
+  ['Why is the center row of k-space the brightest?', 'Gy = 0, so there is no phase-encoding dephasing', ['The RF is strongest there', 'It is acquired last', 'Fat signal adds to it'], 'slides 34, 54'],
+  ['Half Fourier (half NEX) acquires about how much of k-space?', 'About 51–60%', ['Exactly 25%', 'About 75–80%', 'All of it, twice'], 'slide 58'],
+  ['Half Fourier relies on which property of k-space?', 'Hermitian (conjugate) symmetry', ['Nyquist sampling', 'J-coupling', 'Magnetization transfer'], 'slides 57–58'],
+  ['Fractional echo (partial echo) mainly lets you…', 'Shorten the minimum TE', ['Lengthen TR', 'Double the SNR', 'Remove aliasing'], 'slide 60'],
+  ['Keyhole imaging updates which part of k-space during a dynamic scan?', 'Only the center', ['Only the periphery', 'Every other line', 'None of it'], 'slide 63'],
+  ['Which trajectory passes through the center of k-space on every spoke (used by PROPELLER/BLADE)?', 'Radial', ['Spin-warp (rectilinear)', 'Spiral', 'Centric'], 'slides 63–65'],
+  ['In spin-warp imaging, how is k-space filled?', 'One horizontal line per echo, a new phase-encode amplitude each TR', ['All at once in one excitation', 'In a spiral from the center', 'Column by column'], 'slide 40'],
+  ['A 256 × 192 matrix: how many phase-encode lines must be acquired?', '192', ['256', '448', '128'], 'slide 20'],
+  ['In FSE, which echo sets the image contrast?', 'The one that fills the center lines of k-space (TEeff)', ['The first echo', 'The last echo', 'All echoes equally'], 'Pulse Sequences slides 28–29'],
+  ['Long echo trains in FSE cause…', 'Blurring, because late weak echoes fill the edge lines', ['Aliasing', 'Chemical shift', 'Shorter TEeff only'], 'Pulse Sequences slides 32, 37'],
+  ['Undersampling (Nyquist not met) in the phase direction causes…', 'Aliasing (wrap-around)', ['Blurring only', 'Brighter fat', 'Lower TE'], 'slides 30–32'],
+];
+function genVisual() {
+  const e = pick(EFFECTS), others = shuffle(EFFECTS.filter(x => x !== e)).slice(0, 3);
+  return { kind: 'visual', effect: e, img: pick(SOURCES.map(x => x.id)), text: 'What was done to k-space to make this image? (phase direction is up–down)',
+    right: e.name, opts: shuffle([e.name, ...others.map(o => o.name)]), why: e.why, src: `${KDECK}` };
+}
+function genNum() {
+  const g = pick(['pixel', 'partial', 'frac', 'sampling', 'fseecho', 'fsetime']);
+  if (g === 'pixel') { const fov = pick([160, 200, 240, 280, 320]), m = pick([128, 192, 256, 320, 384, 512]);
+    return { text: `FOV ${fov} mm, matrix ${m}. Pixel size in mm?`, ans: fov / m, tol: 0.006, show: `${fov} / ${m} = ${+(fov / m).toFixed(4)} mm`, src: `${KDECK}, slide 44` }; }
+  if (g === 'partial') { const ny = pick([192, 256, 320]), f = pick([55, 60, 62.5, 75]); const lines = ny * f / 100;
+    return { text: `Phase matrix ${ny}, partial Fourier acquiring ${f}% of the lines. How many phase-encode lines are acquired?`, ans: lines, tol: 0.6, show: `${f}% × ${ny} = ${lines}`, src: `${KDECK}, slides 58, 62` }; }
+  if (g === 'frac') { const tr = pick([500, 600, 800]), ny = 256, f = pick([0.75, 0.625]);
+    return { text: `TR ${tr} ms, 256 phase encodes, NEX 1, but only ${f * 100}% of the lines are acquired. Scan time? (seconds or m:ss)`, ans: tr * ny * f / 1000, tol: 0.06, time: true, show: `${tr} × ${ny * f} × 1 = ${tr * ny * f} ms = ${mmss(tr * ny * f)}`, src: `${KDECK}, slides 49, 62` }; }
+  if (g === 'sampling') { const nx = pick([128, 256, 512]), ts = pick([4, 8, 16]); const dt = ts / nx * 1000, bw = 1e6 / dt;
+    return { text: `${nx} samples are taken during a ${ts} ms readout. What is the receive bandwidth (1 / sampling interval) in kHz?`, ans: bw / 1000, tol: 0.02, show: `Δt = ${ts} ms / ${nx} = ${dt.toFixed(2).replace(/\.?0+$/, '')} µs; BW = 1 / Δt = ${(bw / 1000).toFixed(2).replace(/\.?0+$/, '')} kHz`, src: `${KDECK}, slides 28–29` }; }
+  if (g === 'fseecho') { const esp = pick([8, 10, 12, 15]), etl = pick([8, 12, 16]), k = 2 + (Math.random() * (etl - 3) | 0), teff = esp * k;
+    return { text: `FSE: ESP ${esp} ms, ETL ${etl}, TEeff ${teff} ms. Which echo number fills the center of k-space?`, ans: k, tol: 0.01, show: `${teff} / ${esp} = echo #${k}`, src: `${PDECK}, slide 29` }; }
+  const tr = pick([2500, 3000, 4000, 5000]), ny = pick([192, 256]), etl = pick([8, 16]), nex = pick([1, 2]);
+  return { text: `FSE: TR ${tr} ms, ${ny} phase encodes, NEX ${nex}, ETL ${etl}. Scan time? (seconds or m:ss)`, ans: tr * ny * nex / etl / 1000, tol: 0.06, time: true,
+    show: `${tr} × ${ny} × ${nex} / ${etl} = ${tr * ny * nex / etl} ms = ${mmss(tr * ny * nex / etl)}`, src: `${PDECK}, slide 31` };
+}
+function genConcept() { const [text, right, wrong, s] = pick(CONCEPTS); return { text, right, opts: shuffle([right, ...wrong]), src: /Pulse/.test(s) ? `${PDECK}, ${s.replace('Pulse Sequences ', '')}` : `${KDECK}, ${s}` }; }
+function newP() {
+  const r = Math.random();
+  pq = r < 0.35 ? genVisual() : r < 0.7 ? genConcept() : { kind: 'num', ...genNum() };
+  pq.done = false; renderP();
+}
+function parseAns(s) { s = s.trim(); const m = s.match(/^(\d+):(\d{1,2}(?:\.\d+)?)$/); if (m) return 60 * +m[1] + +m[2]; const n = parseFloat(s.replace(/,/g, '').replace(/^#/, '')); return isNaN(n) ? null : n; }
+async function renderP() {
+  $('pScore').textContent = ps.n ? `${ps.r} / ${ps.n} right (${Math.round(100 * ps.r / ps.n)}%)` : 'No answers yet';
+  let h = `<div class="q">${esc(pq.text)}</div>`;
+  if (pq.kind === 'visual') h += `<canvas class="view" id="pImg" width="256" height="256" style="max-width:300px;margin:0 auto 12px"></canvas>`;
+  if (pq.opts) h += `<div class="opts">${pq.opts.map((o, i) => { let c = ''; if (pq.done) c = o === pq.right ? 'right' : i === pq.chosen ? 'wrong' : ''; return `<button data-o="${i}" class="${c}">${esc(o)}</button>`; }).join('')}</div>`;
+  else h += `<div class="row"><input class="numin" id="pIn" autocomplete="off" placeholder="${pq.time ? 'e.g. 1:36' : 'number'}"${pq.done ? ' disabled' : ''} value="${esc(pq.typed || '')}">${pq.done ? '' : '<button class="btn primary" id="pCheck">Check</button>'}</div>`;
+  if (pq.done) h += `<div class="result ${pq.ok ? 'good' : 'bad'}"><b>${pq.ok ? 'Right' : 'Not quite'}</b>${pq.show ? `<div class="stat">${esc(pq.show)}</div>` : ''}${pq.why ? `<p style="margin:6px 0 0">${esc(pq.why)}</p>` : ''}<p class="src" style="margin-top:6px">${esc(pq.src)}</p></div>
+    <div class="row" style="margin-top:10px"><button class="btn primary" id="pNext">Next</button>${pq.kind === 'visual' ? `<button class="btn" id="pOpen">Open in the lab</button>` : ''}</div>`;
+  $('pCard').innerHTML = h;
+  if (pq.kind === 'visual') { const src = await loadSource(pq.img), r = applyMode(src, pq.effect.mode, { ...lab, ...pq.effect.p }); drawGray($('pImg'), toImg(r.re, r.im)); }
+}
+function score(ok) { pq.ok = ok; pq.done = true; ps.n++; if (ok) ps.r++; localStorage.setItem(PK, JSON.stringify(ps)); renderP(); }
+$('pCard').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'pNext') return newP();
+  if (b.id === 'pOpen') { Object.assign(lab, pq.effect.p, { mode: pq.effect.mode, img: pq.img }); $('labImg').value = pq.img; location.hash = 'lab'; return; }
+  if (b.id === 'pCheck') { const v = parseAns($('pIn').value); if (v == null) return; pq.typed = $('pIn').value; return score(Math.abs(v - pq.ans) <= Math.max(pq.tol, Math.abs(pq.ans) * 0.005)); }
+  if (pq.opts && !pq.done && b.dataset.o != null) { pq.chosen = +b.dataset.o; score(pq.opts[pq.chosen] === pq.right); }
+});
+$('pCard').addEventListener('keydown', e => { if (e.key === 'Enter' && $('pCheck')) $('pCheck').click(); });
+$('pReset').onclick = () => { ps = { n: 0, r: 0 }; localStorage.setItem(PK, JSON.stringify(ps)); renderP(); };
+
+// ---------------------------------------------------------------- tabs
+function showTab(t) {
+  if (!['lab', 'fse', 'fill', 'practice'].includes(t)) t = 'lab';
+  for (const el of document.querySelectorAll('[id^="tab-"]')) el.hidden = el.id !== 'tab-' + t;
+  for (const b of document.querySelectorAll('#tabs [data-tab]')) b.classList.toggle('on', b.dataset.tab === t);
+  if (t === 'lab') { labControls(); renderLab(); }
+  if (t === 'fse') renderFse();
+  if (t === 'fill' && !fill.order) resetFill();
+  if (t === 'practice' && !pq) newP();
+}
+$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) location.hash = b.dataset.tab; });
+addEventListener('hashchange', () => showTab(location.hash.slice(1)));
+buildPhantom();
+showTab(location.hash.slice(1));
+
+// Reload when this page changes (not mid-question or mid-animation).
+let ver = null;
+if (!window.STATIC_SITE) setInterval(async () => {
+  try { const v = (await (await fetch('/api/version?page=kspace')).json()).version;
+    const busy = fill.playing || (pq && !pq.done && location.hash === '#practice');
+    if (ver && v !== ver && !busy) location.reload(); ver = v; } catch {}
+}, 4000);
+</script>
+</body>
+</html>

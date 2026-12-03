@@ -1,0 +1,41 @@
+MRI scans on this site, by collection. Each was converted to NIfTI; licenses as published by the source.
+
+ISLES 2022
+  License: Creative Commons Attribution 4.0 https://creativecommons.org/licenses/by/4.0/
+  Source / citation: https://doi.org/10.5281/zenodo.7960856
+
+IXI
+  License: Creative Commons Attribution-ShareAlike 3.0 https://creativecommons.org/licenses/by-sa/3.0/
+  Source / citation: https://brain-development.org/ixi-dataset/
+
+Medical Segmentation Decathlon
+  License: Creative Commons Attribution-ShareAlike 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+  Source / citation: http://medicaldecathlon.com/
+
+SPIDER
+  License: Creative Commons Attribution 4.0 https://creativecommons.org/licenses/by/4.0/
+  Source / citation: https://doi.org/10.5281/zenodo.10159290
+
+Soft-tissue-Sarcoma (The Cancer Imaging Archive)
+  License: Creative Commons Attribution 3.0 Unported License http://creativecommons.org/licenses/by/3.0/
+  Source / citation: https://doi.org/10.7937/K9/TCIA.2015.7GO2GSKS
+
+UPENN-GBM (The Cancer Imaging Archive)
+  License: Creative Commons Attribution 4.0 International License https://creativecommons.org/licenses/by/4.0/
+  Source / citation: https://doi.org/10.7937/TCIA.709X-DN49
+
+PROSTATEx (The Cancer Imaging Archive)
+  License: Creative Commons Attribution 3.0 Unported License http://creativecommons.org/licenses/by/3.0/
+  Source / citation: https://doi.org/10.7937/K9TCIA.2017.MURS5CL
+
+TCGA-CESC (The Cancer Imaging Archive)
+  License: Creative Commons Attribution 3.0 Unported License http://creativecommons.org/licenses/by/3.0/
+  Source / citation: https://doi.org/10.7937/K9/TCIA.2016.SQ4M8YP4
+
+TCGA-LIHC (The Cancer Imaging Archive)
+  License: Creative Commons Attribution 3.0 Unported License http://creativecommons.org/licenses/by/3.0/
+  Source / citation: https://doi.org/10.7937/K9/TCIA.2016.IMMQW8UQ
+
+TCGA-KIRC (The Cancer Imaging Archive)
+  License: Creative Commons Attribution 3.0 Unported License http://creativecommons.org/licenses/by/3.0/
+  Source / citation: https://doi.org/10.7937/K9/TCIA.2016.V6PBVTDR

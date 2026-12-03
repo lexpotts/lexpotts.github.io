@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>window.STATIC_SITE = true;</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics sandbox</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#f3f6f8; --surface:#ffffff; --ink:#14212b; --muted:#5b6b78; --line:#d6e0e7;
+  --accent:#b3366b; --accent-ink:#ffffff; --accent-soft:#fbe5ee;
+  --good:#1f7a4d; --good-soft:#e2f4ea; --mid:#a86a00; --mid-soft:#fbf0d9; --bad:#b3261e; --bad-soft:#fbe4e2;
+  --font-display:"Space Grotesk",system-ui,sans-serif;
+  --font-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --r:14px;
+  /* tissue colors for curves and bars */
+  --fat:#d98a00; --wm:#2f7de1; --gm:#8a5cd6; --edema:#1f9d6b; --csf:#d1406b}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0d151b; --surface:#15212a; --ink:#e6eef3; --muted:#93a5b2; --line:#26353f;
+  --accent:#ff7fae; --accent-ink:#33091a; --accent-soft:#3b1626;
+  --good:#5fd39a; --good-soft:#123326; --mid:#e7b84b; --mid-soft:#33290f; --bad:#ff8a80; --bad-soft:#3a1a18;
+  --fat:#ffb340; --wm:#6aa8ff; --gm:#b996ff; --edema:#4fd19a; --csf:#ff7fa3; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 var(--font-body)}
+a{color:var(--accent)}
+button,input,select{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bar h1{font:700 1.15rem var(--font-display);margin:0;margin-right:auto}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  padding:7px 14px;cursor:pointer;text-decoration:none;color:var(--ink);font-size:.92rem}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.on{background:var(--accent-soft);border-color:var(--accent);font-weight:700}
+.tabs{max-width:1180px;margin:0 auto;padding:12px 16px 0;display:flex;gap:8px;flex-wrap:wrap}
+.wrap{max-width:1180px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+h2{font:700 1.3rem/1.2 var(--font-display);margin:0 0 6px}
+h3{font:700 .78rem var(--font-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 8px}
+p{margin:0 0 8px}
+.lede{color:var(--muted);margin:0}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.grid2,.grid3{grid-template-columns:1fr}}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ctl{display:grid;grid-template-columns:5.5em 1fr 5.5em;gap:10px;align-items:center;margin:6px 0}
+.ctl label{font-weight:700}
+.ctl output{font:500 .9rem var(--font-mono);text-align:right}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=number],input[type=text],select{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px;width:100%}
+.verdict{border-left:4px solid var(--accent);background:var(--bg);border-radius:0 10px 10px 0;padding:10px 14px;margin-top:10px}
+.verdict b.big{font:700 1.15rem var(--font-display)}
+.bars{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.barrow{display:grid;grid-template-columns:6.5em 1fr 3.2em;gap:8px;align-items:center;font-size:.9rem}
+.barrow .track{height:14px;background:var(--bg);border-radius:7px;overflow:hidden}
+.barrow .fill{height:100%;border-radius:7px}
+.barrow span:last-child{font:500 .8rem var(--font-mono);text-align:right;color:var(--muted)}
+svg.chart{width:100%;height:auto;display:block}
+svg.chart text{font:11px var(--font-mono);fill:var(--muted)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.phantom{background:#000;border-radius:12px;display:block;width:100%;max-width:340px;margin:0 auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+th{font:700 .75rem var(--font-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.work{font:500 .9rem/1.7 var(--font-mono);background:var(--bg);border-radius:10px;padding:10px 14px;margin-top:10px;overflow-x:auto}
+.work .ans{color:var(--accent);font-weight:700}
+.field{display:flex;flex-direction:column;gap:4px;font-size:.88rem}
+.field span{font-weight:700}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.check{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start;margin-top:8px;font-size:.92rem;cursor:pointer}
+.check input{margin-top:4px;accent-color:var(--accent)}
+.note{font-size:.85rem;color:var(--muted);margin-top:8px}
+.src{font:500 .75rem var(--font-mono);color:var(--muted)}
+.result{border-radius:10px;padding:10px 14px;margin-top:10px}
+.result.good{background:var(--good-soft)} .result.bad{background:var(--bad-soft)}
+.q{font-size:1.1rem;margin:6px 0 12px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opts button{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer}
+.opts button:hover{border-color:var(--accent)}
+.opts button.right{background:var(--good-soft);border-color:var(--good)}
+.opts button.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.score{font:500 .85rem var(--font-mono);color:var(--muted)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <h1>Physics sandbox</h1>
+  <a class="btn" href="tools.html">Home</a>
+  <a class="btn" href="index.html">Quiz</a>
+</div></header>
+<nav class="tabs" id="tabs">
+  <button class="btn" data-tab="contrast">Contrast lab</button>
+  <button class="btn" data-tab="time">Scan time</button>
+  <button class="btn" data-tab="formulas">Flip angle · fat/water · FSE echoes</button>
+  <button class="btn" data-tab="practice">Practice problems</button>
+</nav>
+
+<!-- ================= CONTRAST LAB ================= -->
+<div class="wrap" id="tab-contrast" hidden>
+  <div class="card">
+    <h2>Contrast lab</h2>
+    <p class="lede">Pick a sequence, move TR, TE, TI or flip angle, and watch which tissues go bright. The weighting call follows the course's parameter ranges.</p>
+    <div class="row" style="margin-top:12px" id="seqs">
+      <button class="btn" data-seq="se">Spin echo (CSE / FSE)</button>
+      <button class="btn" data-seq="ir">Inversion recovery</button>
+      <button class="btn" data-seq="spgr">Spoiled GRE (SPGR / FLASH)</button>
+      <button class="btn" data-seq="grass">Coherent GRE (GRASS / FISP)</button>
+    </div>
+    <div class="row" style="margin-top:10px" id="presets"></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Parameters</h3>
+      <div id="sliders"></div>
+      <label class="check" id="psirRow"><input type="checkbox" id="psir"> Phase-sensitive (keeps the sign: tissue still below the null line is dark, not bright)</label>
+      <label class="check" id="fseRow"><input type="checkbox" id="fse"> Fast spin echo (bright fat on T2: the echo train breaks up J-coupling)</label>
+      <div class="verdict" id="verdict"></div>
+    </div>
+    <div class="card">
+      <h3>What the image looks like</h3>
+      <svg class="phantom" id="phantom" viewBox="0 0 300 300" role="img" aria-label="Brain phantom shaded by the simulated signal"></svg>
+      <div class="bars" id="bars"></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3 id="mzTitle">Longitudinal recovery (Mz) — TR decides how far each tissue gets</h3>
+      <svg class="chart" id="mzChart" viewBox="0 0 520 260"></svg>
+      <div class="legend" id="legend1"></div>
+    </div>
+    <div class="card">
+      <h3 id="mxyTitle">Transverse decay (Mxy) — TE decides when you listen</h3>
+      <svg class="chart" id="mxyChart" viewBox="0 0 520 260"></svg>
+      <div class="legend" id="legend2"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Tissue values used</h3>
+    <table id="tissueTable"></table>
+    <p class="note">Typical 1.5 T values. CSF T1 (2650 ms) is from your <i>Tissues and Properties</i> sheet, and fat T1 (240 ms) is from the STIR slide's 220–250 ms. The rest are textbook values; the course doesn't list them.
+      T2* is modeled as T2 shortened by a fixed field inhomogeneity (T2′ = 40 ms). Inversion recovery is shown as a magnitude image, so tissue on either side of the null line is bright.</p>
+  </div>
+</div>
+
+<!-- ================= SCAN TIME ================= -->
+<div class="wrap" id="tab-time" hidden>
+  <div class="card">
+    <h2>Scan time</h2>
+    <p class="lede">The course formulas, worked the way the slides do them. Change any number and the working updates.</p>
+    <div class="row" style="margin-top:12px" id="timeSeqs">
+      <button class="btn" data-ts="cse">Conventional SE</button>
+      <button class="btn" data-ts="fse">Fast SE</button>
+      <button class="btn" data-ts="gre2d">2D GRE (sequential)</button>
+      <button class="btn" data-ts="gremp">2D GRE (multi-planar)</button>
+      <button class="btn" data-ts="gre3d">3D GRE</button>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Inputs</h3>
+      <div class="fields" id="timeFields"></div>
+      <p class="note" id="timeNote"></p>
+    </div>
+    <div class="card">
+      <h3>Working</h3>
+      <div class="work" id="timeWork"></div>
+      <div class="work" id="sliceWork"></div>
+      <p class="src" id="timeSrc"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= FORMULAS ================= -->
+<div class="wrap" id="tab-formulas" hidden>
+  <div class="grid3">
+    <div class="card">
+      <h2>Partial flip angle</h2>
+      <p class="lede">Mxy = M0·sin α (signal) · Mz = M0·cos α (reserve)</p>
+      <div class="ctl"><label for="fa">α</label><input type="range" id="fa" min="0" max="180" value="30"><output id="faOut"></output></div>
+      <svg class="chart" id="faChart" viewBox="0 0 240 200" style="max-width:280px;margin:0 auto"></svg>
+      <div class="work" id="faWork"></div>
+      <h3 style="margin-top:14px">Ernst angle</h3>
+      <div class="fields">
+        <label class="field"><span>TR (ms)</span><input type="number" id="eTR" value="30"></label>
+        <label class="field"><span>T1 (ms)</span><input type="number" id="eT1" value="780"></label>
+      </div>
+      <div class="work" id="eWork"></div>
+      <p class="src">GRE deck, slides 5 and 12</p>
+    </div>
+    <div class="card">
+      <h2>Fat and water</h2>
+      <p class="lede">Δν = 3.5 ppm × γ × B0 · in-phase every 1/Δν</p>
+      <div class="row" id="fields0" style="margin-top:10px"></div>
+      <div class="work" id="fwWork"></div>
+      <h3 style="margin-top:14px">Dixon</h3>
+      <div class="fields">
+        <label class="field"><span>Water</span><input type="number" id="dW" value="70"></label>
+        <label class="field"><span>Fat</span><input type="number" id="dF" value="30"></label>
+      </div>
+      <div class="work" id="dWork"></div>
+      <p class="src">GRE deck, slides 27–30</p>
+    </div>
+    <div class="card">
+      <h2>FSE echo train</h2>
+      <p class="lede">Which echo lands in the center of k-space (the effective TE)</p>
+      <div class="fields">
+        <label class="field"><span>TE eff (ms)</span><input type="number" id="fTE" value="100"></label>
+        <label class="field"><span>ETL</span><input type="number" id="fETL" value="8"></label>
+        <label class="field"><span>Echo spacing</span><input type="number" id="fESP" value="10"></label>
+      </div>
+      <svg class="chart" id="fseChart" viewBox="0 0 300 150"></svg>
+      <div class="work" id="fseWork"></div>
+      <h3 style="margin-top:14px">IR null point</h3>
+      <div class="fields">
+        <label class="field"><span>T1 (ms)</span><input type="number" id="nT1" value="240"></label>
+      </div>
+      <div class="work" id="nWork"></div>
+      <p class="src">Pulse Sequences I, slides 8–16 and 29</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PRACTICE ================= -->
+<div class="wrap" id="tab-practice" hidden>
+  <div class="card">
+    <h2>Practice problems</h2>
+    <p class="lede">New numbers every time. Type the number (scan times can be seconds or m:ss), or pick an answer.</p>
+    <div class="row" style="margin-top:12px" id="kinds"></div>
+  </div>
+  <div class="card" id="problem"></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmt = (x, d = 0) => Number(x).toLocaleString('en-US', { maximumFractionDigits: d, minimumFractionDigits: 0 });
+const mmss = s => { const m = Math.floor(s / 60), r = s - m * 60; return m ? `${m} min ${fmt(r, 1)} s` : `${fmt(r, 1)} s`; };
+const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+// ---------- tissues ----------
+const TISSUES = [
+  { id: 'fat', name: 'Fat', T1: 240, T2: 80, T2fse: 160, PD: 0.9 },
+  { id: 'wm', name: 'White matter', T1: 600, T2: 80, PD: 0.61 },
+  { id: 'gm', name: 'Gray matter', T1: 1000, T2: 100, PD: 0.69 },
+  { id: 'edema', name: 'Edema', T1: 1500, T2: 250, PD: 0.86 },
+  { id: 'csf', name: 'CSF', T1: 2650, T2: 2000, PD: 1.0 },
+];
+const T2P = 40; // ms, inhomogeneity term for T2*
+const t2star = t => 1 / (1 / t.T2 + 1 / T2P);
+
+// ---------- contrast lab ----------
+const SEQ = {
+  se: { name: 'Spin echo', params: ['TR', 'TE'] },
+  ir: { name: 'Inversion recovery', params: ['TR', 'TI', 'TE'] },
+  spgr: { name: 'Spoiled GRE', params: ['FA', 'TR', 'TE'] },
+  grass: { name: 'Coherent GRE', params: ['FA', 'TR', 'TE'] },
+};
+const RANGES = {
+  se: { TR: [100, 6000, 10], TE: [5, 200, 1] },
+  ir: { TR: [1000, 10000, 100], TI: [20, 3000, 5], TE: [5, 200, 1] },
+  spgr: { FA: [5, 90, 1], TR: [5, 500, 1], TE: [1, 40, 0.5] },
+  grass: { FA: [5, 90, 1], TR: [5, 500, 1], TE: [1, 40, 0.5] },
+};
+const PRESETS = {
+  se: [['T1 (TR 500, TE 15)', { TR: 500, TE: 15 }], ['PD (TR 2500, TE 20)', { TR: 2500, TE: 20 }], ['T2 (TR 4000, TE 100)', { TR: 4000, TE: 100, fse: true }], ['T2, CSE (TR 2500, TE 100)', { TR: 2500, TE: 100, fse: false }]],
+  ir: [['STIR (TI 160)', { TR: 2500, TI: 160, TE: 40, psir: false }], ['FLAIR (TI 1800)', { TR: 9000, TI: 1800, TE: 100, psir: false }], ['T1 IR (TI 600)', { TR: 2000, TI: 600, TE: 15, psir: true }]],
+  spgr: [['T1 (α 80°, TR 200, TE 5)', { FA: 80, TR: 200, TE: 5 }], ['PD (α 10°, TR 100, TE 5)', { FA: 10, TR: 100, TE: 5 }]],
+  grass: [['T2* (α 30°, TR 30, TE 20)', { FA: 30, TR: 30, TE: 20 }], ['Bright fluid (α 40°, TR 25, TE 15)', { FA: 40, TR: 25, TE: 15 }]],
+};
+const LABEL = { TR: 'TR', TE: 'TE', TI: 'TI', FA: 'Flip α' };
+const UNIT = { TR: 'ms', TE: 'ms', TI: 'ms', FA: '°' };
+let seq = 'se';
+let P = { se: { TR: 500, TE: 15, fse: false }, ir: { TR: 2500, TI: 160, TE: 40, psir: false }, spgr: { FA: 80, TR: 200, TE: 5 }, grass: { FA: 30, TR: 30, TE: 20 } };
+
+function signal(t, s = seq, p = P[s]) {
+  const T2 = s === 'se' && p.fse && t.T2fse ? t.T2fse : t.T2;
+  if (s === 'se') return t.PD * (1 - Math.exp(-p.TR / t.T1)) * Math.exp(-p.TE / T2);
+  if (s === 'ir') { const mz = t.PD * (1 - 2 * Math.exp(-p.TI / t.T1) + Math.exp(-p.TR / t.T1)) * Math.exp(-p.TE / t.T2); return p.psir ? mz : Math.abs(mz); }
+  const a = p.FA * Math.PI / 180, E1 = Math.exp(-p.TR / t.T1), E2 = Math.exp(-p.TR / t.T2), dec = Math.exp(-p.TE / t2star(t));
+  if (s === 'spgr') return t.PD * (1 - E1) * Math.sin(a) / (1 - Math.cos(a) * E1) * dec;
+  return t.PD * (1 - E1) * Math.sin(a) / (1 - E1 * Math.cos(a) - E2 * (E1 - Math.cos(a))) * dec;
+}
+
+function weighting(s = seq, p = P[s]) {
+  if (s === 'se') {
+    const shortTR = p.TR <= 800, longTR = p.TR >= 1500, shortTE = p.TE <= 30, longTE = p.TE >= 70;
+    if (shortTR && shortTE) return ['T1-weighted', 'Short TR (≤ ~800 ms) keeps T1 differences; short TE (≤ ~30 ms) keeps T2 out. Fat and white matter bright, CSF dark.'];
+    if (longTR && shortTE) return ['PD-weighted', 'Long TR lets every tissue recover (T1 out); short TE keeps T2 out. What\'s left is proton density.'];
+    if (longTR && longTE) return ['T2-weighted', `Long TR takes T1 out; long TE (80–120 ms) lets T2 differences show. Fluid bright.${p.fse ? ' Fat stays bright because this is FSE.' : ' Fat is darker here because this is conventional SE (J-coupling speeds its T2 decay).'}`];
+    if (shortTR && longTE) return ['Mixed (poor)', 'Short TR and long TE: T1 and T2 effects fight each other and low signal overall. Not a weighting anyone uses.'];
+    return ['In between', 'Parameters sit between the course\'s short and long ranges (TR short ≤ ~800, long ≥ ~1500; TE short ≤ ~30, long ≥ ~70).'];
+  }
+  if (s === 'ir') {
+    const nulled = TISSUES.filter(t => Math.abs(1 - 2 * Math.exp(-p.TI / t.T1) + Math.exp(-p.TR / t.T1)) < 0.06).map(t => t.name.toLowerCase());
+    const n = nulled.length ? ` Near its null point: ${nulled.join(', ')}.` : '';
+    if (p.TI >= 130 && p.TI <= 200) return ['STIR (fat nulled)', `TI ${p.TI} ms is close to fat's null point (0.693 × 240 ≈ 166 ms; course range 150–175 ms at 1.5 T). TE ${p.TE <= 30 ? '≤ 30: more PD-weighted STIR (MSK)' : '≥ 70: more T2-weighted STIR (marrow edema)'}.${n} Don't run STIR after gadolinium: enhancing tissue (T1 ≈ 200 ms) gets nulled too.`];
+    if (p.TI >= 1700 && p.TI <= 2200) return ['FLAIR (fluid nulled)', `TI ${p.TI} ms is near CSF's null point (0.693 × 2650 ≈ 1837 ms; course 1700–2200 ms). FLAIR needs a very long TR (6000–10,000 ms) so CSF recovers between inversions${p.TR < 6000 ? ', and yours is shorter than that' : ''}. The 0.693 × T1 rule assumes TR ≫ T1; with a real TR the exact null comes a little earlier (here ${fmt(2650 * Math.log(2 / (1 + Math.exp(-p.TR / 2650))))} ms).${n}`];
+    if (p.TI >= 400 && p.TI <= 800) return ['Heavily T1-weighted IR', `TI 400–800 ms with TR 2000+ and short TE: the inversion doubles the range Mz can recover over (−M0 to +M0), so T1 differences are exaggerated (pediatric brain).${p.psir ? '' : ' Shown as magnitude, CSF (still far below the null line) comes out bright; turn on phase-sensitive to see it dark.'}${n}`];
+    return ['Inversion recovery', `TI sets which tissue is nulled: null TI ≈ 0.693 × T1.${n}`];
+  }
+  const big = p.FA >= 60, small = p.FA <= 30, shortTE = p.TE < 10, longTE = p.TE >= 15;
+  if (s === 'spgr') {
+    if (big && shortTE) return ['T1-weighted SPGR', 'Large flip (75–90°) depletes Mz, short TE (< 10 ms) keeps T2* out, and spoiling removes leftover Mxy. The GRE for gadolinium.'];
+    if (small && shortTE) return ['PD-weighted SPGR', 'Small flip (5–30°) leaves Mz near equilibrium so T1 differences shrink; short TE keeps T2* out.'];
+    if (longTE) return ['Some T2*, but spoiled', 'Long TE adds T2* decay, but spoiling throws away the steady-state Mss that makes fluid bright. For T2* weighting the course uses coherent GRE (GRASS/FISP).'];
+    return ['In between', 'Course table (slide 15): T1 = large α, TE < 10; PD = small α, TE < 10; T2* = small α, TE 15–25, TR 20–50.'];
+  }
+  if (small && longTE && p.TR <= 80) return ['T2*-weighted (coherent)', 'Small flip, long TE (15–25 ms) and short TR (20–50 ms): leftover Mss carries into the next TR, so long-T2 tissues (fluid, blood) are bright, like a myelogram without contrast.'];
+  if (p.TR <= 80 && !big) return ['Bright fluid (coherent)', 'Short TR keeps residual Mss, so fluid stays bright (course GRASS parameters: α 30–45°, TR 20–50, TE 15–25).'];
+  if (big && shortTE) return ['T1-leaning', 'Large flip and short TE push toward T1. Coherent GRE still carries some Mss, though; for clean T1 the course spoils it (SPGR).'];
+  return ['In between', 'Course table (slide 15): T2* = small α (5–30°), TE 15–25, TR 20–50.'];
+}
+
+function renderSeqButtons() {
+  for (const b of $('seqs').children) b.classList.toggle('on', b.dataset.seq === seq);
+  $('presets').innerHTML = '<span class="src" style="margin-right:4px">Course presets:</span>' + PRESETS[seq].map(([n], i) => `<button class="btn" data-p="${i}">${esc(n)}</button>`).join('');
+  $('fseRow').hidden = seq !== 'se';
+  $('fse').checked = !!P.se.fse;
+  $('psirRow').hidden = seq !== 'ir';
+  $('psir').checked = !!P.ir.psir;
+  const sl = $('sliders'); sl.innerHTML = '';
+  for (const k of SEQ[seq].params) {
+    const [mn, mx, st] = RANGES[seq][k];
+    sl.insertAdjacentHTML('beforeend', `<div class="ctl"><label for="s-${k}">${LABEL[k]}</label><input type="range" id="s-${k}" min="${mn}" max="${mx}" step="${st}" value="${P[seq][k]}"><output id="o-${k}"></output></div>`);
+    $('s-' + k).addEventListener('input', e => { P[seq][k] = +e.target.value; if (k === 'TR' && seq === 'ir' && P.ir.TI > P.ir.TR) P.ir.TI = P.ir.TR; updateContrast(); });
+  }
+}
+$('seqs').addEventListener('click', e => { const b = e.target.closest('[data-seq]'); if (!b) return; seq = b.dataset.seq; renderSeqButtons(); updateContrast(); });
+$('presets').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; Object.assign(P[seq], PRESETS[seq][+b.dataset.p][1]); renderSeqButtons(); updateContrast(); });
+$('fse').addEventListener('change', e => { P.se.fse = e.target.checked; updateContrast(); });
+$('psir').addEventListener('change', e => { P.ir.psir = e.target.checked; updateContrast(); });
+
+function chart(svg, { xmax, ymin, ymax, curves, markers, xlabel, yl }) {
+  const W = 520, H = 260, L = 44, R = 12, T = 12, B = 34;
+  const x = v => L + v / xmax * (W - L - R), y = v => T + (ymax - v) / (ymax - ymin) * (H - T - B);
+  let s = `<line x1="${L}" y1="${y(0)}" x2="${W - R}" y2="${y(0)}" stroke="currentColor" opacity=".35"/>
+    <line x1="${L}" y1="${T}" x2="${L}" y2="${H - B}" stroke="currentColor" opacity=".35"/>`;
+  for (const v of yl) s += `<text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text><line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".08"/>`;
+  const step = xmax > 4000 ? 2000 : xmax > 1500 ? 500 : xmax > 400 ? 100 : xmax > 100 ? 50 : 10;
+  for (let v = 0; v <= xmax; v += step) s += `<text x="${x(v)}" y="${H - B + 16}" text-anchor="middle">${v}</text>`;
+  s += `<text x="${W - R}" y="${H - 4}" text-anchor="end">${xlabel}</text>`;
+  for (const c of curves) {
+    let d = ''; for (let i = 0; i <= 200; i++) { const t = xmax * i / 200; d += (i ? 'L' : 'M') + x(t).toFixed(1) + ',' + y(c.f(t)).toFixed(1); }
+    s += `<path d="${d}" fill="none" stroke="${c.color}" stroke-width="2.2"/>`;
+  }
+  for (const m of markers) {
+    s += `<line x1="${x(m.at)}" x2="${x(m.at)}" y1="${T}" y2="${H - B}" stroke="${m.color || 'currentColor'}" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <text x="${x(m.at) + 4}" y="${T + 12}" style="fill:${m.color || 'currentColor'};font-weight:700">${m.label}</text>`;
+    for (const c of curves) if (m.dots) s += `<circle cx="${x(m.at)}" cy="${y(c.f(m.at))}" r="4" fill="${c.color}"/>`;
+  }
+  svg.innerHTML = s; svg.style.color = cssVar('--ink');
+}
+
+function updateContrast() {
+  const p = P[seq];
+  for (const k of SEQ[seq].params) { $('s-' + k).value = p[k]; $('o-' + k).textContent = `${fmt(p[k], 1)} ${UNIT[k]}`; }
+  const sig = TISSUES.map(t => signal(t)); const signed = seq === 'ir' && p.psir;
+  const mx = Math.max(...sig.map(Math.abs), 1e-6);
+  const level = v => signed ? (v / mx + 1) / 2 : v / mx; // 0..1 gray level
+  // bars
+  $('bars').innerHTML = TISSUES.map((t, i) => `<div class="barrow"><span>${t.name}</span><div class="track"><div class="fill" style="width:${(level(sig[i]) * 100).toFixed(1)}%;background:var(--${t.id})"></div></div><span>${(sig[i] / mx).toFixed(2)}</span></div>`).join('');
+  // phantom (brightness relative to the brightest tissue, like a windowed image)
+  const g = id => { const v = Math.round(255 * level(sig[TISSUES.findIndex(t => t.id === id)])); return `rgb(${v},${v},${v})`; };
+  $('phantom').innerHTML = `
+    <ellipse cx="150" cy="150" rx="128" ry="140" fill="${g('fat')}"/>
+    <ellipse cx="150" cy="150" rx="116" ry="128" fill="#050505"/>
+    <ellipse cx="150" cy="150" rx="108" ry="120" fill="${g('csf')}"/>
+    <ellipse cx="150" cy="150" rx="102" ry="114" fill="${g('gm')}"/>
+    <ellipse cx="150" cy="150" rx="84" ry="96" fill="${g('wm')}"/>
+    <path d="M150 40 L150 260" stroke="${g('csf')}" stroke-width="4"/>
+    <path d="M118 112 q-14 30 4 62 q10 -18 22 -10 q-6 -30 -26 -52z" fill="${g('csf')}"/>
+    <path d="M182 112 q14 30 -4 62 q-10 -18 -22 -10 q6 -30 26 -52z" fill="${g('csf')}"/>
+    <ellipse cx="96" cy="200" rx="18" ry="14" fill="${g('edema')}"/>
+    <text x="8" y="292" fill="#9ab" font-size="11" font-family="monospace">fat · bone · CSF · GM · WM · lesion (edema)</text>`;
+  // curves
+  const cols = TISSUES.map(t => cssVar('--' + t.id));
+  const legend = TISSUES.map((t, i) => `<span><i style="background:${cols[i]}"></i>${t.name}</span>`).join('');
+  $('legend1').innerHTML = $('legend2').innerHTML = legend;
+  if (seq === 'ir') {
+    $('mzTitle').textContent = 'Recovery from inversion (Mz from −1) — TI is where you read it';
+    chart($('mzChart'), { xmax: Math.max(p.TR, 3000) > 4000 ? Math.min(p.TR, 8000) : 3000, ymin: -1, ymax: 1, yl: [-1, -0.5, 0, 0.5, 1], xlabel: 'time after 180° (ms)',
+      curves: TISSUES.map((t, i) => ({ color: cols[i], f: tt => t.PD * (1 - 2 * Math.exp(-tt / t.T1)) })), markers: [{ at: p.TI, label: 'TI', dots: true }] });
+  } else if (seq === 'se') {
+    $('mzTitle').textContent = 'Longitudinal recovery (Mz) — TR decides how far each tissue gets';
+    chart($('mzChart'), { xmax: Math.max(3000, p.TR * 1.2), ymin: 0, ymax: 1, yl: [0, 0.5, 1], xlabel: 'time (ms)',
+      curves: TISSUES.map((t, i) => ({ color: cols[i], f: tt => t.PD * (1 - Math.exp(-tt / t.T1)) })), markers: [{ at: p.TR, label: 'TR', dots: true }] });
+  } else {
+    $('mzTitle').textContent = 'Steady-state signal vs flip angle — where your α sits';
+    const svg = $('mzChart'); const W = 520, H = 260, L = 44, R = 12, T = 12, B = 34;
+    const peak = Math.max(...TISSUES.flatMap(t => Array.from({ length: 90 }, (_, a) => signal(t, seq, { ...p, FA: a + 1, TE: 0 }))));
+    chart(svg, { xmax: 90, ymin: 0, ymax: Math.ceil(peak * 10) / 10 || 1, yl: [0, +(peak / 2).toFixed(2), +peak.toFixed(2)], xlabel: 'flip angle (°)',
+      curves: TISSUES.map((t, i) => ({ color: cols[i], f: a => signal(t, seq, { ...p, FA: Math.max(a, .1), TE: 0 }) })), markers: [{ at: p.FA, label: 'α', dots: true }] });
+  }
+  const isGre = seq === 'spgr' || seq === 'grass';
+  $('mxyTitle').textContent = isGre ? 'T2* decay — TE decides when you listen (much faster than T2)' : 'Transverse decay (Mxy) — TE decides when you listen';
+  const xm = isGre ? 60 : 300;
+  chart($('mxyChart'), { xmax: xm, ymin: 0, ymax: 1, yl: [0, 0.5, 1], xlabel: 'time after excitation (ms)',
+    curves: TISSUES.map((t, i) => ({ color: cols[i], f: tt => Math.exp(-tt / (isGre ? t2star(t) : (seq === 'se' && p.fse && t.T2fse ? t.T2fse : t.T2))) })), markers: [{ at: p.TE, label: 'TE', dots: true }] });
+  const [w, why] = weighting();
+  const order = TISSUES.map((t, i) => [t.name, sig[i]]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+  $('verdict').innerHTML = `<b class="big">${esc(w)}</b><p style="margin:4px 0 6px">${esc(why)}</p><span class="src">Brightest → darkest: ${esc(order.join(' › '))}</span>`;
+  $('tissueTable').innerHTML = `<tr><th>Tissue</th><th>T1 (ms)</th><th>T2 (ms)</th><th>T2* (ms)</th><th>PD</th><th>IR null TI</th></tr>` +
+    TISSUES.map(t => `<tr><td>${t.name}</td><td>${t.T1}</td><td>${t.T2}${t.T2fse ? ` (FSE ≈ ${t.T2fse})` : ''}</td><td>${fmt(t2star(t))}</td><td>${t.PD}</td><td>${fmt(0.693 * t.T1)}</td></tr>`).join('');
+}
+
+// ---------- scan time ----------
+const TS = {
+  cse: { name: 'Conventional spin echo', f: ['TR', 'Ny', 'NEX', 'TE', 'slices'], formula: 'TR × Ny × NEX', src: 'Pulse Sequences I, slide 24' },
+  fse: { name: 'Fast spin echo', f: ['TR', 'Ny', 'NEX', 'ETL', 'TE', 'slices'], formula: 'TR × Ny × NEX ÷ ETL', src: 'Pulse Sequences I, slides 26–31' },
+  gre2d: { name: '2D GRE, sequential', f: ['TR', 'Ny', 'NEX', 'slices'], formula: 'TR × Ny × NEX × slices', src: 'GRE deck, slide 8' },
+  gremp: { name: '2D GRE, multi-planar', f: ['TR', 'Ny', 'NEX', 'TE', 'slices'], formula: 'TR × Ny × NEX (slices fit in the TR when TR ≥ TE × slices)', src: 'GRE deck, slide 8' },
+  gre3d: { name: '3D GRE', f: ['TR', 'Ny', 'Nz', 'NEX'], formula: 'TR × Ny × Nz × NEX', src: 'GRE deck, slide 9' },
+};
+const TSDEF = { cse: { TR: 2500, Ny: 256, NEX: 2, TE: 90, slices: 20 }, fse: { TR: 600, Ny: 256, NEX: 1, ETL: 2, TE: 15, slices: 20 },
+  gre2d: { TR: 50, Ny: 128, NEX: 1, slices: 20 }, gremp: { TR: 300, Ny: 128, NEX: 1, TE: 15, slices: 20 }, gre3d: { TR: 10, Ny: 256, Nz: 64, NEX: 1 } };
+const TSLAB = { TR: 'TR (ms)', Ny: 'Phase matrix (Ny)', NEX: 'NEX', ETL: 'ETL', TE: 'TE (ms)', slices: 'Slices', Nz: 'Partitions (Nz)' };
+let ts = 'cse'; const TV = JSON.parse(JSON.stringify(TSDEF));
+function renderTime() {
+  for (const b of $('timeSeqs').children) b.classList.toggle('on', b.dataset.ts === ts);
+  $('timeFields').innerHTML = TS[ts].f.map(k => `<label class="field"><span>${TSLAB[k]}</span><input type="number" min="1" data-k="${k}" value="${TV[ts][k]}"></label>`).join('');
+  updateTime();
+}
+function updateTime() {
+  const v = TV[ts], d = TS[ts];
+  let terms, ms;
+  if (ts === 'cse') { terms = [`${v.TR} TR`, `${v.Ny} Ny`, `${v.NEX} NEX`]; ms = v.TR * v.Ny * v.NEX; }
+  if (ts === 'fse') { terms = [`${v.TR} TR`, `${v.Ny} Ny`, `${v.NEX} NEX`]; ms = v.TR * v.Ny * v.NEX / v.ETL; }
+  if (ts === 'gre2d') { terms = [`${v.TR} TR`, `${v.Ny} Ny`, `${v.NEX} NEX`, `${v.slices} slices`]; ms = v.TR * v.Ny * v.NEX * v.slices; }
+  if (ts === 'gremp') { terms = [`${v.TR} TR`, `${v.Ny} Ny`, `${v.NEX} NEX`]; ms = v.TR * v.Ny * v.NEX; }
+  if (ts === 'gre3d') { terms = [`${v.TR} TR`, `${v.Ny} Ny`, `${v.Nz} Nz`, `${v.NEX} NEX`]; ms = v.TR * v.Ny * v.Nz * v.NEX; }
+  const s = ms / 1000;
+  $('timeWork').innerHTML = `${esc(d.name)}: t = ${esc(d.formula.split('(')[0])}<br>t = ${terms.join(' × ')}${ts === 'fse' ? ` ÷ ${v.ETL} ETL` : ''} ms<br>t = ${fmt(ms, 1)} ms = ${fmt(s, 2)} s<br><span class="ans">t = ${mmss(s)}</span>`;
+  let sw = '';
+  if (ts === 'cse' || ts === 'fse') {
+    const per = v.TE * (ts === 'fse' ? v.ETL : 1), max = Math.floor(v.TR / per), used = per * v.slices;
+    sw = `Slices per TR (course shortcut, slide 31): each slice uses about TE${ts === 'fse' ? ' × ETL' : ''} = ${fmt(per)} ms of the TR.<br>${v.slices} slices × ${fmt(per)} ms = ${fmt(used)} ms active of ${v.TR} ms TR → ${used <= v.TR ? `<span class="ans">fits</span> (${fmt(v.TR - used)} ms dead time)` : '<span class="ans">does not fit</span>: lengthen TR, shorten ETL, or split into two acquisitions'}.<br>Max slices in this TR ≈ ${v.TR} ÷ ${fmt(per)} = ${max}`;
+  } else if (ts === 'gremp') {
+    const need = v.TE * v.slices;
+    sw = `Multi-planar check: TR ≥ TE × slices → ${v.TR} ≥ ${v.TE} × ${v.slices} = ${need}? ${v.TR >= need ? '<span class="ans">yes</span>, so slices drop out of the formula' : '<span class="ans">no</span>, the slices won\'t all interleave; lengthen TR or use fewer slices'}.`;
+  } else if (ts === 'gre2d') {
+    sw = 'Ultrashort TR (< 50 ms) leaves no room to interleave slices, so each slice is acquired one after another: the slices term stays in.';
+  } else sw = `3D bonus: the whole slab is excited every TR, so SNR gains √Nz = √${v.Nz} = ${fmt(Math.sqrt(v.Nz), 2)}× compared with one 2D slice of the same voxel.`;
+  $('sliceWork').innerHTML = sw;
+  $('timeSrc').textContent = d.src;
+  $('timeNote').textContent = ts === 'fse' ? 'ETL (turbo factor) = echoes per TR, so each TR fills ETL lines of k-space.' : ts === 'cse' ? 'Nx (frequency matrix) doesn\'t add scan time; slices are free as long as they fit in the TR.' : '';
+}
+$('timeSeqs').addEventListener('click', e => { const b = e.target.closest('[data-ts]'); if (!b) return; ts = b.dataset.ts; renderTime(); });
+$('timeFields').addEventListener('input', e => { const k = e.target.dataset.k; if (!k) return; const n = +e.target.value; if (n > 0) { TV[ts][k] = n; updateTime(); } });
+
+// ---------- formulas ----------
+function updateFA() {
+  const a = +$('fa').value, r = a * Math.PI / 180, xy = Math.sin(r), z = Math.cos(r);
+  $('faOut').textContent = a + '°';
+  const cx = 120, cy = 110, R = 85;
+  $('faChart').innerHTML = `<line x1="${cx}" y1="${cy - R - 8}" x2="${cx}" y2="${cy + R + 8}" stroke="currentColor" opacity=".3"/><line x1="${cx - 10}" y1="${cy}" x2="${cx + R + 10}" y2="${cy}" stroke="currentColor" opacity=".3"/>
+    <text x="${cx + 4}" y="${cy - R - 10}" fill="currentColor">+z</text><text x="${cx + R + 6}" y="${cy - 4}" fill="currentColor">xy</text>
+    <line x1="${cx}" y1="${cy}" x2="${cx + R * xy}" y2="${cy - R * z}" stroke="${cssVar('--accent')}" stroke-width="3"/>
+    <line x1="${cx}" y1="${cy}" x2="${cx + R * xy}" y2="${cy}" stroke="${cssVar('--edema')}" stroke-width="5" opacity=".8"/>
+    <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - R * z}" stroke="${cssVar('--wm')}" stroke-width="5" opacity=".8"/>
+    <text x="10" y="195" fill="currentColor" style="font-size:11px">green Mxy (signal) · blue Mz</text>`;
+  $('faChart').style.color = cssVar('--muted');
+  $('faWork').innerHTML = `Mxy = M0 · sin ${a}° = <span class="ans">${xy.toFixed(3)} M0</span><br>Mz = M0 · cos ${a}° = <span class="ans">${z.toFixed(3)} M0</span>${a > 90 ? '<br>(past 90°, Mz points down: −z)' : ''}`;
+}
+$('fa').addEventListener('input', updateFA);
+function updateErnst() {
+  const TR = +$('eTR').value, T1 = +$('eT1').value; if (!(TR > 0 && T1 > 0)) return;
+  const E = Math.exp(-TR / T1), ang = Math.acos(E) * 180 / Math.PI;
+  $('eWork').innerHTML = `cos αE = e^(−TR/T1) = e^(−${TR}/${T1}) = ${E.toFixed(3)}<br>αE = arccos(${E.toFixed(3)}) = <span class="ans">${ang.toFixed(1)}°</span>`;
+}
+['eTR', 'eT1'].forEach(i => $(i).addEventListener('input', updateErnst));
+let B0 = 1.5;
+function updateFW() {
+  $('fields0').innerHTML = [1.0, 1.5, 3.0].map(b => `<button class="btn ${b === B0 ? 'on' : ''}" data-b="${b}">${b.toFixed(1)} T</button>`).join('');
+  const larmor = 42.58 * B0, dv = 3.5 * 42.58 * B0, T = 1000 / dv;
+  const course = { 1: [147, null], 1.5: [220, 4.5], 3: [440, null] }[B0];
+  const per = B0 === 1.5 ? 4.5 : T; // the course rounds 1/220 Hz to 4.5 ms
+  const inn = [0, 1, 2, 3, 4].map(n => fmt(n * per, 2)), out = [0, 1, 2, 3, 4].map(n => fmt((n + 0.5) * per, 2));
+  $('fwWork').innerHTML = `Larmor: 42.58 MHz/T × ${B0} T = ${fmt(larmor, 2)} MHz<br>Δν = 3.5 ppm × ${fmt(larmor, 2)} MHz = <span class="ans">${fmt(dv)} Hz</span> (course: ${course[0]} Hz)<br>
+    Period = 1 / ${fmt(dv)} Hz = ${fmt(T, 2)} ms${B0 === 1.5 ? ' (the course uses 4.5 ms)' : ''}<br>In-phase TE: <span class="ans">${inn.join(', ')} ms…</span><br>Out-of-phase TE: <span class="ans">${out.join(', ')} ms…</span>`;
+}
+$('fields0').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (b) { B0 = +b.dataset.b; updateFW(); } });
+function updateDixon() {
+  const w = +$('dW').value, f = +$('dF').value, si = w + f, so = w - f;
+  $('dWork').innerHTML = `SI in = water + fat = ${si}<br>SI out = water − fat = ${so}<br>Water = (in + out) / 2 = <span class="ans">${(si + so) / 2}</span><br>Fat = (in − out) / 2 = <span class="ans">${(si - so) / 2}</span>`;
+}
+['dW', 'dF'].forEach(i => $(i).addEventListener('input', updateDixon));
+function updateFSE() {
+  const te = +$('fTE').value, n = Math.round(+$('fETL').value), esp = +$('fESP').value; if (!(te > 0 && n > 0 && esp > 0)) return;
+  // The course example: TEeff 100, ETL 8, ESP 10 → echoes 60…130 with echo 5 at the center.
+  const c = Math.floor(n / 2) + 1, first = te - (c - 1) * esp, echoes = Array.from({ length: n }, (_, i) => first + i * esp);
+  const W = 300, H = 150, L = 10, step = (W - 2 * L) / n;
+  let s = '';
+  echoes.forEach((t, i) => { const h = 110 * Math.exp(-(t) / 150), x = L + i * step + step * .15; s += `<rect x="${x}" y="${120 - h}" width="${step * .7}" height="${h}" rx="3" fill="${i + 1 === c ? cssVar('--accent') : cssVar('--wm')}" opacity="${i + 1 === c ? 1 : .55}"/><text x="${x + step * .35}" y="138" text-anchor="middle">${fmt(t)}</text>`; });
+  $('fseChart').innerHTML = s;
+  $('fseWork').innerHTML = `${n} echoes, ${esp} ms apart, centered on echo ${c}:<br>${echoes.map((t, i) => i + 1 === c ? `<span class="ans">${fmt(t)}</span>` : fmt(t)).join(', ')} ms<br>Echo ${c} (TE ${te}) fills the center of k-space (Gy = 0) and sets the contrast; the outer echoes fill the edges (detail).${first <= 0 ? '<br><b>That TE eff is too short for this train: the first echo would be at or before 0 ms.</b>' : ''}<br>Train duration ≈ ETL × ESP = ${fmt(n * esp)} ms`;
+}
+['fTE', 'fETL', 'fESP'].forEach(i => $(i).addEventListener('input', updateFSE));
+function updateNull() {
+  const t1 = +$('nT1').value; if (!(t1 > 0)) return;
+  $('nWork').innerHTML = `TI null = 0.693 × T1 (ln 2, when TR ≫ T1)<br>= 0.693 × ${t1} = <span class="ans">${fmt(0.693 * t1, 1)} ms</span><br><span class="src">Fat (220–250) → STIR 150–175 · CSF (2500–3000) → FLAIR 1700–2200</span>`;
+}
+$('nT1').addEventListener('input', updateNull);
+
+// ---------- practice problems ----------
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const KINDS = {
+  cse: ['CSE scan time', () => {
+    const TR = pick([400, 500, 600, 2000, 2500, 3000]), Ny = pick([128, 192, 256]), NEX = pick([1, 2, 3, 4]); const s = TR * Ny * NEX / 1000;
+    return { q: `Conventional spin echo: TR ${TR} ms, phase matrix ${Ny}, ${NEX} NEX. Scan time?`, num: s, time: true,
+      work: `t = TR × Ny × NEX = ${TR} × ${Ny} × ${NEX} = ${fmt(s * 1000)} ms = ${fmt(s, 1)} s = ${mmss(s)}` };
+  }],
+  fse: ['FSE scan time', () => {
+    const TR = pick([600, 3000, 4000, 5000]), Ny = pick([256, 320, 384]), NEX = pick([1, 2]), ETL = pick([2, 4, 8, 16]); const s = TR * Ny * NEX / ETL / 1000;
+    return { q: `Fast spin echo: TR ${TR} ms, Ny ${Ny}, ${NEX} NEX, ETL ${ETL}. Scan time?`, num: s, time: true,
+      work: `t = TR × Ny × NEX ÷ ETL = ${TR} × ${Ny} × ${NEX} ÷ ${ETL} = ${fmt(s * 1000)} ms = ${mmss(s)}` };
+  }],
+  gre: ['GRE scan time', () => {
+    const kind = pick(['seq', 'mp', '3d']), Ny = pick([128, 192, 256]), NEX = pick([1, 2]);
+    if (kind === 'seq') { const TR = pick([20, 30, 40, 50]), sl = pick([10, 15, 20, 24]), s = TR * Ny * NEX * sl / 1000;
+      return { q: `2D GRE, sequential slices: TR ${TR} ms, Ny ${Ny}, ${NEX} NEX, ${sl} slices. Scan time?`, num: s, time: true, work: `t = TR × Ny × NEX × slices = ${TR} × ${Ny} × ${NEX} × ${sl} = ${fmt(s * 1000)} ms = ${mmss(s)}` }; }
+    if (kind === 'mp') { const TE = pick([5, 10, 15]), sl = pick([10, 20]), TR = TE * sl + pick([0, 50, 100]), s = TR * Ny * NEX / 1000;
+      return { q: `2D multi-planar GRE: TR ${TR} ms, TE ${TE} ms, ${sl} slices, Ny ${Ny}, ${NEX} NEX. Scan time?`, num: s, time: true, work: `TR ${TR} ≥ TE × slices (${TE * sl}), so the slices interleave and drop out:<br>t = TR × Ny × NEX = ${TR} × ${Ny} × ${NEX} = ${fmt(s * 1000)} ms = ${mmss(s)}` }; }
+    const TR = pick([5, 8, 10, 20]), Nz = pick([32, 48, 64, 128]), s = TR * Ny * Nz * NEX / 1000;
+    return { q: `3D GRE: TR ${TR} ms, Ny ${Ny}, ${Nz} partitions, ${NEX} NEX. Scan time?`, num: s, time: true, work: `t = TR × Ny × Nz × NEX = ${TR} × ${Ny} × ${Nz} × ${NEX} = ${fmt(s * 1000)} ms = ${mmss(s)}` };
+  }],
+  nul: ['IR null point', () => {
+    const c = pick([['fat', rnd(22, 25) * 10, 'STIR'], ['CSF', rnd(25, 30) * 100, 'FLAIR'], ['a tissue', rnd(4, 15) * 100, null], ['gadolinium-enhanced tissue', 200, 'why STIR hides enhancement']]);
+    const ti = 0.693 * c[1];
+    return { q: `T1 of ${c[0]} is ${c[1]} ms. What TI nulls it (TR ≫ T1)?`, num: ti, unit: 'ms', tol: 0.02,
+      work: `TI = 0.693 × T1 = 0.693 × ${c[1]} = ${fmt(ti, 1)} ms${c[2] ? ` (${c[2]})` : ''}` };
+  }],
+  flip: ['Flip angle Mxy / Mz', () => {
+    const a = pick([10, 15, 20, 30, 45, 60, 75]), which = pick(['Mxy', 'Mz']), v = which === 'Mxy' ? Math.sin(a * Math.PI / 180) : Math.cos(a * Math.PI / 180);
+    return { q: `A ${a}° partial flip from Mz = M0. What fraction of M0 is ${which}${which === 'Mxy' ? ' (the signal)' : ' (the reserve)'}?`, num: v, unit: '× M0', tol: 0.02,
+      work: `${which} = M0 · ${which === 'Mxy' ? 'sin' : 'cos'} ${a}° = ${v.toFixed(3)} M0` };
+  }],
+  ernst: ['Ernst angle', () => {
+    const TR = pick([10, 20, 30, 50, 100]), T1 = pick([240, 780, 920, 1200]), E = Math.exp(-TR / T1), a = Math.acos(E) * 180 / Math.PI;
+    return { q: `Ernst angle for T1 = ${T1} ms at TR = ${TR} ms?`, num: a, unit: '°', tol: 0.03, work: `cos αE = e^(−${TR}/${T1}) = ${E.toFixed(4)} → αE = ${a.toFixed(1)}°` };
+  }],
+  phase: ['In/out of phase TE', () => {
+    const B = pick([1.5, 3.0]), n = rnd(1, 3), out = pick([true, false]);
+    const per = B === 1.5 ? 4.5 : 1000 / (3.5 * 42.58 * 3), v = out ? (n - 0.5) * per : n * per;
+    const ord = ['1st', '2nd', '3rd'][n - 1];
+    return { q: `At ${B} T, what is the ${ord} ${out ? 'out-of-phase' : 'in-phase (after t = 0)'} echo time?`, num: v, unit: 'ms', tol: 0.04,
+      work: `Δν = 3.5 ppm × 42.58 × ${B} = ${fmt(3.5 * 42.58 * B)} Hz → period ${B === 1.5 ? '≈ 4.5 ms (course value)' : '= ' + fmt(per, 2) + ' ms'}<br>${out ? `Out of phase at (n − ½) × period: ${n - 0.5} × ${fmt(per, 2)}` : `In phase at n × period: ${n} × ${fmt(per, 2)}`} = ${fmt(v, 2)} ms` };
+  }],
+  fseecho: ['FSE effective TE', () => {
+    const ETL = pick([4, 6, 8, 10]), ESP = pick([8, 10, 12]), c = Math.floor(ETL / 2) + 1, first = pick([10, 15, 20, 30, 40]), TE = first + (c - 1) * ESP;
+    const askFirst = pick([true, false]), last = first + (ETL - 1) * ESP;
+    return askFirst
+      ? { q: `FSE: TE eff ${TE} ms, ETL ${ETL}, echo spacing ${ESP} ms, with echo ${c} at the center of k-space. When is the first echo?`, num: first, unit: 'ms', tol: 0.001, work: `First echo = TE eff − (${c} − 1) × ESP = ${TE} − ${(c - 1) * ESP} = ${first} ms` }
+      : { q: `FSE: TE eff ${TE} ms, ETL ${ETL}, echo spacing ${ESP} ms, with echo ${c} at the center of k-space. When is the last echo?`, num: last, unit: 'ms', tol: 0.001, work: `First echo = ${TE} − ${(c - 1) * ESP} = ${first} ms; last = first + (ETL − 1) × ESP = ${first} + ${(ETL - 1) * ESP} = ${last} ms` };
+  }],
+  snr: ['SNR changes', () => {
+    const c = pick([
+      ['NEX goes from 1 to 4. SNR changes by what factor?', 2, 'SNR ∝ √NEX → √4 = 2× (and scan time 4×)'],
+      ['NEX goes from 1 to 2. SNR changes by what factor?', Math.SQRT2, 'SNR ∝ √NEX → √2 ≈ 1.41× (+41%)'],
+      ['Slice thickness goes from 5 mm to 2.5 mm. SNR changes by what factor?', 0.5, 'SNR ∝ voxel volume; half the thickness → 0.5×'],
+      ['Matrix goes from 512 × 512 to 256 × 256 (same FOV). SNR changes by what factor?', 2, 'Voxels are 4× bigger (2× each way) → 4× signal, but 4× fewer samples (phase × frequency) cost √4 = 2× → net 2× (the deck: "will double SNR")'],
+      ['FOV goes from 24 cm to 12 cm (same matrix). SNR changes by what factor?', 0.25, 'Pixel is half as wide each way → ¼ the area → 0.25× SNR'],
+      ['Receive bandwidth is halved. SNR changes by what factor?', Math.SQRT2, 'SNR ∝ 1/√BW → √2 ≈ 1.41× (longer sampling, more chemical shift)'],
+      ['A 3D acquisition has 64 partitions. Its SNR gain over one 2D slice of the same voxel?', 8, 'SNR gains √Nz = √64 = 8×'],
+    ]);
+    return { q: c[0], num: c[1], unit: '×', tol: 0.03, work: c[2] };
+  }],
+  weight: ['Name the weighting', () => {
+    const c = pick([
+      ['Spin echo, TR 500, TE 15', 'T1', ['T1', 'T2', 'PD', 'T2*']],
+      ['Spin echo, TR 2500, TE 20', 'PD', ['T1', 'T2', 'PD', 'T2*']],
+      ['FSE, TR 4000, TE 100', 'T2', ['T1', 'T2', 'PD', 'T2*']],
+      ['GRE, α 80°, TR 200, TE 5', 'T1', ['T1', 'T2*', 'PD', 'T2']],
+      ['GRE, α 15°, TR 30, TE 20', 'T2*', ['T1', 'T2*', 'PD', 'T2']],
+      ['GRE, α 10°, TR 100, TE 5', 'PD', ['T1', 'T2*', 'PD', 'T2']],
+      ['IR, TI 160, TR 2500, TE 40', 'STIR (fat nulled)', ['STIR (fat nulled)', 'FLAIR (fluid nulled)', 'T1 IR', 'MP-RAGE']],
+      ['IR, TI 2000, TR 9000, TE 100', 'FLAIR (fluid nulled)', ['STIR (fat nulled)', 'FLAIR (fluid nulled)', 'T1 IR', 'DIR']],
+      ['IR, TI 600, TR 2000, TE 15', 'T1 IR', ['STIR (fat nulled)', 'FLAIR (fluid nulled)', 'T1 IR', 'T2 IR']],
+      ['GRE that keeps residual Mss (GE name)', 'GRASS', ['GRASS', 'SPGR', 'FLASH', 'FIESTA']],
+      ['Spoiled GRE, GE name', 'SPGR', ['GRASS', 'SPGR', 'FISP', 'TrueFISP']],
+      ['Balanced SSFP, GE name', 'FIESTA', ['FIESTA', 'TrueFISP', 'b-FFE', 'PSIF']],
+    ]);
+    return { q: `${c[0]}: which is it?`, mc: c[2].sort(() => Math.random() - .5), right: c[1], work: 'Course ranges: SE T1 TR 400–800/TE 10–20, PD TR 1500–3000/TE 20–30, T2 TR 2000+ (FSE 4000+)/TE 80–120 · GRE table slide 15 · IR summary slide 16 · vendor names slide 18 (ARRT uses GE terms).' };
+  }],
+};
+const STATS_KEY = 'physics-practice';
+const stats = JSON.parse(localStorage.getItem(STATS_KEY) || '{}');
+let kind = 'cse', prob = null, answered = false;
+function renderKinds() {
+  $('kinds').innerHTML = Object.entries(KINDS).map(([k, [n]]) => { const s = stats[k]; return `<button class="btn ${k === kind ? 'on' : ''}" data-k="${k}">${n}${s ? ` <span class="score">${s.r}/${s.n}</span>` : ''}</button>`; }).join('');
+}
+$('kinds').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; kind = b.dataset.k; renderKinds(); newProblem(); });
+function parseAns(s, time) {
+  s = s.trim().replace(/,/g, '');
+  if (time) {
+    const m = s.match(/^(\d+)\s*(?::|m(?:in)?\s*)\s*(\d+(?:\.\d+)?)\s*s?$/i); if (m) return +m[1] * 60 + +m[2];
+    const mm = s.match(/^(\d+(?:\.\d+)?)\s*m(?:in)?$/i); if (mm) return +mm[1] * 60;
+  }
+  const n = parseFloat(s); return isNaN(n) ? null : n;
+}
+function record(ok) { const s = stats[kind] || (stats[kind] = { n: 0, r: 0 }); s.n++; if (ok) s.r++; localStorage.setItem(STATS_KEY, JSON.stringify(stats)); renderKinds(); }
+function newProblem() {
+  prob = KINDS[kind][1](); answered = false;
+  const el = $('problem');
+  el.innerHTML = `<h3>${esc(KINDS[kind][0])}</h3><p class="q">${esc(prob.q)}</p>` + (prob.mc
+    ? `<div class="opts">${prob.mc.map(o => `<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`
+    : `<form class="row" id="ansForm"><input type="text" id="ans" inputmode="decimal" autocomplete="off" style="max-width:220px" placeholder="${prob.time ? 'e.g. 128 or 2:08' : prob.unit || ''}"><span class="src">${prob.time ? 'seconds or m:ss' : esc(prob.unit || '')}</span><button class="btn primary">Check</button></form>`)
+    + `<div id="fb"></div><div class="row" style="margin-top:12px"><button class="btn" id="newP">New problem</button></div>`;
+  $('newP').onclick = newProblem;
+  if (prob.mc) el.querySelector('.opts').onclick = e => {
+    const b = e.target.closest('[data-o]'); if (!b || answered) return; answered = true;
+    const ok = b.dataset.o === prob.right; record(ok);
+    for (const x of el.querySelectorAll('[data-o]')) { if (x.dataset.o === prob.right) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); }
+    $('fb').innerHTML = `<div class="result ${ok ? 'good' : 'bad'}"><b>${ok ? 'Right.' : `It's ${esc(prob.right)}.`}</b></div><div class="work">${prob.work}</div>`;
+  };
+  else {
+    $('ansForm').onsubmit = e => {
+      e.preventDefault(); if (answered) return;
+      const v = parseAns($('ans').value, prob.time); if (v == null) return;
+      answered = true;
+      const tol = prob.tol ?? 0.01, ok = Math.abs(v - prob.num) <= Math.max(Math.abs(prob.num) * tol, prob.time ? 0.5 : 0.005);
+      record(ok);
+      const shown = prob.time ? `${fmt(prob.num, 1)} s (${mmss(prob.num)})` : `${fmt(prob.num, 3)} ${prob.unit || ''}`;
+      $('fb').innerHTML = `<div class="result ${ok ? 'good' : 'bad'}"><b>${ok ? 'Right.' : 'Not quite.'}</b> Answer: ${esc(shown)}</div><div class="work">${prob.work}</div>`;
+    };
+    $('ans').focus();
+  }
+}
+
+// ---------- tabs ----------
+function showTab(t) {
+  if (!$('tab-' + t)) t = 'contrast';
+  for (const b of $('tabs').children) b.classList.toggle('on', b.dataset.tab === t);
+  for (const id of ['contrast', 'time', 'formulas', 'practice']) $('tab-' + id).hidden = id !== t;
+  if (t === 'contrast') updateContrast();
+  if (t === 'formulas') { updateFA(); updateErnst(); updateFW(); updateDixon(); updateFSE(); updateNull(); }
+  if (t === 'practice' && !prob) { renderKinds(); newProblem(); }
+}
+$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) location.hash = b.dataset.tab; });
+addEventListener('hashchange', () => showTab(location.hash.slice(1)));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => showTab(location.hash.slice(1)));
+renderSeqButtons(); renderTime();
+showTab(location.hash.slice(1));
+
+// Reload when this page changes (not while she's mid-problem).
+let ver = null;
+if (!window.STATIC_SITE) setInterval(async () => {
+  try { const v = (await (await fetch('/api/version?page=physics')).json()).version; if (ver && v !== ver && (!prob || answered)) location.reload(); ver = v; } catch {}
+}, 4000);
+</script>
+</body>
+</html>

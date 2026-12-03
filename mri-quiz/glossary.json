@@ -3909,7 +3909,7 @@
       "menisci",
       "meniscal"
     ],
-    "d": "C-shaped fibrocartilage pads between the femoral condyles and tibial plateaus, with anterior and posterior horns."
+    "d": "C-shaped fibrocartilage pads between the femoral condyles and tibial plateaus, with anterior and posterior horns. In the TMJ, \"meniscus\" means the articular disc."
   },
   {
     "t": "cruciate ligaments",
@@ -4491,5 +4491,377 @@
       "quadriceps group"
     ],
     "d": "The four anterior thigh muscles: rectus femoris and vastus lateralis, medialis and intermedius. They join in the quadriceps tendon and extend the knee."
+  },
+  {
+    "t": "TMJ",
+    "a": [
+      "TMJs",
+      "TMJ's",
+      "temporomandibular joint",
+      "temporomandibular joints"
+    ],
+    "d": "Temporomandibular joint: where the mandibular condyle meets the temporal bone, directly anterior to the EAM. Both joints are imaged together."
+  },
+  {
+    "t": "mandibular condyle",
+    "a": [
+      "mandibular condyles",
+      "condyloid process",
+      "mandibular condyloid process",
+      "condylar head"
+    ],
+    "d": "The rounded top of the mandible's ramus that sits in the glenoid fossa. TMJ obliques are planned on its long axis."
+  },
+  {
+    "t": "articular disc",
+    "a": [
+      "articular disk",
+      "TMJ disc"
+    ],
+    "d": "The fibrocartilage disc (meniscus) between the mandibular condyle and the temporal bone: a posterior band and anterior band joined by a thinner intermediate zone."
+  },
+  {
+    "t": "intermediate zone",
+    "a": [
+      "central zone"
+    ],
+    "d": "The thin middle part of the TMJ disc, between the thicker anterior and posterior bands."
+  },
+  {
+    "t": "glenoid fossa",
+    "a": [
+      "mandibular fossa"
+    ],
+    "d": "The socket in the temporal bone that the mandibular condyle sits in when the mouth is closed."
+  },
+  {
+    "t": "articular eminence",
+    "a": [],
+    "d": "The bump of temporal bone in front of the glenoid fossa. The condyle glides forward under it when the mouth opens."
+  },
+  {
+    "t": "internal derangement",
+    "a": [
+      "internal meniscal derangement",
+      "meniscal derangement"
+    ],
+    "d": "The TMJ disc is out of its normal position or damaged; the most common reason for a TMJ MRI."
+  },
+  {
+    "t": "disc displacement",
+    "a": [
+      "disk displacement"
+    ],
+    "d": "The TMJ disc sitting out of place: anterior/posterior is seen on sagittal obliques, medial/lateral on coronal obliques."
+  },
+  {
+    "t": "EAM",
+    "a": [
+      "external auditory meatus",
+      "ear canal"
+    ],
+    "d": "External auditory meatus: the ear canal. The TMJ is directly anterior to it."
+  },
+  {
+    "t": "tragus",
+    "a": [],
+    "d": "The small flap of cartilage in front of the ear canal; the TMJ is just in front of it."
+  },
+  {
+    "t": "sagittal oblique",
+    "a": [
+      "sagittal obliques",
+      "sagittal/oblique",
+      "sagittal/obliques",
+      "sag oblique",
+      "sag obl"
+    ],
+    "courses": [
+      "Procedures",
+      "Anatomy"
+    ],
+    "d": "For the TMJ: slices angled perpendicular to the long axis of each mandibular condyle, planned separately for each side on the axial."
+  },
+  {
+    "t": "coronal oblique",
+    "a": [
+      "coronal obliques",
+      "coronal/oblique",
+      "coronal/obliques"
+    ],
+    "courses": [
+      "Procedures",
+      "Anatomy"
+    ],
+    "d": "For the TMJ: slices angled parallel to the long axis of each mandibular condyle (perpendicular to the sagittal obliques)."
+  },
+  {
+    "t": "orthogonal",
+    "a": [],
+    "d": "At right angles (90°) to each other, like the TMJ coronal and sagittal obliques."
+  },
+  {
+    "t": "over-obliquing",
+    "a": [
+      "over obliquing"
+    ],
+    "d": "A common TMJ error: angling the sagittal obliques too far past the condyle's actual axis."
+  },
+  {
+    "t": "3-plane localizer",
+    "a": [
+      "three-plane localizer",
+      "localizer",
+      "three-plane pilot",
+      "3-plane pilot"
+    ],
+    "d": "Quick low-resolution axial, sagittal and coronal images taken first, used to plan the rest of the exam."
+  },
+  {
+    "t": "cross-talk",
+    "a": [
+      "crosstalk",
+      "cross talk"
+    ],
+    "d": "Interference between slices that are too close or overlap, so they partly saturate each other and lose signal; seen where oblique slabs cross."
+  },
+  {
+    "t": "oversampling",
+    "a": [
+      "phase oversampling",
+      "no phase wrap"
+    ],
+    "d": "Collecting data beyond the FOV in the phase direction so anatomy outside it doesn't wrap (alias) into the image."
+  },
+  {
+    "t": "mouth opening device",
+    "a": [
+      "mouth opener"
+    ],
+    "d": "A bite block that holds the jaw open for open-mouth TMJ images; a sterile 10 ml syringe can stand in for one."
+  },
+  {
+    "t": "dynamic imaging",
+    "a": [
+      "kinematic imaging"
+    ],
+    "d": "Imaging the TMJ at several mouth-opening steps to watch the condyle and disc move."
+  },
+  {
+    "t": "ramus",
+    "a": [
+      "rami",
+      "mandibular ramus"
+    ],
+    "d": "The vertical part of the mandible that rises from the angle of the jaw up to the condyle."
+  },
+  {
+    "t": "joint effusion",
+    "a": [
+      "effusion",
+      "effusions",
+      "joint effusions"
+    ],
+    "courses": [
+      "Procedures",
+      "Anatomy"
+    ],
+    "d": "Extra fluid inside a joint; bright on T2 FATSAT and STIR."
+  },
+  {
+    "t": "patella",
+    "a": [
+      "patellae",
+      "kneecap"
+    ],
+    "d": "The kneecap: a bone in the quadriceps tendon that glides in the groove of the femur."
+  },
+  {
+    "t": "patellofemoral joint",
+    "a": [
+      "patello-femoral joint",
+      "patellofemoral"
+    ],
+    "d": "The joint between the back of the patella and the groove on the front of the femur; best seen on axials."
+  },
+  {
+    "t": "patellar tracking",
+    "a": [
+      "patella tracking"
+    ],
+    "d": "How the patella slides in the femoral groove as the knee bends; maltracking wears its cartilage."
+  },
+  {
+    "t": "patellar ligament",
+    "a": [
+      "patellar tendon",
+      "patella ligament"
+    ],
+    "d": "The band from the bottom of the patella to the tibial tuberosity."
+  },
+  {
+    "t": "femoral condyle",
+    "a": [
+      "femoral condyles",
+      "posterior femoral condyles",
+      "condyles of the femur"
+    ],
+    "d": "The two rounded ends of the femur (medial and lateral) that sit on the tibial plateaus."
+  },
+  {
+    "t": "bursa",
+    "a": [
+      "bursae",
+      "bursas"
+    ],
+    "d": "A small fluid-filled sac that cushions where tendons or muscles slide over bone."
+  },
+  {
+    "t": "bone contusion",
+    "a": [
+      "bone contusions",
+      "bone bruise"
+    ],
+    "d": "A bone bruise: bleeding and edema in the marrow, bright on STIR and FATSAT images."
+  },
+  {
+    "t": "meniscectomy",
+    "a": [],
+    "d": "Surgical removal of part or all of a meniscus."
+  },
+  {
+    "t": "popliteal artery",
+    "a": [
+      "popliteal vessels",
+      "popliteal artery and vein"
+    ],
+    "d": "The artery (with its vein) running behind the knee; its pulsation is the main source of knee ghosting artifact."
+  },
+  {
+    "t": "pulsation artifact",
+    "a": [
+      "pulsation",
+      "ghosting",
+      "ghosts"
+    ],
+    "courses": [
+      "Procedures",
+      "Physics",
+      "MRI Safety",
+      "Anatomy"
+    ],
+    "d": "Ghost copies of a pulsing vessel repeated along the phase direction. Reduced with presats or by swapping phase and frequency."
+  },
+  {
+    "t": "talus",
+    "a": [],
+    "d": "The ankle bone under the tibia that forms the ankle joint and sits on the calcaneus."
+  },
+  {
+    "t": "calcaneus",
+    "a": [
+      "calcaneal",
+      "heel bone"
+    ],
+    "d": "The heel bone; the Achilles tendon attaches to its back."
+  },
+  {
+    "t": "peroneus brevis",
+    "a": [
+      "peroneal brevis",
+      "peroneus longus",
+      "peroneal longus",
+      "peroneal tendons",
+      "peroneal"
+    ],
+    "d": "The two peroneal (fibularis) tendons that run behind the lateral malleolus; brevis inserts on the base of the 5th metatarsal."
+  },
+  {
+    "t": "metatarsal",
+    "a": [
+      "metatarsals",
+      "metatarsal shafts",
+      "metatarsal heads"
+    ],
+    "d": "The five long bones of the foot between the tarsal bones and the toes, numbered 1 (big toe) to 5."
+  },
+  {
+    "t": "navicular",
+    "a": [],
+    "d": "A tarsal bone in front of the talus on the inner side of the foot; the foot exam covers from here forward."
+  },
+  {
+    "t": "cuneiform",
+    "a": [
+      "cuneiforms"
+    ],
+    "d": "Three small tarsal bones between the navicular and the first three metatarsals; the ankle exam covers from here back."
+  },
+  {
+    "t": "phalanges",
+    "a": [
+      "phalanx"
+    ],
+    "d": "The bones of the toes (or fingers)."
+  },
+  {
+    "t": "tarsometatarsal",
+    "a": [
+      "tarsometatarsal joint",
+      "tarsometatarsal disruption",
+      "Lisfranc"
+    ],
+    "d": "The joints where the tarsal bones meet the bases of the metatarsals (the Lisfranc joint)."
+  },
+  {
+    "t": "torso coil",
+    "a": [
+      "body array"
+    ],
+    "d": "A large flexible array coil; used to image both lower legs at once."
+  },
+  {
+    "t": "short axis",
+    "a": [
+      "short axis imaging plane"
+    ],
+    "d": "In the foot, the 'axial' plane: slices straight across the metatarsals."
+  },
+  {
+    "t": "long axis",
+    "a": [
+      "long axis imaging plane"
+    ],
+    "d": "In the foot, the 'coronal' plane: slices parallel to the metatarsal shafts, from sole to top of foot."
+  },
+  {
+    "t": "dual echo",
+    "a": [
+      "PD/T2 dual echo"
+    ],
+    "d": "One sequence that records an early echo (PD) and a late echo (T2) at the same slice positions."
+  },
+  {
+    "t": "FSE-IR",
+    "a": [
+      "fast spin echo inversion recovery"
+    ],
+    "cs": true,
+    "d": "Fast spin echo inversion recovery; with a short TI (about 150 ms at 1.5 T) it is a STIR that nulls fat."
+  },
+  {
+    "t": "shimming",
+    "a": [
+      "shim",
+      "shimmed"
+    ],
+    "d": "Making the main magnetic field more uniform over the area scanned; needed for even fat saturation, especially off-center."
+  },
+  {
+    "t": "build-up coil",
+    "a": [
+      "coil angled"
+    ],
+    "d": "Tilting the extremity coil on pads so a flat foot or forefoot fits inside it."
   }
 ]

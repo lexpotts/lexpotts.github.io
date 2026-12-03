@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>window.STATIC_SITE = true;</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MRI sample viewer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Always dark: scans are read on dark screens, and a white frame around them hurts contrast. */
+:root{
+  --bg:#0b1117; --surface:#131c24; --surface-2:#1a2530; --ink:#e6eef3; --muted:#93a5b2; --line:#26353f;
+  --accent:#b5a2f5; --accent-ink:#1c1433; --accent-soft:#2a2347;   /* violet, the viewer's color on the home page */
+  --ax:#ef6b5b; --cor:#4fc28a; --sag:#5aa2f0;
+  --font-display:"Space Grotesk",system-ui,sans-serif;
+  --font-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --r:10px; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 var(--font-body);display:grid;
+  grid-template-columns:310px 1fr;grid-template-rows:100%;overflow:hidden}
+aside{border-right:1px solid var(--line);overflow-y:auto;padding:14px 16px 28px;display:flex;flex-direction:column;gap:18px}
+.top{display:flex;flex-direction:column;gap:2px}
+.top a.home{color:var(--muted);text-decoration:none;font-size:13px}
+.top a.home:hover{color:var(--accent)}
+h1{font:700 19px/1.2 var(--font-display);margin:0}
+h2{font:700 12px/1 var(--font-display);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 8px}
+section{display:flex;flex-direction:column}
+select,button{font:inherit;color:var(--ink)}
+select{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+select + select{margin-top:6px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--surface);padding:4px;border-radius:9px;border:1px solid var(--line)}
+.seg.wrap{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}
+.seg button{background:none;border:0;border-radius:6px;padding:7px 4px;cursor:pointer;font-weight:700;font-size:14px;color:var(--muted)}
+.seg button:hover:not(:disabled){color:var(--ink);background:var(--surface-2)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.list{display:flex;flex-direction:column;gap:3px;background:var(--surface);padding:4px;border-radius:9px;border:1px solid var(--line)}
+.list button{display:flex;justify-content:space-between;align-items:baseline;gap:8px;text-align:left;background:none;border:0;
+  border-radius:6px;padding:7px 9px;cursor:pointer;font-size:14px;font-weight:700;color:var(--muted)}
+.list button small{font:500 11px var(--font-mono);opacity:.85;white-space:nowrap}
+.list button:hover{color:var(--ink);background:var(--surface-2)}
+.list button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.list button.other:not([aria-pressed="true"]){opacity:.45}
+.filtered{margin-top:6px;font-size:13px;color:var(--muted)}
+.filtered button{background:none;border:0;padding:0;color:var(--accent);cursor:pointer;font:inherit;text-decoration:underline}
+label.row{display:flex;align-items:center;gap:8px;padding:4px 0;cursor:pointer}
+label.row input{accent-color:var(--accent);width:16px;height:16px;flex:none}
+.slider{display:grid;grid-template-columns:62px 1fr 48px;align-items:center;gap:8px;padding:3px 0;font-size:14px}
+.slider input{accent-color:var(--accent);width:100%}
+.slider output{font:500 12px var(--font-mono);color:var(--muted);text-align:right}
+.note{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 13px;font-size:14px}
+.note b{color:var(--accent)}
+.note ul{margin:6px 0 0;padding-left:18px}
+.note li{margin:2px 0}
+.muted{color:var(--muted);font-size:13px}
+.caseinfo{margin-top:8px;font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:2px}
+.caseinfo strong{color:var(--ink);font-weight:700}
+.btn{margin-top:6px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.hl{display:flex;flex-direction:column;gap:2px;background:var(--surface);padding:4px;border-radius:9px;border:1px solid var(--line)}
+.hl .item{display:grid;grid-template-columns:16px 12px 1fr auto;align-items:start;gap:7px;padding:6px 6px;border-radius:6px;cursor:pointer;font-size:14px;line-height:1.3}
+.hl .item:hover{background:var(--surface-2)}
+.hl .item input{accent-color:var(--accent);width:16px;height:16px;margin:0}
+.hl .sw{width:12px;height:12px;border-radius:3px;margin-top:2px}
+.hl .item small{display:block;color:var(--muted);font-size:12px;margin-top:1px}
+.hl .go{background:none;border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:12px;cursor:pointer;color:var(--muted)}
+.hl .go:hover{border-color:var(--accent);color:var(--ink)}
+.hl .other{opacity:.6}
+kbd{font:500 11px var(--font-mono);background:var(--surface-2);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+main{position:relative;display:grid;grid-template-rows:auto 1fr;min-width:0;min-height:0}
+.bar{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:9px 14px;border-bottom:1px solid var(--line);
+  font:500 13px var(--font-mono);color:var(--muted);min-height:40px}
+.bar b{color:var(--ink);font-weight:500}
+.bar .ax{color:var(--ax)} .bar .cor{color:var(--cor)} .bar .sag{color:var(--sag)}
+.views{display:grid;grid-template-columns:1fr;min-height:0;gap:1px;background:var(--line)}
+.views.compare{grid-template-columns:1fr 1fr}
+.pane{position:relative;background:#000;min-height:0;min-width:0}
+.pane canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}
+.pane .tag{position:absolute;top:8px;left:10px;z-index:2;font:700 13px var(--font-display);background:rgba(11,17,23,.8);
+  padding:3px 8px;border-radius:6px;pointer-events:none}
+.pane[hidden]{display:none}
+.pane canvas.ov{pointer-events:none;z-index:1}
+.addrow{display:flex;gap:6px}
+.addrow input{flex:1;min-width:0;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+.addrow button,.quiz button{background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:7px 11px;font:inherit;font-weight:700;cursor:pointer}
+.addrow button:disabled{opacity:.4;cursor:not-allowed}
+.labels{display:flex;flex-direction:column;gap:2px;margin-top:8px}
+.labels .lab{display:flex;align-items:center;gap:6px;border-radius:6px;padding:2px 2px 2px 8px}
+.labels .lab:hover{background:var(--surface-2)}
+.labels .lab .dot{width:9px;height:9px;border-radius:50%;flex:none}
+.labels .lab button.go{flex:1;text-align:left;background:none;border:0;padding:5px 0;color:var(--ink);font:inherit;cursor:pointer}
+.labels .lab small{font:500 11px var(--font-mono);color:var(--muted)}
+.labels .lab button.del{background:none;border:0;color:var(--muted);font-size:16px;line-height:1;padding:4px 6px;cursor:pointer;border-radius:5px}
+.labels .lab button.del:hover{color:var(--ink);background:var(--line)}
+.quiz{margin-top:8px;display:flex;flex-direction:column;gap:8px}
+.quiz .q{font-size:15px}
+.quiz .row2{display:flex;gap:6px;flex-wrap:wrap}
+.quiz button.ghost{background:var(--surface-2);color:var(--ink)}
+.quiz .res{font-size:14px}
+.quiz .res.good{color:#4fc28a} .quiz .res.near{color:#f0c05a} .quiz .res.far{color:#ef8a7a}
+.hint{font-size:13px;color:var(--muted);margin-top:6px}
+#status{position:absolute;inset:auto 0 0 0;margin:auto;top:0;height:max-content;text-align:center;color:var(--muted);pointer-events:none}
+a{color:var(--accent)}
+@media (max-width:760px){
+  body{grid-template-columns:1fr;grid-template-rows:58vh auto;overflow:auto}
+  main{order:-1;height:58vh}
+  aside{border-right:0;border-top:1px solid var(--line);overflow:visible}
+  .views.compare{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<aside>
+  <div class="top"><a class="home" href="tools.html">&larr; Home</a><h1>MRI sample viewer</h1></div>
+
+  <section>
+    <h2>Case</h2>
+    <select id="seqFilter" aria-label="Only cases with this sequence"></select>
+    <select id="region" aria-label="Body region"></select>
+    <select id="case" aria-label="Case"></select>
+    <div class="caseinfo" id="caseInfo"></div>
+  </section>
+
+  <section>
+    <h2>Series</h2>
+    <div class="list" id="series" role="group" aria-label="Series"></div>
+  </section>
+
+  <section id="hlSection" hidden>
+    <h2>Highlights</h2>
+    <div class="hint" style="margin:0 0 6px">Lesions and regions marked by the study's experts. <b>Go</b> jumps to one.</div>
+    <div class="hl" id="hlList"></div>
+    <div class="seg" id="hlMode" role="group" aria-label="Highlight style" style="margin-top:8px">
+      <button data-v="fill" aria-pressed="true">Fill</button>
+      <button data-v="outline">Outline</button>
+    </div>
+    <div class="slider"><span>Opacity</span><input type="range" id="hlOpacity" min="10" max="100" step="5" value="55"><output id="hlOpOut">55%</output></div>
+  </section>
+
+  <section>
+    <h2>Layout</h2>
+    <div class="seg wrap" id="layout" role="group" aria-label="Layout">
+      <button data-v="4up" aria-pressed="true">All 4</button>
+      <button data-v="3planes">3 planes</button>
+      <button data-v="3d">3D</button>
+      <button data-v="ax">Axial</button>
+      <button data-v="cor">Coronal</button>
+      <button data-v="sag">Sagittal</button>
+    </div>
+    <label class="row" style="margin-top:8px"><input type="checkbox" id="compare"> Compare with a second series</label>
+    <div id="compareWrap" hidden><div class="list" id="series2" role="group" aria-label="Second series"></div></div>
+  </section>
+
+  <section>
+    <h2>Tools</h2>
+    <div class="seg" id="tool" role="group" aria-label="Mouse tool">
+      <button data-v="point" aria-pressed="true">Point</button>
+      <button data-v="ruler">Ruler</button>
+      <button data-v="angle">Angle</button>
+    </div>
+    <div class="hint" id="toolHint"></div>
+    <button class="btn" id="clearTools">Clear rulers and angles</button>
+  </section>
+
+  <section>
+    <h2>Labels</h2>
+    <form class="addrow" id="labelForm" autocomplete="off">
+      <input id="labelText" maxlength="80" placeholder="Name the spot at the crosshair" aria-label="Label name">
+      <button id="labelAdd" type="submit">Add</button>
+    </form>
+    <label class="row" style="margin-top:6px"><input type="checkbox" id="showLabels" checked> Show labels on the scan</label>
+    <div class="labels" id="labelList"></div>
+    <div class="quiz" id="quizArea"></div>
+  </section>
+
+  <section>
+    <h2>Reference lines</h2>
+    <label class="row"><input type="checkbox" id="lines" checked> Show crosshair in 2D views</label>
+    <label class="row"><input type="checkbox" id="lines3d" checked> Show slice planes in 3D</label>
+    <label class="row"><input type="checkbox" id="orient" checked> Orientation letters (R/L, A/P, S/I)</label>
+    <label class="row"><input type="checkbox" id="radio" checked> Radiological view (patient's left on screen right)</label>
+  </section>
+
+  <section>
+    <h2>Window / level</h2>
+    <div class="slider"><span>Window</span><input type="range" id="ww" min="1" max="100" step="1"><output id="wwOut"></output></div>
+    <div class="slider"><span>Level</span><input type="range" id="wl" min="0" max="100" step="1"><output id="wlOut"></output></div>
+    <div class="slider"><span>3D cut</span><input type="range" id="clip" min="0" max="100" step="1" value="0"><output id="clipOut">off</output></div>
+    <button class="btn" id="reset">Reset view</button>
+  </section>
+
+  <div class="note" id="seqNote"></div>
+
+  <div class="note">
+    <b>Controls</b>
+    <ul>
+      <li>Click a 2D view to move the crosshair. The other planes jump to that point.</li>
+      <li>Scroll over a 2D view to page through slices.</li>
+      <li>Drag in the 3D view to rotate it.</li>
+      <li>Right-drag a box over tissue to auto-window to it.</li>
+      <li>Ruler: drag across a 2D view. Angle: drag the first arm to the vertex, then click the end of the second arm.</li>
+    </ul>
+  </div>
+
+  <p class="muted" style="margin:0" id="credits"></p>
+</aside>
+
+<main>
+  <div class="bar" id="bar">Click a view to place the crosshair.</div>
+  <div class="views" id="views">
+    <div class="pane" id="paneA"><span class="tag" id="tagA" hidden></span><canvas id="glA"></canvas><canvas class="ov" id="ovA"></canvas></div>
+    <div class="pane" id="paneB" hidden><span class="tag" id="tagB"></span><canvas id="glB"></canvas><canvas class="ov" id="ovB"></canvas></div>
+    <div id="status">Loading…</div>
+  </div>
+</main>
+
+<script type="module">
+import { Niivue, SLICE_TYPE, SHOW_RENDER, MULTIPLANAR_TYPE, DRAG_MODE } from './vendor/niivue.js?v=0.69.0';
+
+// What to look for in each sequence family (catalog "seq"). Standard MRI contrast behaviour.
+const SEQ_NOTES = {
+  T1: `<b>T1-weighted</b> — the "anatomy" scan (short TR, short TE).<ul>
+    <li>Fat is <b>bright</b>; fluid and CSF are <b>dark</b>.</li><li>In the brain, white matter is brighter than grey matter.</li>
+    <li>Muscle is intermediate grey; cortical bone is black.</li></ul>`,
+  T1C: `<b>T1 after gadolinium contrast</b>.<ul>
+    <li>Gadolinium shortens T1, so tissue that takes it up turns <b>bright</b>: vessels, and tumors that leak contrast.</li>
+    <li>Compare with the plain T1 at the same spot to see what enhanced.</li><li>Fat-saturated versions darken fat so enhancement stands out.</li></ul>`,
+  T2: `<b>T2-weighted</b> — the "pathology" scan, because most disease holds extra water (long TR, long TE).<ul>
+    <li>Fluid and CSF are <b>bright</b>.</li><li>In the brain, grey matter is brighter than white matter (the reverse of T1).</li>
+    <li>Fat stays fairly bright on fast spin-echo T2 unless it is fat-saturated.</li></ul>`,
+  T2FS: `<b>T2 with fat saturation</b>.<ul><li>Fluid is bright and fat is suppressed (dark), so edema and fluid-filled lesions stand out.</li>
+    <li>Compare the subcutaneous fat here with the plain T1.</li></ul>`,
+  STIR: `<b>STIR</b> (short tau inversion recovery) — an inversion pulse timed to null fat.<ul>
+    <li>Fat is <b>dark</b>; fluid and edema are <b>bright</b>.</li><li>Fat suppression is uniform even with a less even field, which is why it is used in limbs and the abdomen.</li></ul>`,
+  FLAIR: `<b>FLAIR</b> (fluid-attenuated inversion recovery) — a T2-weighted scan with an inversion pulse that nulls CSF.<ul>
+    <li>CSF is <b>dark</b>, unlike a plain T2.</li><li>Edema and lesions next to the ventricles stay bright, so they are easy to see.</li></ul>`,
+  PD: `<b>Proton density</b> — long TR, short TE: signal mostly reflects how many hydrogen protons are present.<ul>
+    <li>Little T1 or T2 contrast, so everything is fairly grey.</li><li>In the brain, grey matter is slightly brighter than white matter.</li></ul>`,
+  MRA: `<b>MR angiography (time of flight)</b> — no contrast agent: fresh, inflowing blood is bright and still tissue is suppressed.<ul>
+    <li>Use the <b>3D</b> view to see the circle of Willis and the arteries of the neck.</li><li>It covers a slab around the circle of Willis, not the whole head.</li></ul>`,
+  ADC: `<b>ADC map</b> (apparent diffusion coefficient), calculated from diffusion-weighted images.<ul>
+    <li>Bright = water moves freely (fluid). <b>Dark</b> = restricted diffusion (dense tumor, acute stroke).</li>
+    <li>It is a calculated map, so its values are in diffusion units rather than ordinary signal.</li></ul>`,
+  HASTE: `<b>Single-shot fast spin echo T2</b> (HASTE / SSFSE) — each slice is read out in one shot, well under a second.<ul>
+    <li>Fluid (bile, CSF, urine) is <b>bright</b>.</li><li>So fast it freezes breathing motion, which is why it is used in the abdomen.</li></ul>`,
+  INP: `<b>T1 gradient echo, in phase</b>.<ul><li>Fat and water signals add together.</li>
+    <li>Compare with an out-of-phase scan: tissue containing both fat and water (fatty liver, adrenal adenoma) drops in signal out of phase.</li></ul>`,
+  OOP: `<b>T1 gradient echo, out of phase (opposed phase)</b>.<ul><li>In voxels holding both fat and water, the two signals cancel.</li>
+    <li>Look for the black "India ink" line at fat–organ boundaries, e.g. around the kidneys.</li></ul>`,
+  DCE0: `<b>Dynamic T1, before contrast</b> — the baseline of a dynamic contrast-enhanced (DCE) series.<ul>
+    <li>Compare with the post-contrast phase at the same spot: enhancing tissue brightens.</li></ul>`,
+  DCE1: `<b>Dynamic T1, first phase after contrast</b>.<ul><li>Tumors and vessels enhance early.</li>
+    <li>Turn on <b>Compare</b> with the pre-contrast scan to see the difference.</li></ul>`,
+  DWI: `<b>Diffusion-weighted imaging (DWI)</b>: strong diffusion gradients (the <b>b-value</b>) dim tissue where water moves freely.<ul>
+    <li>Where water can't move (an acute stroke, dense tumor), signal stays <b>bright</b>.</li>
+    <li>Turn on <b>Compare</b> with the ADC map: true restricted diffusion is bright on DWI and <b>dark</b> on ADC. Bright on both is "T2 shine-through".</li></ul>`,
+  SSFP: `<b>Balanced SSFP</b> (TrueFISP, FIESTA, balanced FFE): a fast gradient echo where contrast depends on T2/T1.<ul>
+    <li>Blood and fluid are <b>bright</b>; heart muscle is dark, so chambers and vessels stand out without contrast.</li>
+    <li>Fast enough for cardiac cine. This one is a 3D whole-heart scan, so scroll through it in all three planes.</li>
+    <li>Prone to dark banding artifacts where the field is uneven.</li></ul>`,
+};
+const VIEW = {
+  '4up':    { st: SLICE_TYPE.MULTIPLANAR, render: SHOW_RENDER.ALWAYS },
+  '3planes':{ st: SLICE_TYPE.MULTIPLANAR, render: SHOW_RENDER.NEVER },
+  '3d':     { st: SLICE_TYPE.RENDER },
+  ax:       { st: SLICE_TYPE.AXIAL },
+  cor:      { st: SLICE_TYPE.CORONAL },
+  sag:      { st: SLICE_TYPE.SAGITTAL },
+};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const state = { seq: '', region: null, case: null, a: null, b: null, view: '4up', compare: false };
+let catalog = [], masks = [];
+let labels = [], isHost = false, quiz = null, overlayQueued = false;
+// Sequence filter: names for each catalog "seq", in the order the filter lists them.
+const SEQ_NAMES = { T1: 'T1', T1C: 'T1 with contrast', T2: 'T2', T2FS: 'T2 fat sat', PD: 'Proton density', FLAIR: 'FLAIR',
+  STIR: 'STIR', HASTE: 'Single-shot T2 (HASTE)', INP: 'T1 in phase', OOP: 'T1 out of phase', DCE0: 'Dynamic, before contrast',
+  DCE1: 'Dynamic, after contrast', DWI: 'Diffusion (DWI)', ADC: 'ADC map', SSFP: 'Balanced SSFP', MRA: 'MR angiography' };
+// HL (not a sequence): only cases with expert highlights.
+const matches = s => !state.seq || (state.seq === 'HL' ? masks.some(m => m.case === s.case) : s.seq === state.seq);
+const shown = () => catalog.filter(matches);
+const regions = () => [...new Set(shown().map(s => s.region))].sort((x, y) => (x === 'Brain' ? -1 : y === 'Brain' ? 1 : x.localeCompare(y)));
+const casesIn = r => [...new Set(shown().filter(s => s.region === r).map(s => s.case))];
+const seriesOf = c => catalog.filter(s => s.case === c);
+const firstCase = r => casesIn(r).sort((x, y) => seriesOf(y).filter(matches).length - seriesOf(x).filter(matches).length || seriesOf(y).length - seriesOf(x).length)[0];
+
+function makeNV(canvasId) {
+  const nv = new Niivue({
+    backColor: [0, 0, 0, 1], crosshairColor: [1, 0.85, 0.2, 1], crosshairWidth: 1,
+    show3Dcrosshair: true, isOrientCube: true, multiplanarLayout: MULTIPLANAR_TYPE.GRID,
+    multiplanarShowRender: SHOW_RENDER.ALWAYS, isRadiologicalConvention: true, isColorbar: false,
+    textHeight: 0.04, loadingText: '', dragAndDropEnabled: false,
+  });
+  nv.attachToCanvas($(canvasId));
+  // Redraw the label overlay whenever NiiVue redraws (slice change, zoom, resize, layout).
+  const draw = nv.drawScene.bind(nv);
+  nv.drawScene = (...a) => { const r = draw(...a); queueOverlay(); return r; };
+  return nv;
+}
+const nvA = makeNV('glA'), nvB = makeNV('glB');
+const both = () => state.compare ? [nvA, nvB] : [nvA];
+
+async function init() {
+  const all = await (await fetch(window.STATIC_SITE ? 'scans/catalog.json' : '/api/scans')).json();
+  catalog = all.filter(s => s.kind !== 'mask'); masks = all.filter(s => s.kind === 'mask');
+  loadLabels();
+  if (!catalog.length) {
+    $('status').innerHTML = 'No scans found. On the quiz computer run<br><kbd>node tools/fetch-ixi.js</kbd>, <kbd>node tools/fetch-tcia.js</kbd> and <kbd>node tools/fetch-open.js</kbd>';
+    return;
+  }
+  // A link can open a specific case and series: /viewer#case=<case>&series=<file>[&seq=<filter>]
+  const h = new URLSearchParams(location.hash.slice(1));
+  if ((SEQ_NAMES[h.get('seq')] && catalog.some(s => s.seq === h.get('seq'))) || (h.get('seq') === 'HL' && masks.length)) state.seq = h.get('seq');
+  fillFilter(); fillRegions();
+  const pick = catalog.find(s => s.file === h.get('series')) || catalog.find(s => s.case === h.get('case'));
+  if (pick) { state.region = pick.region; state.case = pick.case; state.a = pick.file; }
+  else {
+    state.region = regions()[0];
+    // Default: the case with the most series in the first region.
+    state.case = firstCase(state.region);
+  }
+  $('region').value = state.region;
+  await openCase(false);
+  credits();
+}
+
+function credits() {
+  const srcs = {};
+  for (const s of catalog) srcs[s.collection] ??= s;
+  $('credits').innerHTML = 'Scans: ' + Object.values(srcs).map(s =>
+    `<a href="${esc(s.citation)}" target="_blank" rel="noopener">${esc(s.collection)}</a>${s.source === 'TCIA' ? ' (TCIA)' : ''}`).join(', ') +
+    '. Licenses shown with each case. Viewer: NiiVue.';
+}
+
+function fillFilter() {
+  const count = q => new Set(catalog.filter(s => s.seq === q).map(s => s.case)).size;
+  const seqs = Object.keys(SEQ_NAMES).filter(count);
+  $('seqFilter').innerHTML = `<option value="">All sequences (${new Set(catalog.map(s => s.case)).size} cases)</option>` +
+    (masks.length ? `<option value="HL">With expert highlights (${new Set(masks.map(m => m.case)).size} cases)</option>` : '') +
+    seqs.map(q => `<option value="${q}">${esc(SEQ_NAMES[q])} (${count(q)} case${count(q) === 1 ? '' : 's'})</option>`).join('');
+  $('seqFilter').value = state.seq;
+}
+function fillRegions() {
+  $('region').innerHTML = regions().map(r => `<option>${esc(r)}</option>`).join('');
+}
+
+function fillCases() {
+  $('case').innerHTML = casesIn(state.region).map(c => {
+    const s = seriesOf(c)[0];
+    return `<option value="${esc(c)}">${esc(c)} · ${esc(s.dx.split(' · ')[0])}${masksOf(c).length ? ' ◆' : ''}</option>`;
+  }).join('');
+  $('case').value = state.case;
+}
+
+function seriesList(el, key) {
+  const list = seriesOf(state.case);
+  if (!list.some(s => s.file === state[key]))
+    state[key] = (key === 'b' ? list.find(s => s.file !== state.a) : list.find(matches) || list[0])?.file || list[0].file;
+  // With a filter on, other series in the case stay clickable but dimmed.
+  el.innerHTML = list.map(s => `<button class="${matches(s) ? '' : 'other'}" data-v="${esc(s.file)}" aria-pressed="${s.file === state[key]}">${esc(s.label)}<small>${s.tesla ? s.tesla + 'T' : ''}</small></button>`).join('');
+}
+
+function caseInfo() {
+  const s = seriesOf(state.case)[0];
+  const lic = s.licenseUrl ? `<a href="${esc(s.licenseUrl)}" target="_blank" rel="noopener">${esc(s.license)}</a>` : esc(s.license || '');
+  $('caseInfo').innerHTML = `<strong>${esc(s.dx)}</strong>` +
+    `<span>${esc(s.source === 'TCIA' ? `${s.collection} collection, The Cancer Imaging Archive` : s.origin || `${s.collection} dataset (healthy volunteers)`)}</span>` +
+    (s.maker ? `<span>${esc(s.maker)}${s.tesla ? ` · ${s.tesla}T` : ''}</span>` : '') +
+    (s.note ? `<span>${esc(s.note)}</span>` : '') + `<span>${lic}</span>`;
+}
+
+const entry = file => catalog.find(s => s.file === file);
+
+async function loadInto(nv, file, keepMM) {
+  const s = entry(file);
+  // Rulers and angles belong to a slice of one series, so they are cleared when the series changes.
+  nv.clearMeasurements(); nv.clearAngles();
+  await nv.loadVolumes([{ url: `scans/${file}`, name: file.split('/').pop(), colormap: 'gray' }]);
+  const v = nv.volumes[0];
+  // MRA: flowing blood is only the brightest ~0.5% of voxels, above the robust max (still tissue).
+  v.isMRA = s.seq === 'MRA';
+  if (v.isMRA) { v.cal_min = v.robust_max * 1.3; v.cal_max = v.global_max * 0.6; }
+  nv.opts.isAlphaClipDark = v.isMRA;
+  // MRA vessels fill only the middle of a wide slab: zoom in and look down on the circle of Willis.
+  nv.scene.volScaleMultiplier = v.isMRA ? 1.8 : 1;
+  if (v.isMRA) nv.setRenderAzimuthElevation(180, 60); else nv.setRenderAzimuthElevation(110, 15);
+  nv.updateGLVolume();
+  if (keepMM) { try { const f = nv.mm2frac(keepMM); if (f.every(x => x >= 0 && x <= 1)) nv.scene.crosshairPos = f; } catch {} }
+  applyView(nv);
+  await syncHighlights(nv);
+}
+
+async function openCase(keep) {
+  fillCases(); caseInfo();
+  for (const nv of [nvA, nvB]) { nv.clearMeasurements(); nv.clearAngles(); }
+  quiz = null; renderLabels();
+  seriesList($('series'), 'a'); seriesList($('series2'), 'b');
+  hl.touched = false; defaultHighlights(); renderHighlights();
+  $('status').textContent = 'Loading…'; $('status').hidden = false;
+  try {
+    await loadInto(nvA, state.a, null);
+    if (state.compare) await loadInto(nvB, state.b, nvA.frac2mm(nvA.scene.crosshairPos));
+  } catch (e) { $('status').textContent = 'Could not load this series: ' + e.message; return; }
+  $('status').hidden = true;
+  afterLoad();
+}
+
+function afterLoad() {
+  updateTags(); syncSliders(); updateNote(); report(nvA);
+  history.replaceState(null, '', `#case=${encodeURIComponent(state.case)}&series=${encodeURIComponent(state.a)}${state.seq ? '&seq=' + state.seq : ''}`);
+}
+
+function applyView(nv) {
+  const v = VIEW[state.view];
+  if (v.render !== undefined) nv.opts.multiplanarShowRender = v.render;
+  nv.opts.isOrientationTextVisible = $('orient').checked;
+  nv.setCrosshairWidth($('lines').checked ? 1 : 0);
+  nv.opts.show3Dcrosshair = $('lines3d').checked;
+  nv.setRadiologicalConvention($('radio').checked);
+  nv.setSliceType(v.st);
+}
+
+function updateTags() {
+  $('tagA').hidden = !state.compare;
+  $('tagA').textContent = entry(state.a)?.label || '';
+  $('tagB').textContent = entry(state.b)?.label || '';
+}
+function updateNote() { $('seqNote').innerHTML = SEQ_NOTES[entry(state.a)?.seq] || ''; }
+
+// Window/level sliders, as a percent of the volume's robust intensity range (window = width, level = centre).
+function rangeOf(v) { return v.isMRA ? [v.global_min, v.global_max] : [v.robust_min ?? v.global_min, v.robust_max ?? v.global_max]; }
+function syncSliders() {
+  const v = nvA.volumes[0]; if (!v) return;
+  const [lo, hi] = rangeOf(v), span = hi - lo || 1;
+  $('ww').value = Math.round((v.cal_max - v.cal_min) / span * 100);
+  $('wl').value = Math.round(((v.cal_max + v.cal_min) / 2 - lo) / span * 100);
+  $('wwOut').textContent = Math.round(v.cal_max - v.cal_min); $('wlOut').textContent = Math.round((v.cal_max + v.cal_min) / 2);
+}
+function setWL() {
+  for (const nv of both()) {
+    const v = nv.volumes[0]; if (!v) continue;
+    const [lo, hi] = rangeOf(v), span = hi - lo || 1;
+    const w = $('ww').value / 100 * span, c = lo + $('wl').value / 100 * span;
+    v.cal_min = c - w / 2; v.cal_max = c + w / 2; nv.updateGLVolume();
+  }
+  syncSliders();
+}
+
+// Readout: where the crosshair is (scanner mm), the signal there, and how the series was acquired.
+function report(nv) {
+  const v = nv.volumes[0]; if (!v) return;
+  const s = entry(state.a) || {};
+  const mm = nv.frac2mm(nv.scene.crosshairPos);
+  const vox = v.convertFrac2Vox ? v.convertFrac2Vox(nv.scene.crosshairPos) : null;
+  const val = vox ? v.getValue(...vox) : null;
+  const d = v.hdr.dims, p = v.hdr.pixDims;
+  const fmt = (n, pos, neg) => `${Math.abs(n).toFixed(0)} ${n >= 0 ? pos : neg}`;
+  const acq = [s.tr && `TR <b>${s.tr}</b>`, s.te && `TE <b>${s.te}</b>`, s.ti && `TI <b>${s.ti}</b>`, s.flip && `flip <b>${s.flip}°</b>`].filter(Boolean);
+  const bval = s.bvalue ? `<span>b = <b>${s.bvalue}</b> <span style="opacity:.7">s/mm²</span></span>` : '';
+  const near = !quiz && $('showLabels').checked && caseLabels().map(l => [l, dist(l.mm, mm)]).filter(([, d]) => d <= 6).sort((x, y) => x[1] - y[1])[0];
+  const inside = highlightsAt(nv, mm);
+  $('bar').innerHTML = (inside.length ? `<span>in ${inside.map(m => `<b style="color:${m.color}">${esc(shortName(m))}</b>`).join(', ')}</span>` : '') + (near ? `<span>at <b style="color:${labelColor(near[0])}">${esc(near[0].text)}</b></span>` : '') +
+    `<span class="sag">${fmt(mm[0], 'R', 'L')}</span><span class="cor">${fmt(mm[1], 'A', 'P')}</span><span class="ax">${fmt(mm[2], 'S', 'I')}</span>` +
+    (val != null ? `<span>signal <b>${Math.round(val)}</b></span>` : '') +
+    (acq.length ? `<span>${acq.join(' ')} <span style="opacity:.7">ms</span></span>` : '') + bval +
+    `<span>matrix <b>${d[1]}×${d[2]}×${d[3]}</b></span><span>voxel <b>${p[1].toFixed(2)}×${p[2].toFixed(2)}×${p[3].toFixed(2)} mm</b></span>`;
+}
+
+// Compare: the second viewer follows the first's crosshair (scanner mm, since the two volumes have different grids).
+function follow(from, to) {
+  if (!state.compare || !to.volumes.length || !from.volumes.length) return;
+  try {
+    const f = to.mm2frac(from.frac2mm(from.scene.crosshairPos));
+    if (f.every(x => x >= 0 && x <= 1)) to.scene.crosshairPos = f;
+    to.scene.renderAzimuth = from.scene.renderAzimuth; to.scene.renderElevation = from.scene.renderElevation;
+    to.drawScene();
+  } catch {}
+}
+nvA.onLocationChange = () => { report(nvA); follow(nvA, nvB); };
+nvB.onLocationChange = () => { follow(nvB, nvA); report(nvA); };
+nvA.onIntensityChange = () => syncSliders();
+
+function pressed(group, v) { for (const b of group.querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.v === v); }
+
+$('seqFilter').onchange = e => {
+  state.seq = e.target.value;
+  fillRegions();
+  // Stay on the open case if it has this sequence (just switch to that series); otherwise go to the first case that does.
+  if (!seriesOf(state.case).some(matches)) {
+    if (!regions().includes(state.region)) state.region = regions()[0];
+    state.case = firstCase(state.region);
+  }
+  $('region').value = state.region;
+  if (!matches(entry(state.a) || {})) state.a = null;
+  state.b = null;
+  openCase(false);
+};
+$('region').onchange = e => {
+  state.region = e.target.value;
+  state.case = firstCase(state.region);
+  state.a = state.b = null; openCase(false);
+};
+$('case').onchange = e => { state.case = e.target.value; state.a = state.b = null; openCase(false); };
+$('series').onclick = async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  state.a = b.dataset.v; pressed($('series'), state.a);
+  if (!hl.touched) defaultHighlights();
+  renderHighlights();
+  await loadInto(nvA, state.a, nvA.frac2mm(nvA.scene.crosshairPos)); afterLoad();
+};
+$('series2').onclick = async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  state.b = b.dataset.v; pressed($('series2'), state.b);
+  await loadInto(nvB, state.b, nvA.frac2mm(nvA.scene.crosshairPos)); updateTags();
+};
+$('layout').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  state.view = b.dataset.v; pressed($('layout'), state.view);
+  both().forEach(applyView);
+};
+$('compare').onchange = async e => {
+  state.compare = e.target.checked;
+  $('compareWrap').hidden = !state.compare; $('paneB').hidden = !state.compare;
+  $('views').classList.toggle('compare', state.compare);
+  if (state.compare) { seriesList($('series2'), 'b'); await loadInto(nvB, state.b, nvA.frac2mm(nvA.scene.crosshairPos)); }
+  updateTags();
+  nvA.resizeListener(); if (state.compare) nvB.resizeListener();
+};
+for (const id of ['lines', 'lines3d', 'orient', 'radio']) $(id).onchange = () => both().forEach(applyView);
+$('ww').oninput = setWL; $('wl').oninput = setWL;
+$('clip').oninput = () => {
+  const c = +$('clip').value;
+  $('clipOut').textContent = c ? c + '%' : 'off';
+  // Cut the 3D render from the front: depth runs -0.5..0.5 across the volume; 2 = no cut.
+  for (const nv of both()) nv.setClipPlane(c ? [0.5 - c / 100, 180, 0] : [2, 0, 0]);
+};
+$('reset').onclick = async () => {
+  $('clip').value = 0; $('clipOut').textContent = 'off';
+  for (const nv of both()) { nv.setClipPlane([2, 0, 0]); nv.scene.pan2Dxyzmm = [0, 0, 0, 1]; }
+  await loadInto(nvA, state.a, null);
+  if (state.compare) await loadInto(nvB, state.b, null);
+  syncSliders(); report(nvA);
+};
+
+// ---------- Highlights: lesions and regions the study's experts marked ----------
+// Each mask is a 0/1 volume on the grid of the series it was drawn on (fetch-tcia.js). NiiVue reslices it onto
+// whatever series is shown, by scanner position. In the browser its edge voxels are set to 2, so one colormap
+// can show it filled (1 and 2 coloured) or as an outline (only 2).
+const hl = { on: new Set(), touched: false, opacity: 0.55, mode: 'fill' };
+const masksOf = c => masks.filter(m => m.case === c).sort((x, y) => y.volumeMl - x.volumeMl); // big first, so small ones draw on top
+const shortName = m => m.name.replace(/ \(expert[^)]*\)$/, '');
+const edged = new Map(); // file -> img with edges marked
+function defaultHighlights() {
+  const list = masksOf(state.case);
+  // Masks drawn on the shown series; if none were, those of the series that has the most.
+  let pick = list.filter(m => m.onto === state.a);
+  if (!pick.length && list.length) {
+    const by = {}; for (const m of list) (by[m.onto] ??= []).push(m);
+    pick = Object.values(by).sort((x, y) => y.length - x.length)[0];
+  }
+  hl.on = new Set(pick.map(m => m.file));
+}
+function renderHighlights() {
+  const list = masksOf(state.case);
+  $('hlSection').hidden = !list.length;
+  // The shown series' own highlights first.
+  list.sort((x, y) => (x.onto !== state.a) - (y.onto !== state.a));
+  $('hlList').innerHTML = list.map(m => `<label class="item${m.onto === state.a ? '' : ' other'}" title="${esc(m.note)}">
+    <input type="checkbox" data-f="${esc(m.file)}"${hl.on.has(m.file) ? ' checked' : ''}><span class="sw" style="background:${m.color}"></span>
+    <span>${esc(shortName(m))}<small>${m.volumeMl} mL · drawn on ${esc(entry(m.onto)?.label || '?')}</small></span>
+    <button class="go" type="button" data-go="${esc(m.file)}">Go</button></label>`).join('');
+}
+function hlColormap(color) {
+  const key = `hl-${color.slice(1)}-${hl.mode}`, [r, g, b] = [1, 3, 5].map(i => parseInt(color.slice(i, i + 2), 16));
+  // Value 1 (inside) sits at index ~128, value 2 (edge) at 255 (cal 0..2).
+  const inner = hl.mode === 'fill' ? 150 : 0;
+  nvA.addColormap(key, { R: [r, r, r, r, r], G: [g, g, g, g, g], B: [b, b, b, b, b], A: [0, 0, inner, inner, 255], I: [0, 40, 100, 180, 255] });
+  return key;
+}
+function markEdges(v) {
+  const [, nx, ny, nz] = v.hdr.dims, img = v.img, out = new Uint8Array(img.length);
+  const at = (i, j, k) => i >= 0 && j >= 0 && k >= 0 && i < nx && j < ny && k < nz && img[i + nx * (j + ny * k)] > 0;
+  for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+    const x = i + nx * (j + ny * k); if (!img[x]) continue;
+    out[x] = at(i - 1, j, k) && at(i + 1, j, k) && at(i, j - 1, k) && at(i, j + 1, k) && at(i, j, k - 1) && at(i, j, k + 1) ? 1 : 2;
+  }
+  return out;
+}
+const hlBusy = new WeakMap();
+function syncHighlights(nv) {
+  // One sync at a time per viewer: drop every highlight, then add the checked ones in order.
+  const run = (hlBusy.get(nv) || Promise.resolve()).then(async () => {
+    if (!nv.volumes.length) return;
+    for (const v of nv.volumes.filter(v => v.hlFile)) nv.removeVolume(v);
+    for (const m of masksOf(state.case).filter(m => hl.on.has(m.file))) {
+      const v = await nv.addVolumeFromUrl({ url: `scans/${m.file}`, name: m.file.split('/').pop(), colormap: hlColormap(m.color), opacity: hl.opacity });
+      if (!edged.has(m.file)) edged.set(m.file, markEdges(v));
+      v.img = edged.get(m.file).slice(); v.hlFile = m.file;
+      v.cal_min = 0; v.cal_max = 2;
+    }
+    nv.updateGLVolume();
+  }).catch(e => console.warn('highlights', e));
+  hlBusy.set(nv, run);
+  return run;
+}
+function styleHighlights() {
+  for (const nv of both()) {
+    for (const v of nv.volumes.filter(v => v.hlFile)) { v.colormap = hlColormap(masks.find(m => m.file === v.hlFile).color); v.opacity = hl.opacity; }
+    nv.updateGLVolume();
+  }
+}
+// Which shown highlights contain this scanner position.
+function highlightsAt(nv, mm) {
+  const out = [];
+  for (const v of nv.volumes.filter(v => v.hlFile)) {
+    try {
+      const [i, j, k] = v.mm2vox(mm).map(Math.round);
+      if (v.getValue(i, j, k) > 0) out.push(masks.find(m => m.file === v.hlFile));
+    } catch {}
+  }
+  return out;
+}
+$('hlList').onclick = e => {
+  const go = e.target.closest('[data-go]');
+  if (go) {
+    e.preventDefault();
+    const m = masks.find(x => x.file === go.dataset.go);
+    if (!hl.on.has(m.file)) { hl.on.add(m.file); hl.touched = true; renderHighlights(); both().forEach(syncHighlights); }
+    try { const f = nvA.mm2frac(m.centerMm); if (f.every(x => x >= 0 && x <= 1)) { nvA.scene.crosshairPos = f; nvA.drawScene(); report(nvA); follow(nvA, nvB); } } catch {}
+  }
+};
+$('hlList').onchange = e => {
+  const f = e.target.dataset.f; if (!f) return;
+  if (e.target.checked) hl.on.add(f); else hl.on.delete(f);
+  hl.touched = true;
+  Promise.all(both().map(syncHighlights)).then(() => report(nvA));
+};
+$('hlMode').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  hl.mode = b.dataset.v; pressed($('hlMode'), hl.mode); styleHighlights();
+};
+$('hlOpacity').oninput = () => {
+  hl.opacity = $('hlOpacity').value / 100; $('hlOpOut').textContent = $('hlOpacity').value + '%'; styleHighlights();
+};
+
+// ---------- Tools: point (crosshair), ruler, angle ----------
+const TOOL_HINTS = {
+  point: 'Click to move the crosshair.',
+  ruler: 'Drag across a 2D view to measure a distance in mm.',
+  angle: 'Drag the first arm ending at the vertex, then click where the second arm ends.',
+};
+function setTool(t) {
+  pressed($('tool'), t);
+  const mode = t === 'ruler' ? DRAG_MODE.measurement : t === 'angle' ? DRAG_MODE.angle : DRAG_MODE.crosshair;
+  for (const nv of [nvA, nvB]) { nv.opts.dragModePrimary = mode; nv.drawScene(); }
+  $('toolHint').textContent = TOOL_HINTS[t];
+}
+$('tool').onclick = e => { const b = e.target.closest('button'); if (b) setTool(b.dataset.v); };
+$('clearTools').onclick = () => { for (const nv of [nvA, nvB]) { nv.clearMeasurements(); nv.clearAngles(); nv.drawScene(); } };
+setTool('point');
+
+// ---------- Labels (scan-labels.json via /api/scan-labels) ----------
+// A label is a named point in scanner mm, so it lines up across every series of the same case.
+const caseLabels = () => labels.filter(l => l.case === state.case);
+const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+const labelColor = l => l.by === 'ref' ? '#5cc0dd' : '#f39bd0';
+// On the static site the reference labels are a published file and your own labels stay in this browser.
+const MY_LABELS = 'viewer-my-labels';
+const myLabels = () => { try { return JSON.parse(localStorage.getItem(MY_LABELS) || '[]'); } catch { return []; } };
+async function loadLabels() {
+  if (window.STATIC_SITE) {
+    try { labels = (await (await fetch('scan-labels.json')).json()).filter(l => l.by === 'ref'); } catch { labels = []; }
+    labels = labels.concat(myLabels());
+  } else try { const r = await (await fetch('/api/scan-labels')).json(); labels = r.labels || []; isHost = !!r.host; } catch {}
+  renderLabels();
+}
+async function postLabels(body) {
+  if (window.STATIC_SITE) {
+    let mine = myLabels();
+    if (body.action === 'add') {
+      const label = { id: 'my-' + Math.random().toString(36).slice(2, 10), case: body.case, text: body.text.slice(0, 80), mm: body.mm.map(v => Math.round(v * 10) / 10), by: 'mine', added: new Date().toISOString().slice(0, 10) };
+      mine.push(label); localStorage.setItem(MY_LABELS, JSON.stringify(mine)); return { ok: true, label };
+    }
+    if (body.action === 'delete') {
+      if (!mine.some(l => l.id === body.id)) throw new Error('Reference labels can’t be removed here.');
+      localStorage.setItem(MY_LABELS, JSON.stringify(mine.filter(l => l.id !== body.id))); return { ok: true };
+    }
+  }
+  const r = await fetch('/api/scan-labels', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.ok) throw new Error(j.error || 'Could not save');
+  return j;
+}
+function renderLabels() {
+  const list = caseLabels().sort((a, b) => a.text.localeCompare(b.text));
+  $('labelList').innerHTML = list.length ? list.map(l => `<div class="lab">
+      <span class="dot" style="background:${labelColor(l)}"></span>
+      <button class="go" data-id="${l.id}" title="Go to this label">${quiz ? (quiz.done.has(l.id) ? esc(l.text) : '<span style="color:var(--muted)">hidden while quizzing</span>') : esc(l.text)}</button>
+      <small>${l.by === 'ref' ? 'ref' : 'yours'}</small>
+      ${l.by !== 'ref' || isHost ? `<button class="del" data-id="${l.id}" title="Delete" aria-label="Delete ${esc(l.text)}">×</button>` : ''}
+    </div>`).join('')
+    : '<div class="hint" style="margin:2px 0 0">No labels on this case yet. Click a structure, type its name above and press Add.</div>';
+  renderQuiz();
+  queueOverlay();
+}
+function goTo(l) {
+  try {
+    const f = nvA.mm2frac(l.mm);
+    nvA.scene.crosshairPos = f; nvA.drawScene(); report(nvA); follow(nvA, nvB);
+  } catch {}
+}
+$('labelForm').onsubmit = async e => {
+  e.preventDefault();
+  const text = $('labelText').value.trim(); if (!text || !nvA.volumes.length) return;
+  const mm = Array.from(nvA.frac2mm(nvA.scene.crosshairPos)).slice(0, 3);
+  $('labelAdd').disabled = true;
+  try { const { label } = await postLabels({ action: 'add', case: state.case, text, mm }); labels.push(label); $('labelText').value = ''; renderLabels(); report(nvA); }
+  catch (err) { alert(err.message); }
+  $('labelAdd').disabled = false;
+};
+$('labelList').onclick = async e => {
+  const go = e.target.closest('button.go'), del = e.target.closest('button.del');
+  if (go) { const l = labels.find(x => x.id === go.dataset.id); if (l && (!quiz || quiz.done.has(l.id))) goTo(l); }
+  if (del) {
+    const l = labels.find(x => x.id === del.dataset.id); if (!l || !confirm(`Delete the label "${l.text}"?`)) return;
+    try { await postLabels({ action: 'delete', id: l.id }); labels = labels.filter(x => x.id !== l.id); renderLabels(); report(nvA); }
+    catch (err) { alert(err.message); }
+  }
+};
+$('showLabels').onchange = () => { queueOverlay(); report(nvA); };
+
+// Quiz: name a label, she clicks where she thinks it is, then checks how far off she was.
+function renderQuiz() {
+  const list = caseLabels();
+  if (!quiz) {
+    $('quizArea').innerHTML = list.length >= 1 ? `<div class="row2"><button id="quizStart">Quiz me: find the labels</button></div>` : '';
+    if ($('quizStart')) $('quizStart').onclick = () => { quiz = { order: shuffle(list.map(l => l.id)), i: 0, done: new Set(), result: null, score: 0 }; renderLabels(); };
+    return;
+  }
+  const l = labels.find(x => x.id === quiz.order[quiz.i]);
+  if (!l) {
+    $('quizArea').innerHTML = `<div class="q">Done: ${quiz.score} of ${quiz.order.length} found within 10 mm.</div>
+      <div class="row2"><button id="quizAgain">Again</button><button class="ghost" id="quizStop">Stop</button></div>`;
+    $('quizAgain').onclick = () => { quiz = null; renderLabels(); $('quizStart')?.click(); };
+    $('quizStop').onclick = () => { quiz = null; renderLabels(); };
+    return;
+  }
+  const r = quiz.result;
+  $('quizArea').innerHTML = `<div class="q">${quiz.i + 1} of ${quiz.order.length}: find <b>${esc(l.text)}</b></div>
+    <div class="hint" style="margin:0">Click where you think it is (scroll through slices if needed), then Check.</div>
+    ${r ? `<div class="res ${r.cls}">${r.text}</div>` : ''}
+    <div class="row2">${r ? '<button id="quizNext">Next</button>' : '<button id="quizCheck">Check</button><button class="ghost" id="quizShow">Show me</button>'}
+      <button class="ghost" id="quizStop">Stop</button></div>`;
+  const reveal = () => { quiz.done.add(l.id); goTo(l); };
+  if ($('quizCheck')) $('quizCheck').onclick = () => {
+    const d = dist(Array.from(nvA.frac2mm(nvA.scene.crosshairPos)), l.mm);
+    if (d <= 10) quiz.score++;
+    quiz.result = d <= 10 ? { cls: 'good', text: `Got it: ${d.toFixed(0)} mm away.` }
+      : d <= 20 ? { cls: 'near', text: `Close: ${d.toFixed(0)} mm away. The label is now shown.` }
+      : { cls: 'far', text: `Not quite: ${d.toFixed(0)} mm away. The label is now shown.` };
+    reveal(); renderLabels();
+  };
+  if ($('quizShow')) $('quizShow').onclick = () => { quiz.result = { cls: 'far', text: 'Here it is.' }; reveal(); renderLabels(); };
+  if ($('quizNext')) $('quizNext').onclick = () => { quiz.i++; quiz.result = null; renderLabels(); };
+  $('quizStop').onclick = () => { quiz = null; renderLabels(); };
+}
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+// Overlay: a dot and name on each 2D view whose slice passes near the label.
+function queueOverlay() { if (!overlayQueued) { overlayQueued = true; requestAnimationFrame(() => { overlayQueued = false; drawOverlay(nvA, $('ovA')); if (state.compare) drawOverlay(nvB, $('ovB')); }); } }
+// Where a point (scanner mm) falls on a 2D tile, in canvas pixels; null if that tile's slice is more than tol mm away.
+function project(t, mm, tol) {
+  if (t.axCorSag > 2 || !t.AxyzMxy || t.AxyzMxy.length < 4) return null;
+  const v = t.AxyzMxy;
+  let [x, y, z] = mm;
+  if (t.axCorSag === 1) [x, y, z] = [mm[0], mm[2], mm[1]];
+  if (t.axCorSag === 2) [x, y, z] = [mm[1], mm[2], mm[0]];
+  const expectedZ = v[2] + v[4] * (y - v[1]) - v[3] * (x - v[0]);
+  if (Math.abs(z - expectedZ) > tol) return null;
+  const fx = (x - t.leftTopMM[0]) / t.fovMM[0], fy = (y - t.leftTopMM[1]) / t.fovMM[1];
+  if (fx < 0 || fx > 1 || fy < 0 || fy > 1) return null;
+  const r = t.leftTopWidthHeight.slice(); let mirror = false;
+  if (r[2] < 0) { mirror = true; r[0] += r[2]; r[2] = -r[2]; }
+  return [r[0] + (mirror ? 1 - fx : fx) * r[2], r[1] + (1 - fy) * r[3]];
+}
+function outlinedText(ctx, text, x, y, color, dpr) {
+  ctx.lineWidth = 3 * dpr; ctx.strokeStyle = 'rgba(0,0,0,.85)'; ctx.lineJoin = 'round';
+  ctx.strokeText(text, x, y); ctx.fillStyle = color; ctx.fillText(text, x, y);
+}
+function drawOverlay(nv, ov) {
+  const gl = nv.canvas; if (!gl) return;
+  if (ov.width !== gl.width || ov.height !== gl.height) { ov.width = gl.width; ov.height = gl.height; }
+  const ctx = ov.getContext('2d'); ctx.clearRect(0, 0, ov.width, ov.height);
+  if (!nv.volumes.length) return;
+  const dpr = nv.uiData?.dpr || window.devicePixelRatio || 1;
+  const tiles = nv.screenSlices || [];
+  ctx.font = `700 ${13 * dpr}px "Atkinson Hyperlegible", system-ui, sans-serif`; ctx.textBaseline = 'middle';
+  // Ruler lengths (NiiVue draws the line; this writes its length beside it).
+  for (const m of nv.document?.completedMeasurements || []) {
+    const mid = [0, 1, 2].map(i => (m.startMM[i] + m.endMM[i]) / 2);
+    for (const t of tiles) {
+      if (t.axCorSag !== m.sliceType) continue;
+      const p = project(t, mid, 1); if (!p) continue;
+      const d = m.distance, txt = `${d.toFixed(d < 10 ? 1 : 0)} mm`;
+      ctx.textAlign = 'center'; outlinedText(ctx, txt, p[0], p[1] - 12 * dpr, '#ffd86b', dpr); ctx.textAlign = 'start';
+    }
+  }
+  // Angles: the angle between the two arms, written at the vertex.
+  for (const a of nv.document?.completedAngles || []) {
+    const vtx = a.firstLineMM.end, p1 = a.firstLineMM.start, p2 = a.secondLineMM.end;
+    const u = [0, 1, 2].map(i => p1[i] - vtx[i]), w = [0, 1, 2].map(i => p2[i] - vtx[i]);
+    const cos = (u[0] * w[0] + u[1] * w[1] + u[2] * w[2]) / (Math.hypot(...u) * Math.hypot(...w) || 1);
+    const deg = Math.acos(Math.max(-1, Math.min(1, cos))) * 180 / Math.PI;
+    for (const t of tiles) {
+      if (t.axCorSag !== a.sliceType) continue;
+      const p = project(t, Array.from(vtx), 1); if (!p) continue;
+      ctx.textAlign = 'center'; outlinedText(ctx, `${deg.toFixed(0)}°`, p[0], p[1] + 16 * dpr, '#ffd86b', dpr); ctx.textAlign = 'start';
+    }
+  }
+  // Labels: a dot and name on each 2D view whose slice passes within about half a slice (at least 3 mm).
+  if (!$('showLabels').checked) return;
+  const shown = caseLabels().filter(l => !quiz || quiz.done.has(l.id));
+  const tol = Math.max(3, Math.max(...Array.from(nv.volumes[0].hdr.pixDims).slice(1, 4)) * 0.6);
+  for (const t of tiles) for (const l of shown) {
+    const p = project(t, l.mm, tol); if (!p) continue;
+    const col = labelColor(l);
+    ctx.beginPath(); ctx.arc(p[0], p[1], 4.5 * dpr, 0, 2 * Math.PI);
+    ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 1.5 * dpr; ctx.strokeStyle = '#000'; ctx.stroke();
+    outlinedText(ctx, l.text, p[0] + 8 * dpr, p[1], col, dpr);
+  }
+}
+window.addEventListener('resize', queueOverlay);
+
+init().catch(e => { $('status').textContent = 'Could not load: ' + e.message; console.error(e); });
+</script>
+</body>
+</html>

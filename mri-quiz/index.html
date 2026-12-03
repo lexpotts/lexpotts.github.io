@@ -9,6 +9,10 @@
 <style>
 .qimg{display:block;width:100%;max-height:62vh;object-fit:contain;background:#000;border-radius:10px;margin:10px 0;cursor:zoom-in}
 .qimg.zoom{max-height:none;cursor:zoom-out}
+.imgmsg{border:1px dashed var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;font-size:.9rem;color:var(--muted)}
+.imgmsg.bad{border-color:var(--bad);background:var(--bad-soft);color:var(--ink)}
+.imgmsg code{font:500 .82rem var(--font-mono)}
+.imgmsg button{margin-top:8px}
 /* Layout: one centered column (max 720px), a slim sticky header, cards only for the question and the feedback. */
 :root{
   --bg:#f3f6f8; --surface:#ffffff; --ink:#14212b; --muted:#5b6b78; --line:#d6e0e7;
@@ -37,6 +41,8 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:14px 1
   display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0;line-height:1.2}
 h1{font-size:1.25rem;letter-spacing:-.01em}
+h1 .home{color:var(--muted);text-decoration:none;margin-right:10px;font-weight:500}
+h1 .home:hover{color:var(--accent)}
 h1 small{font:500 .75rem var(--font-mono);color:var(--muted);margin-left:8px;letter-spacing:.04em}
 .sync{flex-basis:100%;font:500 .8rem var(--font-mono);color:var(--warn);letter-spacing:.02em}
 .sync.ok{color:var(--good)}
@@ -140,7 +146,7 @@ section{display:flex;flex-direction:column;gap:12px}
 <body>
 <div class="wrap">
   <header>
-    <h1><span id="app-title">MIRS Study Aid</span><small id="bank-count"></small></h1>
+    <h1><a class="home" id="home-link" href="/" title="All study tools" aria-label="All study tools">&larr;</a><span id="app-title">MIRS Study Aid</span><small id="bank-count"></small></h1>
     <label class="who" for="who">Quizzing <input id="who" autocomplete="off"></label>
     <p class="sync" id="sync" role="status" hidden></p>
   </header>
@@ -227,6 +233,11 @@ section{display:flex;flex-direction:column;gap:12px}
       </div>
       <p class="note" id="progress-msg" role="status" hidden></p>
     </div>
+    <div class="card" id="slides-card">
+      <h2>Study slides</h2>
+      <p class="note">Course slides with tap-to-explain pins on the images and definitions for underlined words.</p>
+      <div class="actions"><span></span><a class="btn" href="/slides" style="text-decoration:none">Open study slides</a></div>
+    </div>
   </section>
 
   <!-- QUESTION SCREEN -->
@@ -236,6 +247,7 @@ section{display:flex;flex-direction:column;gap:12px}
       <div class="meta"><span class="label" id="q-topic"></span><span class="num" id="q-count"></span></div>
       <div class="stem" id="q-stem"></div>
       <img id="q-img" class="qimg" alt="Scan for this question" hidden>
+      <div id="q-img-msg" class="imgmsg" role="status" hidden></div>
       <div class="hint" id="q-hint"></div>
       <div class="opts" id="q-opts" role="group"></div>
       <input id="fill" hidden autocomplete="off" placeholder="Type the value and the unit">
@@ -650,7 +662,7 @@ function renderQ(){
   const qi = $('#q-img'); qi.classList.remove('zoom');
   // Hide until the new scan has loaded, so the previous question's image never shows with these options.
   qi.hidden = true; qi.removeAttribute('src');
-  if (q.image){ qi.onload = () => { qi.hidden = false }; qi.src = 'img/'+q.image }
+  showImage(q);
   $('#feedback').hidden = true; $('#submit').hidden=false; $('#submit').disabled = true;
   const opts = $('#q-opts'); opts.innerHTML='';
   const fill = $('#fill');
@@ -1057,6 +1069,43 @@ $('#import-file').onchange = async e => {
   } catch { msg.textContent = 'That file could not be read as quiz progress.' }
 };
 
+// ---------- question images: show a placeholder while loading and a clue if the file never arrives ----------
+// A missing scan used to leave the question silently picture-less. Now the box says which file, whether the
+// server answered (404 = the file isn't on the site) or couldn't be reached (offline), and offers a retry.
+let imgToken = 0;
+const escHtml = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function showImage(q, bust) {
+  const qi = $('#q-img'), msg = $('#q-img-msg'), token = ++imgToken;
+  qi.hidden = true;
+  msg.hidden = true; msg.className = 'imgmsg'; msg.innerHTML = '';
+  qi.onload = qi.onerror = null;
+  if (!q.image) return;
+  const src = 'img/' + q.image;
+  const slow = setTimeout(() => { if (token === imgToken && qi.hidden) { msg.hidden = false; msg.textContent = 'Loading the image for this question…'; } }, 1200);
+  qi.onload = () => { if (token !== imgToken) return; clearTimeout(slow); qi.hidden = false; msg.hidden = true; };
+  qi.onerror = async () => {
+    if (token !== imgToken) return; clearTimeout(slow);
+    let why;
+    if (!navigator.onLine) why = 'This device looks offline. Reconnect, then retry.';
+    else {
+      try {
+        const r = await fetch(src, { method: 'HEAD', cache: 'no-store' });
+        why = r.status === 404 ? 'The file isn’t on the site (404). It was probably left out when the site was uploaded.'
+          : r.ok ? 'The site sent the file but the browser couldn’t show it (the file may be damaged or only partly uploaded).'
+          : `The site answered with an error (HTTP ${r.status}).`;
+      } catch { why = 'The site couldn’t be reached just now (network problem or the site is down).'; }
+    }
+    if (token !== imgToken) return;
+    console.warn('Question image failed:', q.id, src, why);
+    msg.className = 'imgmsg bad'; msg.hidden = false;
+    msg.innerHTML = `<b>The image for this question didn’t load.</b> ${escHtml(why)}<br>
+      Question <code>${escHtml(q.id)}</code>, file <code>${escHtml(src)}</code>. You can skip it or answer from the text.
+      <br><button class="btn ghost small" type="button">Try again</button>`;
+    msg.querySelector('button').onclick = () => showImage(q, true);
+  };
+  qi.src = bust ? src + '?retry=' + Date.now() : src;
+}
+
 // ---------- static mode: saved history unlocked by name ----------
 // The site may carry one encrypted history (history-pack.json, tools/export-history.js). The name typed in
 // the "Quizzing" box is the passphrase: the page doesn't know the right one, it just tries each name entered
@@ -1100,6 +1149,9 @@ function checkHistory(){ const name = who(); return unlocking = unlocking.then((
   if (STATIC) {
     lsLoad();
     if (CONFIG.title) { document.title = CONFIG.title; $('#app-title').textContent = CONFIG.title }
+    // The static site has no study slides; the arrow goes to the static tools page.
+    $('#slides-card').hidden = true;
+    $('#home-link').href = 'tools.html';
     $('#flag').textContent = 'Make a note about this question';
     $('#flag-send').textContent = 'Save note';
     // About panel: open on a first visit; remember once it's been collapsed (and if it's reopened).

@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>window.STATIC_SITE = true;</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab values & units</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#f2f6f7; --surface:#ffffff; --ink:#132126; --muted:#5a6b72; --line:#d5e1e5;
+  --accent:#0f6f8c; --accent-ink:#ffffff; --accent-soft:#e1f0f5;
+  --good:#1f7a4d; --good-soft:#e2f4ea; --mid:#a86a00; --mid-soft:#fbf0d9; --bad:#b3261e; --bad-soft:#fbe4e2;
+  --font-display:"Space Grotesk",system-ui,sans-serif;
+  --font-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --r:14px}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0c1519; --surface:#142127; --ink:#e4eef2; --muted:#93a8b1; --line:#24363e;
+  --accent:#5cc0dd; --accent-ink:#06222b; --accent-soft:#163543;
+  --good:#5fd39a; --good-soft:#123326; --mid:#e7b84b; --mid-soft:#33290f; --bad:#ff8a80; --bad-soft:#3a1a18; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 var(--font-body)}
+a{color:var(--accent)}
+button,input,select{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:1000px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bar h1{font:700 1.15rem var(--font-display);margin:0;margin-right:auto}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  padding:7px 14px;cursor:pointer;text-decoration:none;color:var(--ink);font-size:.92rem}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.on{background:var(--accent-soft);border-color:var(--accent);font-weight:700}
+.btn.small{padding:4px 10px;font-size:.85rem}
+.tabs{max-width:1000px;margin:0 auto;padding:12px 16px 0;display:flex;gap:8px;flex-wrap:wrap}
+.wrap{max-width:1000px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+h2{font:700 1.3rem/1.2 var(--font-display);margin:0 0 6px}
+h3{font:700 .75rem var(--font-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 0 6px}
+p{margin:0 0 8px}
+.lede{color:var(--muted);margin:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.src{font:500 .75rem var(--font-mono);color:var(--muted)}
+.note{font-size:.88rem;color:var(--muted);margin-top:6px}
+.meter{font:500 .85rem var(--font-mono);color:var(--muted)}
+.check{display:inline-flex;gap:6px;align-items:center;font-size:.9rem;cursor:pointer}
+.check input{accent-color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font:700 .72rem var(--font-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+td.v{font:500 .9rem var(--font-mono);white-space:nowrap}
+td.u{font:700 .9rem var(--font-mono);color:var(--accent);white-space:nowrap}
+.hideable.hid{color:transparent!important;background:var(--bg);border-radius:6px;cursor:pointer;user-select:none}
+.weak{display:inline-block;font:500 .7rem var(--font-mono);color:var(--bad);margin-left:4px}
+.tbl{overflow-x:auto}
+/* drill */
+.ask{font:700 1.3rem/1.3 var(--font-display);margin:4px 0 12px}
+.numin{font:500 1.1rem var(--font-mono);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%;max-width:280px}
+.units{display:flex;flex-wrap:wrap;gap:6px}
+.unit{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;font:500 .88rem var(--font-mono)}
+.unit:hover{border-color:var(--accent)}
+.unit.sel{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.unit.right{background:var(--good-soft);border-color:var(--good);color:var(--ink)}
+.unit.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--ink)}
+.result{border-radius:10px;padding:10px 14px;margin-top:12px}
+.result.good{background:var(--good-soft)} .result.bad{background:var(--bad-soft)} .result.mid{background:var(--mid-soft)}
+.result .big{font:700 1.05rem var(--font-display)}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opts button{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer}
+.opts button:hover{border-color:var(--accent)}
+.opts button.right{background:var(--good-soft);border-color:var(--good)}
+.opts button.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.ansline{font:700 1.05rem var(--font-mono)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <h1>Lab values &amp; units</h1>
+  <a class="btn" href="tools.html">Home</a>
+  <a class="btn" href="index.html">Quiz</a>
+</div></header>
+<nav class="tabs" id="tabs">
+  <button class="btn" data-tab="drill">Number + unit drill</button>
+  <button class="btn" data-tab="units">Unit sprint</button>
+  <button class="btn" data-tab="dose">Safe notation &amp; doses</button>
+  <button class="btn" data-tab="table">Reference table</button>
+</nav>
+
+<div class="wrap" id="tab-drill" hidden>
+  <div class="card">
+    <h2>Number + unit drill</h2>
+    <p class="lede">Type the number(s), then tap the unit. Both are graded separately: knowing the number but not the unit is the classic way to lose these points. Misses come back sooner.</p>
+    <h3>Sets</h3><div class="row" id="drillSets"></div>
+    <div class="row" style="margin-top:8px"><span class="meter" id="drillScore"></span></div>
+  </div>
+  <div class="card" id="drillCard"></div>
+</div>
+
+<div class="wrap" id="tab-units" hidden>
+  <div class="card">
+    <h2>Unit sprint</h2>
+    <p class="lede">The value is given; pick its unit from look-alikes (mg/dL or mg/mL? mL/min or mL/min/1.73 m²? per mcL or per mL?). Fast reps.</p>
+    <div class="row" style="margin-top:8px"><span class="meter" id="unitScore"></span></div>
+  </div>
+  <div class="card" id="unitCard"></div>
+</div>
+
+<div class="wrap" id="tab-dose" hidden>
+  <div class="card">
+    <h2>Safe notation &amp; dose working</h2>
+    <p class="lede">Exam fill-in-the-blanks want safe dose notation typed exactly: number and unit. Leading zero, no trailing zero, words not error-prone abbreviations, mL not cc. Plus metric conversions and weight-based doses.</p>
+    <div class="row" style="margin-top:8px"><span class="meter" id="doseScore"></span></div>
+  </div>
+  <div class="card" id="doseCard"></div>
+</div>
+
+<div class="wrap" id="tab-table" hidden>
+  <div class="card">
+    <h2>Reference table</h2>
+    <p class="lede">Every value in the drills, with the slide it comes from. Hide a column and tap a cell to peek. <span class="weak">●</span> marks ones you've missed more than you've got right.</p>
+    <div class="row" style="margin-top:10px">
+      <label class="check"><input type="checkbox" id="hideV"> Hide numbers</label>
+      <label class="check"><input type="checkbox" id="hideU"> Hide units</label>
+    </div>
+  </div>
+  <div id="tables" class="wrap" style="padding:0"></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.random() * a.length | 0];
+
+const CH6 = 'Patient Care · Ch 6 Vital Signs, Labs, Oxygen', CH12 = 'Patient Care · Ch 12 Pharmacology', CH13 = 'Patient Care · Ch 13–14 Venipuncture';
+// ---------------------------------------------------------------------------------------------
+// Values. nums: the numbers she must type (any order); unit: the right unit chip ('' = no unit);
+// pre: comparator shown in the prompt ("below", "at or above"); v: how the value reads in the table.
+// ---------------------------------------------------------------------------------------------
+const SETS = [
+ { id: 'labs', name: 'Renal, blood counts, clotting', items: [
+  { t: 'Creatinine (serum)', nums: [0.6, 1.2], unit: 'mg/dL', src: [CH6, 'slides 67, 73'], why: 'A concentration. Slightly higher in men and muscular people; feeds the eGFR.' },
+  { t: 'BUN (blood urea nitrogen)', nums: [7, 20], unit: 'mg/dL', src: [CH6, 'slides 67, 73'], why: 'Also rises with dehydration.' },
+  { t: 'eGFR, normal', pre: 'at or above', nums: [90], unit: 'mL/min/1.73 m²', src: [CH6, 'slides 67, 73'], why: 'A rate per body surface area, not a concentration. 60 to 89 is mildly reduced.' },
+  { t: 'eGFR, mildly reduced', nums: [60, 89], unit: 'mL/min/1.73 m²', src: [CH6, 'slides 67, 73'] },
+  { t: 'eGFR threshold for IV iodinated contrast concern', pre: 'below', nums: [30], unit: 'mL/min/1.73 m²', src: [CH6, 'slide 68'], why: 'At 30 or above (stable), little evidence contrast causes kidney injury; below 30 the radiologist decides.' },
+  { t: 'Creatinine clearance is reported in…', nums: [], unit: 'mL/min', src: [CH6, 'slide 67'], why: 'Clearance is a rate in mL/min; eGFR adds "per 1.73 m²"; serum creatinine is mg/dL.', unitOnly: true },
+  { t: 'Red blood cells, women', nums: [4.1, 5.1], unit: 'million/mcL', src: [CH6, 'slide 73'] },
+  { t: 'Red blood cells, men', nums: [4.5, 5.9], unit: 'million/mcL', src: [CH6, 'slide 73'] },
+  { t: 'Hemoglobin, women', nums: [12, 15.5], unit: 'g/dL', src: [CH6, 'slide 73'] },
+  { t: 'Hemoglobin, men', nums: [13.5, 17.5], unit: 'g/dL', src: [CH6, 'slide 73'] },
+  { t: 'White blood cells', nums: [4500, 11000], unit: '/mcL', src: [CH6, 'slide 73'], why: 'Per microliter (mcL or µL), not per mL: per mL is off by a factor of 1,000.' },
+  { t: 'Platelets', nums: [150000, 450000], unit: '/mcL', src: [CH6, 'slides 70, 73'], why: 'Below 150,000 is thrombocytopenia.' },
+  { t: 'Platelets: most departments won\'t do invasive work', pre: 'below', nums: [50000], unit: '/mcL', src: [CH6, 'slides 70, 73'] },
+  { t: 'PT (prothrombin time)', nums: [11, 13.5], unit: 's', src: [CH6, 'slides 70, 73'], why: 'Seconds. PT is the lower number; follows warfarin and liver disease.' },
+  { t: 'aPTT (activated partial thromboplastin time)', nums: [25, 35], unit: 's', src: [CH6, 'slides 70, 73'], why: 'Seconds, and it follows heparin. "PTT has the extra T, extra time."' },
+  { t: 'INR, normal', nums: [0.8, 1.2], unit: '', src: [CH6, 'slides 71, 73'], why: 'A ratio, so no unit.' },
+  { t: 'INR, patient on warfarin', nums: [2.0, 3.0], unit: '', src: [CH6, 'slides 71, 73'], why: 'High by design: the treatment working.' },
+  { t: 'INR many departments want before an invasive procedure', pre: 'below', nums: [1.5], unit: '', src: [CH6, 'slides 71, 73'] },
+  { t: 'D-dimer cutoff', pre: 'under', nums: [500], unit: 'ng/mL FEU', src: [CH6, 'slides 71, 73'], why: 'Fibrinogen equivalent units; age-adjusted above 50. A rule-out test.' },
+  { t: 'Quantitative hCG, not pregnant', pre: 'under', nums: [5], unit: 'mIU/mL', src: [CH6, 'slides 72, 73'], why: 'Milli-international units per milliliter.' },
+ ]},
+ { id: 'vitals', name: 'Adult vital signs', items: [
+  { t: 'Oral temperature (°F)', nums: [97.0, 99.0], unit: '°F', src: [CH6, 'slide 6'] },
+  { t: 'Oral temperature (°C)', nums: [36.1, 37.2], unit: '°C', src: [CH6, 'slide 6'] },
+  { t: 'Fever (°F)', pre: 'at or above', nums: [100.4], unit: '°F', src: [CH6, 'slides 6, 21'] },
+  { t: 'Fever (°C)', pre: 'at or above', nums: [38.0], unit: '°C', src: [CH6, 'slides 6, 21'] },
+  { t: 'Low temperature to act on (°F)', pre: 'below', nums: [95.0], unit: '°F', src: [CH6, 'slides 6, 21'] },
+  { t: 'Pulse, resting adult', nums: [60, 100], unit: 'beats/min', src: [CH6, 'slide 6'], why: 'Above 100 tachycardia, below 60 bradycardia.' },
+  { t: 'Respirations, resting adult', nums: [12, 20], unit: 'breaths/min', src: [CH6, 'slides 6, 32'], why: 'Act below 10 or above 24, or on any visible effort.' },
+  { t: 'SpO₂ on room air', nums: [95, 100], unit: '%', src: [CH6, 'slides 6, 38'] },
+  { t: 'SpO₂: act on it', pre: 'below', nums: [92], unit: '%', src: [CH6, 'slides 6, 38'] },
+  { t: 'SpO₂: stop, get help, don\'t continue the exam', pre: 'below', nums: [90], unit: '%', src: [CH6, 'slide 38'] },
+  { t: 'SpO₂ target, patient on O₂ (no CO₂ retention risk)', nums: [94, 98], unit: '%', src: [CH6, 'slide 38'] },
+  { t: 'SpO₂ target, COPD (CO₂ retention risk)', nums: [88, 92], unit: '%', src: [CH6, 'slide 38'] },
+  { t: 'Normal BP (systolic / diastolic)', pre: 'less than', nums: [120, 80], unit: 'mm Hg', src: [CH6, 'slides 6, 43'] },
+  { t: 'Hypertensive crisis', pre: 'above', nums: [180, 120], unit: 'mm Hg', src: [CH6, 'slides 6, 43'] },
+  { t: 'Hypotension (systolic)', pre: 'below', nums: [90], unit: 'mm Hg', src: [CH6, 'slides 6, 43'] },
+  { t: 'Elevated BP (systolic)', nums: [120, 129], unit: 'mm Hg', src: [CH6, 'slide 43'] },
+  { t: 'Hypertension stage 1 (systolic)', nums: [130, 139], unit: 'mm Hg', src: [CH6, 'slide 43'] },
+  { t: 'Pulse pressure, typical adult', nums: [30, 50], unit: 'mm Hg', src: [CH6, 'slide 42'], why: 'Systolic minus diastolic. A narrowing pulse pressure is an early warning.' },
+  { t: 'BP cuff deflation rate', nums: [2, 3], unit: 'mm Hg/s', src: [CH6, 'slides 48, 52'], why: 'Faster than 3 mm Hg per second reads the systolic low and the diastolic high.' },
+ ]},
+ { id: 'abg', name: 'Blood gas & oxygen', items: [
+  { t: 'Arterial pH', nums: [7.35, 7.45], unit: '', src: [CH6, 'slide 54'], why: 'pH has no unit.' },
+  { t: 'PaO₂', nums: [80, 100], unit: 'mm Hg', src: [CH6, 'slide 54'] },
+  { t: 'PaCO₂', nums: [35, 45], unit: 'mm Hg', src: [CH6, 'slide 54'], why: 'How well the patient is ventilating.' },
+  { t: 'HCO₃ (bicarbonate)', nums: [22, 26], unit: 'mEq/L', src: [CH6, 'slide 54'] },
+  { t: 'SaO₂ (from the blood sample)', nums: [95, 100], unit: '%', src: [CH6, 'slide 54'] },
+  { t: 'Hypoxemia: PaO₂', pre: 'below', nums: [60], unit: 'mm Hg', src: [CH6, 'slide 54'] },
+  { t: 'Room air oxygen', nums: [21], unit: '%', src: [CH6, 'slide 58'] },
+  { t: 'Nasal cannula flow', nums: [1, 6], unit: 'L/min', src: [CH6, 'slide 58'], why: 'About 24 to 44% oxygen.' },
+  { t: 'Simple face mask flow', nums: [5, 10], unit: 'L/min', src: [CH6, 'slide 58'], why: 'Never below 5 L/min or exhaled CO₂ builds up in the mask.' },
+  { t: 'Partial rebreather flow', nums: [6, 10], unit: 'L/min', src: [CH6, 'slide 58'] },
+  { t: 'Non-rebreather flow', nums: [10, 15], unit: 'L/min', src: [CH6, 'slide 58'], why: '60 to 90% oxygen; fill the bag first.' },
+  { t: 'High-flow nasal cannula flow', pre: 'up to', nums: [60], unit: 'L/min', src: [CH6, 'slide 58'] },
+  { t: 'Venturi mask oxygen (fixed)', nums: [24, 60], unit: '%', src: [CH6, 'slide 58'] },
+ ]},
+ { id: 'ecg', name: 'ECG timing', items: [
+  { t: 'PR interval', nums: [0.12, 0.20], unit: 's', src: [CH6, 'slide 78'] },
+  { t: 'QRS complex, normal', pre: 'under', nums: [0.12], unit: 's', src: [CH6, 'slide 78'] },
+  { t: 'One small ECG box', nums: [0.04], unit: 's', src: [CH6, 'slide 79'] },
+  { t: 'One large ECG box', nums: [0.20], unit: 's', src: [CH6, 'slide 79'] },
+  { t: 'ECG paper speed', nums: [25], unit: 'mm/s', src: [CH6, 'slide 79'] },
+  { t: 'SA node rate', nums: [60, 100], unit: 'beats/min', src: [CH6, 'slide 77'] },
+  { t: 'AV junction escape rate', nums: [40, 60], unit: 'beats/min', src: [CH6, 'slide 77'] },
+  { t: 'Ventricular escape rate', nums: [20, 40], unit: 'beats/min', src: [CH6, 'slide 77'] },
+ ]},
+ { id: 'contrast', name: 'Contrast, IVs & drugs', items: [
+  { t: 'Plasma osmolality (about)', nums: [290], unit: 'mOsm/kg', src: [CH12, 'p. 35'] },
+  { t: 'Metformin hold (eGFR < 30 or AKI)', nums: [48], unit: 'hours', src: [CH12, 'p. 46'] },
+  { t: 'Breastfeeding after contrast, if she prefers to pump and discard', nums: [12, 24], unit: 'hours', src: [CH12, 'p. 48'], why: 'She can simply continue; pumping and discarding is optional.' },
+  { t: 'Nearly all life-threatening contrast reactions happen within', nums: [20], unit: 'minutes', src: [CH12, 'p. 62'] },
+  { t: 'Adult IM epinephrine dose (ACR)', nums: [0.3], unit: 'mg', src: [CH12, 'p. 58'], why: '0.3 mL of the 1 mg/mL concentration, into the outer thigh.' },
+  { t: 'Epinephrine concentration for IM use', nums: [1], unit: 'mg/mL', src: [CH12, 'p. 58'], why: 'IV epinephrine is 0.1 mg/mL. Mix-ups kill.' },
+  { t: 'Prednisone premedication example (each dose)', nums: [50], unit: 'mg', src: [CH12, 'p. 47'], why: 'By mouth 13, 7 and 1 hour before.' },
+  { t: 'Power injection at 3 mL/s or faster: preferred catheter', nums: [20], unit: 'G', src: [CH13, 'p. 23'], why: '20 G or larger. Gauge runs opposite to size: 18 G is bigger than 22 G.' },
+  { t: 'A 22 G catheter may tolerate up to', nums: [5], unit: 'mL/s', src: [CH13, 'p. 23'] },
+  { t: 'Hand or wrist site: lower the flow to about', nums: [1, 2], unit: 'mL/s', src: [CH13, 'p. 23'] },
+  { t: 'IV attempts per clinician before handing off', pre: 'no more than', nums: [2], unit: '', src: [CH13, 'p. 30'] },
+ ]},
+];
+const ITEMS = SETS.flatMap(s => s.items.map((it, i) => Object.assign(it, { key: s.id + ':' + i, set: s.id })));
+// Unit chips: all real units plus decoys that look right.
+const UNITS = ['mg/dL', 'mg/mL', 'g/dL', 'g/L', 'mEq/L', 'mmol/L', 'mOsm/kg', 'ng/mL FEU', 'mIU/mL', 'IU/L',
+  'mL/min', 'mL/min/1.73 m²', 'L/min', 'mL/s', 'mL/min/kg',
+  '/mcL', '/mL', 'million/mcL', 'million/mL', 'beats/min', 'breaths/min',
+  's', 'ms', 'minutes', 'hours', 'mm Hg', 'mm Hg/s', 'cm H₂O', 'mm/s', '%', '°F', '°C', 'mg', 'mcg', 'G', 'Fr', ''];
+const FAMILY = [['mg/dL', 'mg/mL', 'g/dL', 'g/L', 'mEq/L', 'mmol/L', 'mOsm/kg', 'ng/mL FEU', 'mIU/mL', 'IU/L', 'mg/mL', 'mg', 'mcg'],
+  ['mL/min', 'mL/min/1.73 m²', 'L/min', 'mL/s', 'mL/min/kg'], ['/mcL', '/mL', 'million/mcL', 'million/mL'],
+  ['beats/min', 'breaths/min', 'mm/s'], ['s', 'ms', 'minutes', 'hours'], ['mm Hg', 'mm Hg/s', 'cm H₂O', '%', ''], ['°F', '°C'], ['G', 'Fr', '']];
+const uname = u => u === '' ? 'no unit' : u;
+const fmt = n => n >= 1000 ? n.toLocaleString('en-US') : String(n);
+// how the value reads, e.g. "0.6–1.2 mg/dL", "< 5 mIU/mL", "120/80"
+function valText(it, withUnit = true) {
+  const shown = it.keep || it.nums.map(fmt);
+  let s = it.nums.length === 0 ? '' : /BP|crisis/.test(it.t) && it.nums.length === 2 && it.pre ? shown.join('/') : shown.join('–');
+  if (it.pre) s = `${it.pre} ${s}`;
+  return withUnit && it.unit ? `${s} ${it.unit}`.trim() : s;
+}
+// slide-faithful decimals
+for (const it of ITEMS) {
+  const keep = { 'Oral temperature (°F)': ['97.0', '99.0'], 'Fever (°C)': ['38.0'], 'Low temperature to act on (°F)': ['95.0'], 'INR, patient on warfarin': ['2.0', '3.0'], 'PR interval': ['0.12', '0.20'], 'One large ECG box': ['0.20'] }[it.t];
+  if (keep) it.keep = keep;
+}
+
+// ---------------------------------------------------------------- stats (per item, both modes)
+const SK = 'labs-stats';
+const stats = JSON.parse(localStorage.getItem(SK) || '{}');   // key -> {n, num, unit}
+const save = () => localStorage.setItem(SK, JSON.stringify(stats));
+const weakness = it => { const s = stats[it.key]; if (!s || !s.n) return 0.5; return 1 - (s.num + s.unit) / (2 * s.n); };
+// weighted pick: unseen and missed items come up more
+function weightedPick(list, avoid) {
+  const w = list.map(it => (it === avoid ? 0 : 0.25 + 2 * weakness(it)));
+  let r = Math.random() * w.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < list.length; i++) if ((r -= w[i]) < 0) return list[i];
+  return list[0];
+}
+
+// ---------------------------------------------------------------- number + unit drill
+const DK = 'labs-drill-sets';
+let dsets = JSON.parse(localStorage.getItem(DK) || 'null') || ['labs', 'vitals', 'abg'];
+let dcur = null, dunit = null, dres = null, dscore = { n: 0, num: 0, unit: 0 };
+function drillPool() { return ITEMS.filter(it => dsets.includes(it.set)); }
+function parseNums(s) { return (s.replace(/(\d),(?=\d{3}\b)/g, '$1').match(/\d*\.?\d+/g) || []).map(Number); }
+function newDrill() {
+  const pool = drillPool();
+  dcur = pool.length ? weightedPick(pool, dcur) : null; dunit = null; dres = null; renderDrill();
+  setTimeout(() => { const i = $('numIn'); if (i) i.focus(); }, 0);
+}
+function renderDrill() {
+  $('drillSets').innerHTML = SETS.map(s => `<label class="check"><input type="checkbox" data-s="${s.id}"${dsets.includes(s.id) ? ' checked' : ''}> ${esc(s.name)} (${s.items.length})</label>`).join('');
+  $('drillScore').textContent = dscore.n ? `This session: numbers ${dscore.num}/${dscore.n} · units ${dscore.unit}/${dscore.n}` : '';
+  if (!dcur) { $('drillCard').innerHTML = '<div class="ask">Pick at least one set.</div>'; return; }
+  const it = dcur, hasNum = it.nums.length > 0;
+  const units = shuffleStable(it);
+  $('drillCard').innerHTML = `<div class="meter">${esc(SETS.find(s => s.id === it.set).name)}</div>
+    <div class="ask">${esc(it.t)}${it.pre ? ` <span style="color:var(--muted)">(${esc(it.pre)} …)</span>` : ''}</div>
+    ${hasNum ? `<input class="numin" id="numIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${it.nums.length > 1 ? 'e.g. 11-13.5' : 'number'}"${dres ? ' disabled' : ''} value="${esc(dres ? dres.typed : '')}">` : '<p class="note">Unit only for this one.</p>'}
+    <h3>Unit</h3><div class="units" id="unitChips">${units.map(u => {
+      let cls = 'unit'; if (dres) { if (u === it.unit) cls += ' right'; else if (u === dunit) cls += ' wrong'; } else if (u === dunit) cls += ' sel';
+      return `<button class="${cls}" data-u="${esc(u)}">${esc(uname(u))}</button>`; }).join('')}</div>
+    <div class="row" style="margin-top:12px">${dres ? '<button class="btn primary" id="drillNext">Next (Enter)</button>' : '<button class="btn primary" id="drillCheck">Check (Enter)</button><button class="btn" id="drillShow">Show me</button>'}</div>
+    ${dres ? `<div class="result ${dres.num && dres.unit ? 'good' : dres.num || dres.unit ? 'mid' : 'bad'}">
+      <div class="big">${hasNum ? (dres.num ? 'Number ✓' : 'Number ✗') + ' · ' : ''}${dres.unit ? 'Unit ✓' : 'Unit ✗'}</div>
+      <div class="ansline">${esc(hasNum ? valText(it) : uname(it.unit))}</div>
+      ${it.why ? `<p class="note" style="color:inherit">${esc(it.why)}</p>` : ''}
+      <p class="src">${esc(it.src[0])}, ${esc(it.src[1])}</p></div>` : ''}`;
+}
+// a stable chip order per item (so chips don't jump between renders), from the full unit list
+const chipCache = {};
+function shuffleStable(it) {
+  if (!chipCache[it.key]) {
+    const fam = FAMILY.find(f => f.includes(it.unit)) || [];
+    const near = shuffle([...new Set(fam)].filter(u => u !== it.unit)).slice(0, 5);
+    const far = shuffle(UNITS.filter(u => u !== it.unit && !near.includes(u))).slice(0, 4);
+    chipCache[it.key] = shuffle([it.unit, ...near, ...far]);
+  }
+  return chipCache[it.key];
+}
+function checkDrill(showOnly) {
+  if (dres || !dcur) return;
+  const it = dcur, typed = $('numIn') ? $('numIn').value : '';
+  const got = parseNums(typed), want = it.nums;
+  const same = (a, b) => Math.abs(a - b) < 1e-9;
+  const numOK = !want.length || (got.length === want.length && want.every((w, i) => same(w, got[i]) || (want.length === 2 && same(w, got[1 - i]))));
+  const unitOK = dunit === it.unit;
+  if (!showOnly && dunit === null) { $('unitChips').animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], 250); return; }
+  dres = { typed, num: !showOnly && numOK, unit: !showOnly && unitOK };
+  const s = stats[it.key] || (stats[it.key] = { n: 0, num: 0, unit: 0 });
+  s.n++; if (dres.num) s.num++; if (dres.unit) s.unit++; save();
+  dscore.n++; if (dres.num) dscore.num++; if (dres.unit) dscore.unit++;
+  renderDrill();
+}
+$('drillCard').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  if (b.dataset.u != null && !dres) { dunit = b.dataset.u; const t = $('numIn') && $('numIn').value; renderDrill(); if ($('numIn')) { $('numIn').value = t; } return; }
+  if (b.id === 'drillCheck') checkDrill(false);
+  if (b.id === 'drillShow') checkDrill(true);
+  if (b.id === 'drillNext') newDrill();
+});
+$('drillSets').addEventListener('change', ev => {
+  const i = ev.target; if (!i.dataset.s) return;
+  dsets = i.checked ? [...new Set([...dsets, i.dataset.s])] : dsets.filter(x => x !== i.dataset.s);
+  localStorage.setItem(DK, JSON.stringify(dsets)); newDrill();
+});
+document.addEventListener('keydown', ev => {
+  if (ev.key !== 'Enter') return;
+  const tab = location.hash.slice(1) || 'drill';
+  if (tab === 'drill') { ev.preventDefault(); dres ? newDrill() : checkDrill(false); }
+  if (tab === 'dose' && dq) { ev.preventDefault(); dq.done ? newDose() : checkDose(); }
+});
+
+// ---------------------------------------------------------------- unit sprint
+let uq = null, uscore = { n: 0, r: 0 };
+function newUnitQ() {
+  const it = weightedPick(ITEMS.filter(x => x.nums.length || x.unitOnly), uq && uq.it);
+  const fam = FAMILY.find(f => f.includes(it.unit)) || [];
+  let wrong = shuffle([...new Set(fam)].filter(u => u !== it.unit)).slice(0, 3);
+  if (wrong.length < 3) wrong = wrong.concat(shuffle(UNITS.filter(u => u !== it.unit && !wrong.includes(u))).slice(0, 3 - wrong.length));
+  uq = { it, opts: shuffle([it.unit, ...wrong]), chosen: null }; renderUnit();
+}
+function renderUnit() {
+  const { it } = uq;
+  $('unitScore').textContent = uscore.n ? `${uscore.r} / ${uscore.n} this session` : '';
+  $('unitCard').innerHTML = `<div class="meter">${esc(SETS.find(s => s.id === it.set).name)}</div>
+    <div class="ask">${esc(it.t)}: <span style="font-family:var(--font-mono)">${esc(valText(it, false))}</span> ___</div>
+    <div class="opts">${uq.opts.map((u, i) => { let c = ''; if (uq.chosen != null) c = u === it.unit ? 'right' : i === uq.chosen ? 'wrong' : '';
+      return `<button data-o="${i}" class="${c}" style="font-family:var(--font-mono)">${esc(uname(u))}</button>`; }).join('')}</div>
+    ${uq.chosen != null ? `${it.why ? `<p class="note">${esc(it.why)}</p>` : ''}<p class="src">${esc(it.src[0])}, ${esc(it.src[1])}</p><div class="row"><button class="btn primary" id="unitNext">Next</button></div>` : ''}`;
+}
+$('unitCard').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  if (b.id === 'unitNext') return newUnitQ();
+  if (uq.chosen != null || b.dataset.o == null) return;
+  uq.chosen = +b.dataset.o; const ok = uq.opts[uq.chosen] === uq.it.unit;
+  uscore.n++; if (ok) uscore.r++;
+  const s = stats[uq.it.key] || (stats[uq.it.key] = { n: 0, num: 0, unit: 0 });
+  s.n++; s.num++; if (ok) s.unit++; save();   // the number was given, so only the unit counts against her
+  renderUnit();
+  if (ok) setTimeout(() => { if (uq.chosen != null && location.hash === '#units') newUnitQ(); }, 900);
+});
+
+// ---------------------------------------------------------------- safe notation & doses
+// Exact typed answers. check(s) returns [ok, hint].
+const norm = s => s.trim().replace(/\s+/g, ' ');
+const NOTATION = [
+ { q: 'Write five milligrams safely (the order says "5.0 mg").', a: '5 mg', why: 'No trailing zero: "5.0" read as 50 is a tenfold error.' },
+ { q: 'Write half a milligram safely (the order says ".5 mg").', a: '0.5 mg', why: 'Always a leading zero: ".5" read as 5 is a tenfold error.' },
+ { q: 'Write one-quarter milligram safely.', a: '0.25 mg', why: 'Leading zero, no trailing zero.' },
+ { q: 'Write ten units of insulin safely (the order says "10 U").', a: '10 units', why: '"U" is read as 0 or 4. Write "units".' },
+ { q: 'Write five milliliters safely (the order says "5 cc").', a: '5 mL', why: 'Write mL, not cc.' },
+ { q: 'Write two milligrams safely (the order says "2.00 mg").', a: '2 mg', why: 'No trailing zeros.' },
+ { q: 'Write three-tenths of a milligram of epinephrine safely.', a: '0.3 mg', why: 'Leading zero. The ACR adult IM dose is 0.3 mg.' },
+ { q: 'Write fifty milligrams safely (the order says "50.0 mg").', a: '50 mg', why: 'No trailing zero.' },
+ { q: 'Write one hundred milliliters safely (the order says "100 cc").', a: '100 mL', why: 'mL, not cc.' },
+ { q: 'Write seventy-five hundredths of a milligram safely.', a: '0.75 mg', why: 'Leading zero.' },
+];
+const ABBR = [
+ ['The order says "qd". Write instead…', 'daily', ['q.d.', 'QID', 'every day (qd)'], '"qd" is read as qid (four times a day).'],
+ ['The order says "QOD". Write instead…', 'every other day', ['QOD', 'every day', 'q.o.d.'], 'ISMP error-prone abbreviation.'],
+ ['The order says "U" or "IU". Write instead…', 'units', ['U', 'IU', 'u.'], 'U is read as 0 or 4; IU is read as IV.'],
+ ['The order says "SC" or "SQ". Write instead…', 'SUBQ or subcutaneous', ['SC', 'SL', 'sub q'], 'SC is read as SL (sublingual).'],
+ ['The order says "MSO4". Write instead…', 'morphine sulfate', ['MS', 'MgSO4', 'magnesium sulfate'], 'MS, MSO4 and MgSO4 are confused with each other.'],
+ ['The order says "MgSO4". Write instead…', 'magnesium sulfate', ['MSO4', 'morphine sulfate', 'MS'], 'Confused with morphine sulfate.'],
+ ['Which of these is still a standard abbreviation?', 'PRN (as needed)', ['qd', 'SC', 'cc'], 'Still standard: PO, IV, IM, ID, STAT, PRN, bid, tid, gtt, VO.'],
+ ['Which is written correctly?', '0.5 mg', ['.5 mg', '0.50 mg', '.50 mg'], 'Leading zero, no trailing zero.'],
+ ['Which is written correctly?', '5 mL', ['5 cc', '5.0 mL', '5.0 cc'], 'mL, not cc; no trailing zero.'],
+ ['IV catheter gauge: which is the largest lumen?', '18 G', ['20 G', '22 G', '24 G'], 'Gauge runs opposite to size. French runs with it: bigger number, bigger size.'],
+ ['Hub color of a 20 G catheter?', 'pink', ['blue', 'green', 'yellow'], '24 G yellow, 22 G blue, 20 G pink, 18 G green.'],
+ ['Hub color of a 22 G catheter?', 'blue', ['pink', 'green', 'yellow'], '24 G yellow, 22 G blue, 20 G pink, 18 G green.'],
+];
+const r1 = (x, d = 1) => Math.round(x * 10 ** d) / 10 ** d;
+const trim0 = x => String(r1(x, 2));
+const CALC = [
+ () => { const kg = pick([50, 60, 68, 75, 80, 90]); return { q: `Convert ${trim0(kg * 2.2)} lb to kilograms.`, a: [kg], unit: 'kg', show: `${kg} kg`, why: `1 kg = 2.2 lb, so ${trim0(kg * 2.2)} ÷ 2.2 = ${kg} kg.` }; },
+ () => { const kg = pick([20, 45, 55, 70, 85]); return { q: `Convert ${kg} kg to pounds.`, a: [r1(kg * 2.2)], unit: 'lb', show: `${trim0(kg * 2.2)} lb`, why: `${kg} × 2.2 = ${trim0(kg * 2.2)} lb.` }; },
+ () => { const mg = pick([0.1, 0.25, 0.3, 0.5, 2]); return { q: `${trim0(mg)} mg = how many mcg?`, a: [mg * 1000], unit: 'mcg', show: `${trim0(mg * 1000)} mcg`, why: '1 mg = 1,000 mcg.' }; },
+ () => { const g = pick([0.5, 1, 2, 1.5]); return { q: `${trim0(g)} g = how many mg?`, a: [g * 1000], unit: 'mg', show: `${trim0(g * 1000)} mg`, why: '1 g = 1,000 mg.' }; },
+ () => { const L = pick([0.5, 1, 1.5, 0.25]); return { q: `${trim0(L)} L = how many mL?`, a: [L * 1000], unit: 'mL', show: `${trim0(L * 1000)} mL`, why: '1 L = 1,000 mL.' }; },
+ () => { const kg = pick([10, 15, 20, 25, 30, 40]), d = pick([0.5, 1, 2]), c = pick([5, 10, 25]);
+   const mg = kg * d, ml = mg / c;
+   return { q: `A ${kg} kg child is ordered ${trim0(d)} mg/kg. The vial is ${c} mg/mL. How many mL do you draw up?`, a: [r1(ml, 2)], unit: 'mL', show: `${trim0(ml)} mL`,
+     why: `Dose = ${kg} kg × ${trim0(d)} mg/kg = ${trim0(mg)} mg. Volume = ${trim0(mg)} mg ÷ ${c} mg/mL = ${trim0(ml)} mL.` }; },
+ () => { const lb = pick([110, 132, 154, 176, 198]), kg = r1(lb / 2.2), d = pick([1, 2]);
+   return { q: `A ${lb} lb adult is ordered ${d} mg/kg. What is the dose in mg?`, a: [r1(kg * d)], unit: 'mg', show: `${trim0(kg * d)} mg`, why: `${lb} lb ÷ 2.2 = ${trim0(kg)} kg; × ${d} mg/kg = ${trim0(kg * d)} mg.` }; },
+ () => ({ q: 'Adult IM epinephrine 0.3 mg from the 1 mg/mL vial: how many mL?', a: [0.3], unit: 'mL', show: '0.3 mL', why: '0.3 mg ÷ 1 mg/mL = 0.3 mL (Ch 12, p. 58).' }),
+];
+let dq = null, dscoreD = { n: 0, r: 0 };
+function newDose() {
+  const k = Math.random();
+  if (k < 0.35) { const n = pick(NOTATION); dq = { kind: 'type', q: n.q, exact: n.a, why: n.why, src: `${CH13}, p. 20` }; }
+  else if (k < 0.65) { const [q, a, w, why] = pick(ABBR); dq = { kind: 'mc', q, right: a, opts: shuffle([a, ...w]), why, src: /gauge|Hub/.test(q) ? `${CH13}, pp. 6, 23` : `${CH13}, p. 20` }; }
+  else { const c = pick(CALC)(); dq = { kind: 'calc', ...c, src: `${CH13}, p. 19` }; }
+  dq.done = false; renderDose();
+  setTimeout(() => { const i = $('doseIn'); if (i) i.focus(); }, 0);
+}
+function renderDose() {
+  $('doseScore').textContent = dscoreD.n ? `${dscoreD.r} / ${dscoreD.n} this session` : '';
+  let body = `<div class="ask">${esc(dq.q)}</div>`;
+  if (dq.kind === 'mc') body += `<div class="opts">${dq.opts.map((o, i) => { let c = ''; if (dq.done) c = o === dq.right ? 'right' : i === dq.chosen ? 'wrong' : '';
+      return `<button data-o="${i}" class="${c}">${esc(o)}</button>`; }).join('')}</div>`;
+  else body += `<input class="numin" id="doseIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${dq.kind === 'type' ? 'number and unit, exactly' : 'number and unit, e.g. 2.5 mL'}"${dq.done ? ' disabled' : ''} value="${esc(dq.typed || '')}">
+    ${dq.done ? '' : '<div class="row" style="margin-top:10px"><button class="btn primary" id="doseCheck">Check (Enter)</button></div>'}`;
+  if (dq.done) body += `<div class="result ${dq.ok ? 'good' : 'bad'}"><div class="big">${dq.ok ? 'Right' : 'Not quite'}</div>
+    ${dq.kind !== 'mc' ? `<div class="ansline">${esc(dq.exact || dq.show)}</div>` : ''}${dq.hint ? `<p class="note" style="color:inherit">${esc(dq.hint)}</p>` : ''}
+    <p class="note" style="color:inherit">${esc(dq.why)}</p><p class="src">${esc(dq.src)}</p></div>
+    <div class="row" style="margin-top:10px"><button class="btn primary" id="doseNext">Next (Enter)</button></div>`;
+  $('doseCard').innerHTML = body;
+}
+function notationHint(s) {
+  if (/(^|\s)\.\d/.test(s)) return 'Missing the leading zero.';
+  if (/\d\.\d*0(\s|$)/.test(s)) return 'Trailing zero.';
+  if (/\bcc\b/i.test(s)) return 'Write mL, not cc.';
+  if (/\b(U|IU|u)\b/.test(s)) return 'Write "units".';
+  if (/\d(mg|mL|units)/i.test(s)) return 'Put a space between the number and the unit.';
+  if (/\bml\b|\bMG\b|\bMl\b/.test(s)) return 'Unit case: mg and mL.';
+  return '';
+}
+function checkDose() {
+  if (!dq || dq.done || dq.kind === 'mc') return;
+  const typed = $('doseIn').value; dq.typed = typed;
+  if (!typed.trim()) return;
+  if (dq.kind === 'type') { dq.ok = norm(typed) === dq.exact; dq.hint = dq.ok ? '' : notationHint(norm(typed)); }
+  else {
+    const n = parseNums(typed), u = typed.replace(/[\d.,\s]/g, '').toLowerCase();
+    const numOK = n.length === 1 && Math.abs(n[0] - dq.a[0]) <= Math.max(0.011, Math.abs(dq.a[0]) * 0.006);
+    const unitOK = u === dq.unit.toLowerCase();
+    dq.ok = numOK && unitOK;
+    dq.hint = dq.ok ? '' : !numOK ? 'Check the number.' : 'Right number; the unit is missing or wrong. The exam wants number and unit.';
+    if (dq.ok && /(^|\s)\.\d|\d\.\d*0(\s|$)/.test(norm(typed))) { dq.ok = false; dq.hint = 'Right amount, but write it safely: ' + notationHint(norm(typed)); }
+  }
+  dq.done = true; dscoreD.n++; if (dq.ok) dscoreD.r++; renderDose();
+}
+$('doseCard').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  if (b.id === 'doseNext') return newDose();
+  if (b.id === 'doseCheck') return checkDose();
+  if (dq.kind === 'mc' && !dq.done && b.dataset.o != null) {
+    dq.chosen = +b.dataset.o; dq.ok = dq.opts[dq.chosen] === dq.right; dq.done = true;
+    dscoreD.n++; if (dq.ok) dscoreD.r++; renderDose();
+  }
+});
+
+// ---------------------------------------------------------------- reference table
+function renderTable() {
+  const hv = $('hideV').checked, hu = $('hideU').checked;
+  $('tables').innerHTML = SETS.map(s => `<div class="card"><h2>${esc(s.name)}</h2><div class="tbl"><table>
+    <tr><th>Test / value</th><th>Number</th><th>Unit</th><th>Source</th></tr>
+    ${s.items.map(it => { const st = stats[it.key], weak = st && st.n && (st.num + st.unit) < st.n;
+      return `<tr><td>${esc(it.t)}${weak ? '<span class="weak" title="missed more than right">●</span>' : ''}${it.why ? `<div class="note">${esc(it.why)}</div>` : ''}</td>
+      <td class="v"><span class="hideable${hv ? ' hid' : ''}">${esc(valText(it, false) || '—')}</span></td>
+      <td class="u"><span class="hideable${hu ? ' hid' : ''}">${esc(uname(it.unit))}</span></td>
+      <td class="src">${esc(it.src[0].replace('Patient Care · ', ''))}, ${esc(it.src[1])}</td></tr>`; }).join('')}
+  </table></div></div>`).join('');
+}
+$('tables').addEventListener('click', ev => { const h = ev.target.closest('.hideable'); if (h) h.classList.toggle('hid'); });
+$('hideV').onchange = $('hideU').onchange = renderTable;
+
+// ---------------------------------------------------------------- tabs
+function showTab(t) {
+  if (!['drill', 'units', 'dose', 'table'].includes(t)) t = 'drill';
+  for (const el of document.querySelectorAll('[id^="tab-"]')) el.hidden = el.id !== 'tab-' + t;
+  for (const b of document.querySelectorAll('#tabs [data-tab]')) b.classList.toggle('on', b.dataset.tab === t);
+  if (t === 'drill') { if (!dcur) newDrill(); else renderDrill(); }
+  if (t === 'units' && !uq) newUnitQ();
+  if (t === 'dose' && !dq) newDose();
+  if (t === 'table') renderTable();
+}
+$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) location.hash = b.dataset.tab; });
+addEventListener('hashchange', () => showTab(location.hash.slice(1)));
+showTab(location.hash.slice(1));
+
+// Reload when this page changes (only between questions).
+let ver = null;
+if (!window.STATIC_SITE) setInterval(async () => {
+  try { const v = (await (await fetch('/api/version?page=labs')).json()).version;
+    const busy = (dcur && !dres && $('numIn') && $('numIn').value) || (dq && !dq.done && $('doseIn') && $('doseIn').value);
+    if (ver && v !== ver && !busy) location.reload(); ver = v; } catch {}
+}, 4000);
+</script>
+</body>
+</html>

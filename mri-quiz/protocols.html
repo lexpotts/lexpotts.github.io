@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>window.STATIC_SITE = true;</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protocol cards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#f5f4f1; --surface:#ffffff; --ink:#1d1a16; --muted:#6b645b; --line:#e2ddd5;
+  --accent:#c2510a; --accent-ink:#ffffff; --accent-soft:#fdebdc;
+  --good:#1f7a4d; --good-soft:#e2f4ea; --mid:#a86a00; --mid-soft:#fbf0d9; --bad:#b3261e; --bad-soft:#fbe4e2;
+  --font-display:"Space Grotesk",system-ui,sans-serif;
+  --font-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --r:14px}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#12100d; --surface:#1c1915; --ink:#efe9e1; --muted:#a89f93; --line:#332e27;
+  --accent:#ff9b5c; --accent-ink:#2a1405; --accent-soft:#3a2414;
+  --good:#5fd39a; --good-soft:#123326; --mid:#e7b84b; --mid-soft:#33290f; --bad:#ff8a80; --bad-soft:#3a1a18; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 var(--font-body)}
+a{color:var(--accent)}
+button,input,select{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bar h1{font:700 1.15rem var(--font-display);margin:0;margin-right:auto}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  padding:7px 14px;cursor:pointer;text-decoration:none;color:var(--ink);font-size:.92rem}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.on{background:var(--accent-soft);border-color:var(--accent);font-weight:700}
+.btn.small{padding:4px 10px;font-size:.85rem}
+.tabs{max-width:1100px;margin:0 auto;padding:12px 16px 0;display:flex;gap:8px;flex-wrap:wrap}
+.wrap{max-width:1100px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+h2{font:700 1.3rem/1.2 var(--font-display);margin:0 0 6px}
+h3{font:700 .75rem var(--font-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 0 6px}
+p{margin:0 0 8px}
+.lede{color:var(--muted);margin:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+ul.list{margin:0;padding-left:1.2em} ul.list li{margin:2px 0}
+ol.proto{margin:0;padding-left:1.6em} ol.proto li{margin:2px 0;font-family:var(--font-mono);font-size:.9rem}
+.src{font:500 .75rem var(--font-mono);color:var(--muted)}
+.note{font-size:.88rem;color:var(--muted);margin-top:6px}
+.sheet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px}
+@media (max-width:760px){.sheet{grid-template-columns:1fr}}
+.variant{border-top:1px dashed var(--line);margin-top:12px;padding-top:8px}
+.pill{display:inline-block;font:500 .72rem var(--font-mono);border-radius:999px;padding:1px 8px;background:var(--accent-soft);color:var(--accent)}
+/* flashcards */
+.flash{min-height:220px;display:flex;flex-direction:column;gap:10px}
+.flash .ask{font:700 1.35rem/1.25 var(--font-display)}
+.flash .ans{background:var(--bg);border-radius:10px;padding:12px 16px}
+.meter{font:500 .85rem var(--font-mono);color:var(--muted)}
+/* builder */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:7px 11px;cursor:pointer;font:500 .88rem var(--font-mono);text-align:left}
+.chip:hover{border-color:var(--accent)}
+.chip.used{opacity:.35;pointer-events:none}
+.picked{display:flex;flex-direction:column;gap:6px;min-height:60px;background:var(--bg);border-radius:10px;padding:10px}
+.picked .chip{display:flex;gap:8px;align-items:center}
+.picked .chip .n{font-weight:700;color:var(--muted);min-width:1.4em}
+.chip.ok{background:var(--good-soft);border-color:var(--good)}
+.chip.no{background:var(--bad-soft);border-color:var(--bad);text-decoration:line-through}
+.chip.miss{border-style:dashed;border-color:var(--mid);background:var(--mid-soft)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media (max-width:760px){.cols{grid-template-columns:1fr}}
+select{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.result{border-radius:10px;padding:10px 14px;margin-top:10px}
+.result.good{background:var(--good-soft)} .result.bad{background:var(--bad-soft)} .result.mid{background:var(--mid-soft)}
+/* quiz */
+.q{font-size:1.1rem;margin:6px 0 12px}
+.q ol{font:500 .9rem/1.6 var(--font-mono);margin:8px 0 0}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opts button{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer}
+.opts button:hover{border-color:var(--accent)}
+.opts button.right{background:var(--good-soft);border-color:var(--good)}
+.opts button.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.check{display:inline-flex;gap:6px;align-items:center;font-size:.9rem;cursor:pointer}
+.check input{accent-color:var(--accent)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <h1>Protocol cards</h1>
+  <a class="btn" href="tools.html">Home</a>
+  <a class="btn" href="index.html">Quiz</a>
+</div></header>
+<nav class="tabs" id="tabs">
+  <button class="btn" data-tab="sheet">Study sheet</button>
+  <button class="btn" data-tab="flash">Flashcards</button>
+  <button class="btn" data-tab="build">Build the protocol</button>
+  <button class="btn" data-tab="quiz">Quick quiz</button>
+</nav>
+
+<div class="wrap" id="tab-sheet" hidden>
+  <div class="card">
+    <h2>Limb exams: coil, positioning, protocol</h2>
+    <p class="lede">Everything here is from the three limb decks of Procedures I (Upper Limb, Upper Limb-Lower Limb, Lower Limb), with the slide each line comes from.</p>
+    <div class="row" style="margin-top:12px" id="sheetPick"></div>
+  </div>
+  <div id="sheetBody" class="wrap" style="padding:0"></div>
+</div>
+
+<div class="wrap" id="tab-flash" hidden>
+  <div class="card">
+    <h2>Flashcards</h2>
+    <p class="lede">Say the answer out loud (or on paper), then flip. Cards you miss come back a few cards later until you get them.</p>
+    <h3>Topics</h3><div class="row" id="flashTopics"></div>
+    <h3>Exams</h3><div class="row" id="flashExams"></div>
+  </div>
+  <div class="card flash" id="flashCard"></div>
+</div>
+
+<div class="wrap" id="tab-build" hidden>
+  <div class="card">
+    <h2>Build the protocol</h2>
+    <p class="lede">Tap the sequences of the routine protocol in the order the deck lists them (the 3-plane localizer is already in). Some chips are close look-alikes: SE vs FSE, with or without FATSAT, the wrong plane.</p>
+    <div class="row" style="margin-top:12px">
+      <select id="buildExam"></select>
+      <button class="btn" id="buildRandom">Random exam</button>
+      <span class="meter" id="buildBest"></span>
+    </div>
+  </div>
+  <div class="cols">
+    <div class="card"><h3>Sequences</h3><div class="chips" id="pool"></div></div>
+    <div class="card"><h3>Your protocol</h3>
+      <div class="picked" id="picked"></div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn primary" id="buildCheck">Check</button>
+        <button class="btn" id="buildUndo">Undo</button>
+        <button class="btn" id="buildReset">Start over</button>
+      </div>
+      <div id="buildResult"></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap" id="tab-quiz" hidden>
+  <div class="card">
+    <h2>Quick quiz</h2>
+    <p class="lede">Multiple choice made from the same slides: coils, landmarks, which sequence doesn't belong, whose protocol it is, indications and the tech/artifact slides.</p>
+    <div class="row" style="margin-top:10px"><span class="meter" id="quizScore"></span><button class="btn small" id="quizReset">Reset score</button></div>
+  </div>
+  <div class="card" id="quizCard"></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.random() * a.length | 0];
+const DECKS = { UL: 'Upper Limb', ULLL: 'Upper Limb-Lower Limb', LL: 'Lower Limb' };
+const cite = (deck, s) => `Procedures · ${DECKS[deck]}, slide${String(s).match(/[,–]/) ? 's' : ''} ${s}`;
+
+// ---------------------------------------------------------------------------------------------
+// The exams, from the Procedures I limb decks. Each field is [slide(s), lines]. `coilShort` and
+// `mark` are short forms for the multiple-choice questions. Variants (arthrograms, mass protocols)
+// only have a protocol; `base` lists the parent protocol they start from ("All Foot sequences").
+// ---------------------------------------------------------------------------------------------
+const EXAMS = [
+ { id: 'shoulder', name: 'Shoulder', limb: 'upper', deck: 'UL',
+   coilShort: 'Dedicated phased-array shoulder coil', mark: 'Glenohumeral joint',
+   ind: [3, ['Shoulder pain', 'Impingement syndrome (often the supraspinatus tendon)', 'Rotator cuff tear', 'Recurrent dislocation (joint "instability")', 'Frozen shoulder syndrome', 'Labral tears']],
+   coil: ['4, 6', ['Dedicated phased-array shoulder coil', 'No shoulder coil: a small surface coil over the humeral head, flat surface parallel to Z, FOV offset to the glenohumeral joint', 'Immobilization pads and straps', 'Bellows (respiratory gating)', 'Ear plugs']],
+   pos: [5, ['Head first, supine', 'Affected shoulder as close as possible to the center of the bore', 'Shoulder relaxed (no hunching), thumb up: neutral position', 'Pads so the humerus is horizontal, parallel with the table', 'Longitudinal light at midline, horizontal light through the shoulder joint', 'Center at the glenohumeral joint', 'Tell the patient not to move the hand during scans']],
+   proto: [7, ['Axial FSE T1', 'Axial FSE T2 FATSAT', 'Coronal/Oblique SE T1', 'Coronal/Oblique FSE-IR', 'Sagittal/Oblique FSE T2', 'Sagittal/Oblique FSE T2 FATSAT']],
+   tips: ['55–58', ['Spatial resolution is key; SNR depends mostly on the coil (dedicated coil beats surface coils)', 'STIR may work better than fat-suppressed FSE when shimming is poor', 'Main artifacts: patient motion and flow from the subclavian vessels; presats Inferior and Medial', 'Magic angle: tendons at 55° to B0 look brighter than normal and can mimic tendonitis (lengthen TE above 60 or reposition)', 'Contrast only for arthrography: dilute contrast/saline into the joint capsule', 'Indirect arthrogram: IV injection (same side), exercise the joint, wait at least 15 minutes']],
+   variants: [{ name: 'Shoulder arthrogram', slide: 18, proto: ['Axial FSE T1 FATSAT', 'Coronal/Oblique FSE T1 FATSAT', 'Coronal/Oblique FSE T2 FATSAT', 'Sagittal/Oblique FSE T1 FATSAT', 'ABER view if possible', 'Axial FSE T1', 'Axial FSE T1 FATSAT'] }] },
+ { id: 'humerus', name: 'Upper arm (humerus / forearm)', limb: 'upper', deck: 'UL',
+   coilShort: 'Torso coil, or body coil for the whole humerus or forearm', mark: 'Center of the humerus',
+   ind: [28, ['Soft tissue mass', 'Infection (e.g., osteomyelitis)', 'Inflammation', 'Osteochondral tumors', 'Muscle tears', 'Single-sided exam, and not done very often with MRI']],
+   coil: [29, ['Torso coil if the size is small enough', 'Otherwise the body coil for the entire humerus or forearm', 'Near the elbow joint only: extremity coil', 'Vitamin E markers', 'Immobilization pads/straps, ear plugs', 'Humerus: include the shoulder and the elbow']],
+   pos: ['30–31', ['Humerus: head first, supine, arms resting by the sides', 'Raise the unaffected side to bring the humerus close to the longitudinal light; measure the offset', 'Torso coil: center the coil at the center of the humerus', 'Pads so the humerus is in one horizontal plane', 'Forearm: supine with the arm by the side, supinated, or head first prone in Swimmer\'s position with the hand supinated', 'Forearm: at least one joint must be on the images']],
+   proto: [32, ['Coronal FSE T1', 'Coronal FSE-IR', 'Sagittal FSE-IR', 'Axial FSE T1', 'Axial FSE T2', 'Axial FSE-IR', 'Axial FSE T1 FATSAT pre & post Gad', 'Coronal FSE T1 FATSAT post Gad']],
+   tips: ['59–61', ['FOV extended on coronals and sagittals to see the whole bone (bony tumors, skip lesions)', 'Large FOV makes FATSAT hard on coronals/sagittals, so STIR is used', 'Presats Superior and Inferior for vessel pulsation; chemical shift can be a problem', 'Contrast used except for muscle tears']] },
+ { id: 'elbow', name: 'Elbow', limb: 'upper', deck: 'UL',
+   coilShort: 'Extremity coil', mark: null,
+   ind: [38, ['Osteochondral (cartilage) defects and loose bodies', 'Ulnar nerve compression', 'Trauma: ulnar collateral ligament injury', 'Soft tissue masses', 'Muscle tear and rupture', 'Biceps tendon insertion']],
+   coil: [39, ['Extremity coil (transmit/receive)', 'Pads to help with Swimmer\'s (Superman) position', 'Ear plugs', 'Make sure the patient can hold the position for the scan time']],
+   pos: ['40–41', ['Usual: supine with the arm relaxed by the side', 'Or head first, prone, Swimmer\'s position (elbow above the head), hand pronated', 'Swimmer\'s puts the ROI at isocenter, but coronals look like sagittals and vice versa', 'Pronated hand: lateral epicondyle above the medial epicondyle']],
+   proto: [42, ['Coronal SE T1', 'Coronal FSE-IR', 'Sagittal FSE-IR', 'Axial SE T1', 'Axial FSE T2', 'Axial FSE-IR']],
+   tips: ['62–63', ['High resolution; image quality depends mainly on the coil', 'Shimming is an issue when the elbow is near the edge of the bore (supine)', 'FSE T2 uses FATSAT, otherwise fat stays bright', 'Humeral and radial vessel pulsation: sat bands S and I to the FOV', 'Contrast for arthrograms (collateral ligament tears) and some soft tissue abnormalities']],
+   variants: [{ name: 'Elbow arthrogram', slide: 44, proto: ['Axial FSE T1 FATSAT', 'Coronal FSE T1 FATSAT', 'Coronal FSE T2 FATSAT', 'Sagittal FSE T1 FATSAT'] }] },
+ { id: 'wrist', name: 'Wrist and hand', limb: 'upper', deck: 'ULLL',
+   coilShort: 'Two 3" surface coils (top and bottom), otherwise extremity coil', mark: 'Hand/wrist at isocenter, Swimmer\'s position',
+   ind: [5, ['Wrist pain', 'TFCC tears', 'Kienböck\'s disease: osteonecrosis of the lunate', 'AVN of the scaphoid after trauma', 'Carpal tunnel syndrome: inflammation of the median nerve', 'Rheumatoid arthritis', 'Wrist instability: ligaments between scaphoid, lunate and triquetrum']],
+   coil: [6, ['Wrist: two 3" surface coils (top and bottom), otherwise extremity coil', 'Hand: two 5" surface coils, otherwise extremity coil', 'Fingers: two 3" surface coils', 'Surface coils are receive-only; the body coil transmits', 'Pads, straps and tape ("tape is our friend"), ear plugs']],
+   pos: [7, ['Head first, prone, Swimmer\'s position: arm above the head, hand at isocenter', 'Build up the wrist or hand to line up with the vertical light', 'Tape the coils and the wrist/hand to immobilize']],
+   proto: [8, ['Coronal SE T1', 'Coronal FSE-IR', 'Coronal 3D GRASS', 'Sagittal SE T1', 'Axial SE T1', 'Axial FSE T2', 'Axial FSE-IR']],
+   tips: ['22–23', ['SNR is difficult: mostly bone and tendon', 'Fine matrices and thin slices, so FSE with multiple NEX', 'High ETL and long echo spacing blur contrast (a concern for tendons)', 'Patient motion is the biggest problem: no moving fingers; sandbags', 'Contrast for arthrograms']],
+   variants: [
+     { name: 'Wrist arthrogram', slide: 10, proto: ['Axial FSE T1 FATSAT', 'Coronal FSE T1 FATSAT', 'Coronal FSE T2 FATSAT', 'Coronal 3D FSPGR T1 FATSAT', 'Sagittal FSE T1 FATSAT'] },
+     { name: 'Hand mass', slide: 11, proto: ['Coronal SE T1', 'Coronal STIR (Sagittal if lateral mass)', 'Sagittal SE T1', 'Axial SE T1', 'Axial FSE T2', 'Axial FSE-IR', 'Axial FSE T1 FATSAT pre/post Gad', 'Coronal FSE T1 FATSAT post Gad'] },
+     { name: 'Finger', slide: 12, proto: ['Coronal SE T1', 'Coronal STIR', 'Sagittal FSE T2', 'Sagittal FSE T1', 'Axial SE T1', 'Axial FSE T2', 'Axial FSE-IR', 'Axial FSE T1 FATSAT pre/post Gad', 'Coronal FSE T1 FATSAT post Gad', 'Sagittal FSE T1 FATSAT post Gad'], note: 'Usually the entire hand is scanned on coronals and axials.' }] },
+ { id: 'hip', name: 'Hip', limb: 'lower', deck: 'ULLL',
+   coilShort: 'Torso coil', mark: 'Midline, at the level of the symphysis pubis (feel for the greater trochanters)',
+   ind: [25, ['Unexplained hip pain', 'Suspected occult fracture (not seen on radiography)', 'Avascular necrosis (AVN) after femoral head fractures', 'Muscle tears', 'Labral tears, chondral damage, other soft tissue pathology']],
+   coil: [26, ['Torso coil', 'Pads for immobilization and comfort', 'Ear plugs', 'Many places scan both hips; unilateral is kept for labral tears']],
+   pos: [27, ['Supine, feet first', 'Feet parallel (or pigeon-toed and taped/strapped)', 'Landmark at midline, hips centered at the level of the symphysis pubis (feel for the greater trochanters)', 'Unilateral: move the patient so the affected hip is centered in the magnet']],
+   proto: [28, ['Coronal FSE T1 (bilateral)', 'Coronal FSE-IR STIR (bilateral)', 'Axial FSE T1 (bilateral)', 'Axial FSE T2 FATSAT (bilateral)', 'Sagittal/Oblique FSE T2 FATSAT (affected hip)', 'Axial/Oblique FSE T2 FATSAT (affected hip)']],
+   tips: ['54–55, 58', ['High spatial resolution for labral tears: fine matrices, thin slices, higher NEX', 'Anti-aliasing: no phase wrap / no frequency wrap', 'Extra shimming before tissue suppression', 'Main artifact: flow from femoral and iliac vessels; presats S (arterial) and I (venous)', 'Respiratory motion: sat band anterior', 'Prosthesis or pins: susceptibility, so no GRE, use SE or FSE', 'Prosthesis may feel warm: warn them and give the squeeze bulb', 'Contrast mostly for arthrograms (labral tears)']],
+   variants: [{ name: 'Hip arthrogram', slide: 40, proto: ['Coronal T1 FATSAT (affected hip)', 'Coronal FSE T2 FATSAT (affected hip)', 'Sagittal/Oblique T1 FATSAT (affected hip)', 'Axial T1 FATSAT (affected hip)', 'Axial/Oblique T1 FATSAT (affected hip)'], note: 'Arthrogram is mostly for labral tears.' }] },
+ { id: 'femur', name: 'Femur (thigh)', limb: 'lower', deck: 'ULLL',
+   coilShort: 'Torso coil or body coil', mark: 'Midline, midway between the hip and the knee',
+   ind: [44, ['Tumors', 'Infection', 'Muscle tears', 'Other masses', 'Bilateral or single-sided; usually single-sided for a thigh mass']],
+   coil: [45, ['Torso coil or body coil, depending on the situation', 'Vitamin E pellets (mark both ends of a scar)', 'Immobilization pads and straps, ear plugs']],
+   pos: [46, ['Supine, feet first, legs straight', 'Landmark longitudinally at midline, horizontally midway between the knee and the hip', 'Mark the ROI with vitamin E pellet(s) if known']],
+   proto: [47, ['Coronal T1 (bilateral)', 'Coronal FSE-IR (bilateral)', 'Sagittal T1 (affected side)', 'Sagittal FSE-IR (affected side)', 'Axial FSE T1 (affected side)', 'Axial FSE T2 (affected side)', 'Axial FSE-IR (affected side)', 'Axial FSE T1 FATSAT pre/post Gad (affected side)', 'Sagittal FSE T1 FATSAT post Gad (affected side)']],
+   tips: ['56–58', ['Torso coil has better SNR than the body coil, but signal falls off with large patients', 'Center the ROI at isocenter where the field is most homogeneous (matters for FATSAT)', 'Femoral vessel flow ghosting: presats S and I to the FOV', 'Contrast for the thigh mass protocol']] },
+ { id: 'knee', name: 'Knee', limb: 'lower', deck: 'LL',
+   coilShort: 'Extremity coil', mark: 'Lower border (apex) of the patella',
+   ind: [3, ['Meniscal tears', 'ACL and PCL tears', 'Bursae', 'Chondromalacia patella and patellar tracking problems', 'Bone contusions, infection and inflammation', 'Baker\'s cyst: synovial cyst in the posterior knee, often with RA (usually incidental)']],
+   coil: [4, ['Extremity coil', 'Immobilization pads', 'Ear plugs']],
+   pos: [5, ['Supine, feet first', 'Knee in relaxed neutral position', 'Center of the coil at the lower border of the patella', 'Immobilize with pads; note the offset from the longitudinal midline', 'Landmark: horizontal light at the center of the coil', 'Many sites use 15–20° external rotation to put the ACL in the sagittal plane']],
+   proto: [6, ['Axial FSE T2 FATSAT', 'Sagittal FSE T2 FATSAT', 'Sagittal FSE PD', 'Coronal SE T1', 'Coronal FSE-IR']],
+   tips: ['58–60', ['High resolution for meniscal tears: thin slices, fine matrices', 'PD FATSAT is good for articular cartilage and collateral ligaments', 'T2W is best for meniscal pathology', 'Main artifact: popliteal vessel pulsation; presats S and I', 'Phase and frequency are sometimes swapped on axials and sagittals to move phase away from the popliteal vessels', 'No metallic knee braces in the scan room', 'Contrast only for arthrography (meniscal tears, cartilage defects)']],
+   variants: [{ name: 'Knee arthrogram', slide: 17, proto: ['Axial FSE T2 FATSAT', 'Axial FSE T1 FATSAT', 'Coronal FSE T1 FATSAT', 'Sagittal FSE T1 FATSAT', 'Sagittal FSE T2 FATSAT'] }] },
+ { id: 'tibfib', name: 'Tibia and fibula', limb: 'lower', deck: 'LL',
+   coilShort: 'Torso coil (bilateral) or extremity coil (unilateral)', mark: 'Midway between the knee and the ankle (or the affected area)',
+   ind: [20, ['Tumors', 'Infection', 'Muscle tears']],
+   coil: [21, ['Torso coil: bilateral', 'Extremity coil: unilateral', 'Vitamin E pellets', 'Immobilization pads and straps, ear plugs']],
+   pos: [22, ['Supine, feet first', 'At least one joint (knee or ankle) near the affected area must be on the images', 'Vitamin E pellets on the affected area', 'Longitudinal: midline (bilateral), note the offset for unilateral', 'Horizontal: midway between the knee and the ankle, or at the affected area', 'Vertical: midway between the anterior and posterior leg']],
+   proto: [23, ['Coronal SE T1 (bilateral)', 'Coronal FSE-IR (bilateral)', 'Sagittal SE T1 (affected side)', 'Sagittal FSE-IR (affected side)', 'Axial SE T1 (affected side)', 'Axial FSE T2 (affected side)', 'Axial FSE-IR (affected side)']],
+   tips: ['62–63', ['Flow from the popliteal artery, posterior tibial artery and saphenous veins: presats S and I', 'Gradient moment nulling (GMN) on axial T2 for flow', 'Susceptibility artifact after knee or ankle surgery', 'Contrast for the calf mass protocol']] },
+ { id: 'ankle', name: 'Ankle', limb: 'lower', deck: 'LL',
+   coilShort: 'Foot/ankle coil or extremity coil', mark: 'Malleoli at the coil center',
+   ind: [27, ['Ankle pain', 'Tendonitis', 'R/O osteochondritis dissecans (OCD): detached cartilage', 'Achilles tendon rupture or tear', 'AVN of the talus', 'Sinus tarsi syndrome', 'Ankle trauma, internal derangement', 'Lateral ligament complex']],
+   coil: [28, ['Foot/ankle coil', 'Extremity coil', 'Immobilization pads, ear plugs']],
+   pos: [29, ['Supine, feet first', 'Malleoli at the coil center', 'Foot dorsiflexed (pads to immobilize)', 'Vertical and horizontal lights at midline; note any longitudinal offset']],
+   proto: [30, ['Sagittal/Oblique SE T1', 'Sagittal/Oblique FSE-IR', 'Axial FSE PD', 'Axial FSE-IR', 'Coronal/Oblique SE T1', 'Coronal/Oblique FSE T2 FATSAT']],
+   tips: ['64–66', ['SNR is usually very good: good coils and contrast between muscle, fluid and fat', 'High resolution for the Achilles tendon', 'Main artifact: flow in the posterior tibial vessels; presats S and I', 'Shimming for FATSAT, especially with a large offset', 'Braces off before the exam; screws or prostheses may warm', 'Contrast according to the Rx; an ankle arthrogram exists']],
+   variants: [{ name: 'Ankle arthrogram', slide: 42, proto: ['Axial SE T1 FATSAT Gad', 'Axial FSE T2 FATSAT', 'Sagittal SE T1 FATSAT', 'Coronal 3D FSPGR T1 FATSAT'] }] },
+ { id: 'foot', name: 'Foot', limb: 'lower', deck: 'LL',
+   coilShort: 'Extremity coil', mark: null,
+   ind: [44, ['Soft tissue mass', 'Tumor', 'Infections, ulcers', 'Bone trauma not seen on radiography', 'Morton\'s neuroma: painful benign mass, often between the 3rd and 4th metatarsals']],
+   coil: [45, ['Extremity coil', 'Immobilization pads and tape', 'Ear plugs']],
+   pos: [46, ['Supine, feet first', 'Pain, swelling or mass: dorsiflexed like the ankle with the malleoli at center, or flat with the extremity coil angled (built up)', 'Toes/forefoot: foot flat and the coil angled', 'Vertical and horizontal lights at midline; note any longitudinal offset']],
+   proto: [47, ['Sagittal/Oblique SE T1', 'Sagittal/Oblique FSE-IR', 'Axial/Oblique SE T1', 'Axial FSE PD/T2 dual echo', 'Axial/Oblique FSE-IR', 'Coronal/Oblique SE T1', 'Coronal/Oblique FSE-IR']],
+   tips: ['67–68', ['SNR is harder because the foot is small; high resolution needed', 'Shimming for offset imaging, especially FATSAT', 'Low flow, but a sat pulse can go superior to the FOV', 'Immobilization is hard: pad and tape', 'Contrast for a foot mass', 'Coronal/oblique foot slices are specified opposite to the ankle protocol']],
+   variants: [
+     { name: 'Foot mass', slide: 49, base: true, proto: ['Axial/Oblique SE T1 FATSAT pre/post Gad', 'Sagittal/Oblique or Coronal/Oblique SE T1 FATSAT post Gad'] },
+     { name: 'Toes / forefoot', slide: 57, base: true, proto: ['Axial/Oblique SE T1 FATSAT pre', 'Axial/Oblique SE T1 post Gad', 'Axial/Oblique SE T1 FATSAT post Gad', 'Sagittal/Oblique or Coronal/Oblique SE T1 post Gad'] }] },
+];
+const BY = Object.fromEntries(EXAMS.map(e => [e.id, e]));
+// Facts from the technical/artifact/positioning slides, for the quiz: [question, answer, wrong options, exam id, slide]
+const FACTS = [
+ ['The "magic angle" makes tendons look brighter than normal (mimicking tendonitis) when they sit at what angle to B0?', '55°', ['45°', '90°', '30°'], 'shoulder', 56],
+ ['How can you get rid of a magic angle artifact?', 'Lengthen TE above 60 ms, or reposition', ['Shorten TE below 20 ms', 'Add a presat inferior to the FOV', 'Swap phase and frequency'], 'shoulder', 56],
+ ['Where do presats usually go for the shoulder?', 'Inferior and medial', ['Superior and inferior', 'Anterior only', 'Lateral and superior'], 'shoulder', 56],
+ ['Indirect shoulder arthrogram: after the IV injection and exercising the joint, wait at least…', '15 minutes', ['5 minutes', '45 minutes', '2 hours'], 'shoulder', 26],
+ ['A patient has a hip prosthesis. Which sequences should you avoid?', 'GRE (use SE or FSE)', ['FSE', 'STIR', 'SE T1'], 'hip', 55],
+ ['Hip: respiratory motion is a problem. Where can you put a spatial sat band?', 'Anteriorly', ['Inferior to the FOV', 'Over the femoral head', 'Laterally'], 'hip', 55],
+ ['Knee: which images are best for meniscal pathology?', 'T2-weighted', ['T1-weighted', 'PD FATSAT', 'Post-Gad T1'], 'knee', 58],
+ ['Knee: PD FATSAT images are good for…', 'Articular cartilage and collateral ligaments', ['Meniscal tears', 'Bone marrow edema only', 'Baker\'s cysts'], 'knee', 58],
+ ['Knee: what is the main source of artifacts?', 'Pulsation from the popliteal vessels', ['Respiratory motion', 'Susceptibility from the patella', 'Chemical shift at the fat pad'], 'knee', 59],
+ ['Why do many sites externally rotate the knee 15–20°?', 'To put the ACL in the sagittal plane', ['To center the patella', 'To reduce popliteal flow artifact', 'To put the menisci in the coronal plane'], 'knee', 5],
+ ['Humerus/forearm: the large FOV makes FATSAT hard on coronals and sagittals, so you use…', 'STIR', ['GRE', 'Dixon', 'A smaller coil'], 'humerus', 59],
+ ['Wrist: what is the biggest problem?', 'Patient motion', ['Flow from the radial artery', 'Susceptibility', 'Aliasing'], 'wrist', 23],
+ ['Wrist surface coils are receive-only. What transmits?', 'The body coil', ['The surface coils themselves', 'The head coil', 'The extremity coil'], 'wrist', 6],
+ ['Elbow in Swimmer\'s position: what happens to the planes?', 'Coronals look like sagittals and vice versa', ['Axials look like coronals', 'Nothing changes', 'Sagittals are upside down'], 'elbow', 41],
+ ['Tib/fib: what must appear on the images?', 'At least one joint (knee or ankle)', ['Both joints', 'The whole foot', 'The opposite leg'], 'tibfib', 22],
+ ['Tib/fib axials: what can be used on T2 images to reduce flow problems?', 'Gradient moment nulling (GMN)', ['Respiratory gating', 'A larger FOV', 'Phase oversampling'], 'tibfib', 62],
+ ['Ankle: how is the foot positioned?', 'Dorsiflexed, malleoli at the coil center', ['Plantarflexed, toes at the coil center', 'Flat with the coil angled', 'Everted, heel at the coil center'], 'ankle', 29],
+ ['Ankle: main artifact source?', 'Flow in the posterior tibial vessels', ['Popliteal pulsation', 'Respiratory motion', 'Magic angle in the Achilles'], 'ankle', 65],
+ ['Femur: which coil gives better SNR (with fall-off in large patients)?', 'Torso coil', ['Body coil', 'Extremity coil', 'Head coil'], 'femur', 56],
+ ['Hip/femur patient with a prosthesis may feel warm. What do you do?', 'Warn them and give them the squeeze bulb', ['Switch to GRE', 'Cancel the exam', 'Increase the TR'], 'hip', 58],
+];
+
+const fullProto = (e, v) => v ? (v.base ? e.proto[1].concat(v.proto) : v.proto) : e.proto[1];
+const TOPICS = [
+  { id: 'coil', label: 'Coil & equipment', ask: e => `${e.name}: coil and equipment?` },
+  { id: 'pos', label: 'Positioning & landmark', ask: e => `${e.name}: how do you position the patient, and where's the landmark?` },
+  { id: 'proto', label: 'Routine protocol', ask: e => `${e.name}: routine protocol, in order?` },
+  { id: 'ind', label: 'Indications', ask: e => `${e.name}: common indications?` },
+  { id: 'tips', label: 'Tech issues & artifacts', ask: e => `${e.name}: technical issues, artifacts, contrast?` },
+  { id: 'var', label: 'Arthrograms & mass protocols', ask: (e, v) => `${v.name}: protocol, in order?` },
+];
+
+// ---------------------------------------------------------------- study sheet
+let sheetSel = 'all';
+function renderSheet() {
+  $('sheetPick').innerHTML = [['all', 'All'], ...EXAMS.map(e => [e.id, e.name])].map(([id, n]) =>
+    `<button class="btn small${sheetSel === id ? ' on' : ''}" data-id="${id}">${esc(n)}</button>`).join('');
+  const show = sheetSel === 'all' ? EXAMS : [BY[sheetSel]];
+  const sec = (title, f, deck, ordered) => `<div><h3>${title} <span class="src">· ${cite(deck, f[0])}</span></h3>${ordered
+    ? `<ol class="proto"><li>3-plane localizer</li>${f[1].map(x => `<li>${esc(x)}</li>`).join('')}</ol>`
+    : `<ul class="list">${f[1].map(x => `<li>${esc(x)}</li>`).join('')}</ul>`}</div>`;
+  $('sheetBody').innerHTML = show.map(e => `<div class="card"><h2>${esc(e.name)} <span class="pill">${e.limb} limb</span></h2>
+    <div class="sheet">${sec('Coil & equipment', e.coil, e.deck)}${sec('Positioning & landmark', e.pos, e.deck)}
+    ${sec('Routine protocol', e.proto, e.deck, true)}${sec('Common indications', e.ind, e.deck)}</div>
+    ${sec('Technical issues, artifacts, patient & contrast', e.tips, e.deck)}
+    ${(e.variants || []).map(v => `<div class="variant"><h3>${esc(v.name)} <span class="src">· ${cite(e.deck, v.slide)}</span></h3>
+      <ol class="proto"><li>3-plane localizer</li>${v.base ? `<li><i>All ${esc(e.name)} sequences</i></li>` : ''}${v.proto.map(x => `<li>${esc(x)}</li>`).join('')}</ol>${v.note ? `<p class="note">${esc(v.note)}</p>` : ''}</div>`).join('')}
+  </div>`).join('');
+}
+$('sheetPick').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) { sheetSel = b.dataset.id; renderSheet(); } });
+
+// ---------------------------------------------------------------- flashcards
+const FK = 'protocol-flash';
+let fl = JSON.parse(localStorage.getItem(FK) || 'null') || { topics: ['coil', 'pos', 'proto'], exams: EXAMS.map(e => e.id), stats: {} };
+let queue = [], cur = null, flipped = false;
+function cards() {
+  const out = [];
+  for (const id of fl.exams) {
+    const e = BY[id]; if (!e) continue;
+    for (const t of fl.topics) {
+      if (t === 'var') (e.variants || []).forEach((v, i) => out.push({ key: `${id}:var${i}`, e, t: TOPICS.find(x => x.id === 'var'), v }));
+      else out.push({ key: `${id}:${t}`, e, t: TOPICS.find(x => x.id === t) });
+    }
+  }
+  return out;
+}
+function deal() { queue = shuffle(cards()); nextCard(); }
+function nextCard() { cur = queue.shift() || null; flipped = false; renderFlash(); }
+function answerHTML(c) {
+  const { e, t, v } = c;
+  if (t.id === 'var') return `<ol class="proto"><li>3-plane localizer</li>${v.base ? `<li><i>All ${esc(e.name)} sequences</i></li>` : ''}${v.proto.map(x => `<li>${esc(x)}</li>`).join('')}</ol><p class="src" style="margin-top:6px">${cite(e.deck, v.slide)}</p>`;
+  const f = e[t.id];
+  const body = t.id === 'proto' ? `<ol class="proto"><li>3-plane localizer</li>${f[1].map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : `<ul class="list">${f[1].map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  return body + `<p class="src" style="margin-top:6px">${cite(e.deck, f[0])}</p>`;
+}
+function renderFlash() {
+  $('flashTopics').innerHTML = TOPICS.map(t => `<label class="check"><input type="checkbox" data-t="${t.id}"${fl.topics.includes(t.id) ? ' checked' : ''}> ${t.label}</label>`).join('');
+  $('flashExams').innerHTML = EXAMS.map(e => `<label class="check"><input type="checkbox" data-e="${e.id}"${fl.exams.includes(e.id) ? ' checked' : ''}> ${esc(e.name)}</label>`).join('')
+    + `<button class="btn small" id="flashAll">All</button><button class="btn small" id="flashNone">None</button>`;
+  const total = cards().length, known = cards().filter(c => (fl.stats[c.key] || 0) > 0).length;
+  if (!cur) {
+    $('flashCard').innerHTML = total
+      ? `<div class="ask">Round done.</div><p class="meter">${known} of ${total} cards: you've known them more often than you've missed them.</p><div class="row"><button class="btn primary" id="flashDeal">Deal again (${total} cards)</button></div>`
+      : `<div class="ask">Pick at least one topic and one exam.</div>`;
+    return;
+  }
+  const c = cur;
+  $('flashCard').innerHTML = `<div class="meter">${queue.length + 1} left in this round · ${c.t.label}</div>
+    <div class="ask">${esc(c.t.ask(c.e, c.v))}</div>
+    ${flipped ? `<div class="ans">${answerHTML(c)}</div>
+      <div class="row"><button class="btn primary" data-r="1">Knew it</button><button class="btn" data-r="0">Missed some</button></div>`
+      : `<div class="row"><button class="btn primary" id="flashFlip">Show answer</button><button class="btn" id="flashSkip">Skip</button></div>`}`;
+}
+$('flashCard').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  if (b.id === 'flashDeal') return deal();
+  if (b.id === 'flashFlip') { flipped = true; return renderFlash(); }
+  if (b.id === 'flashSkip') { queue.push(cur); return nextCard(); }
+  if (b.dataset.r != null) {
+    const ok = b.dataset.r === '1';
+    fl.stats[cur.key] = (fl.stats[cur.key] || 0) + (ok ? 1 : -1);
+    if (!ok) queue.splice(Math.min(3, queue.length), 0, cur);   // comes back three cards later
+    localStorage.setItem(FK, JSON.stringify(fl));
+    nextCard();
+  }
+});
+document.addEventListener('keydown', ev => {
+  if (location.hash.slice(1) !== 'flash' || !cur || ev.target.matches('input,select')) return;
+  if (ev.key === ' ' && !flipped) { ev.preventDefault(); flipped = true; renderFlash(); }
+});
+function flashChange(ev) {
+  const i = ev.target; if (!i.matches('input')) return;
+  const set = (arr, v, on) => on ? [...new Set([...arr, v])] : arr.filter(x => x !== v);
+  if (i.dataset.t) fl.topics = set(fl.topics, i.dataset.t, i.checked);
+  if (i.dataset.e) fl.exams = set(fl.exams, i.dataset.e, i.checked);
+  localStorage.setItem(FK, JSON.stringify(fl)); deal();
+}
+$('flashTopics').addEventListener('change', flashChange);
+$('flashExams').addEventListener('change', flashChange);
+$('flashExams').addEventListener('click', ev => {
+  if (ev.target.id === 'flashAll') fl.exams = EXAMS.map(e => e.id);
+  else if (ev.target.id === 'flashNone') fl.exams = [];
+  else return;
+  localStorage.setItem(FK, JSON.stringify(fl)); deal();
+});
+
+// ---------------------------------------------------------------- look-alike sequences
+// Near misses of a real sequence: SE<->FSE, T1<->T2, FATSAT on/off, another plane, bilateral<->affected side.
+function lookalikes(s) {
+  const out = new Set(), w = s.split(' ');
+  const swapTok = (a, b) => { const i = w.indexOf(a); if (i >= 0) { const c = w.slice(); c[i] = b; out.add(c.join(' ')); } };
+  swapTok('SE', 'FSE'); swapTok('FSE', 'SE'); swapTok('T1', 'T2'); swapTok('T2', 'T1'); swapTok('PD', 'T2');
+  if (/FATSAT/.test(s)) out.add(s.replace(/ FATSAT/, ''));
+  else if (/ (T1|T2|PD)\b/.test(s) && !/IR|STIR|GRASS/.test(s)) out.add(s.replace(/ (T1|T2|PD)\b/, m => m + ' FATSAT'));
+  for (const [a, b] of [['Coronal', 'Sagittal'], ['Sagittal', 'Axial'], ['Axial', 'Coronal']]) if (s.startsWith(a)) out.add(b + s.slice(a.length));
+  if (/\(bilateral\)/.test(s)) out.add(s.replace('(bilateral)', '(affected side)'));
+  if (/\(affected (side|hip)\)/.test(s)) out.add(s.replace(/\(affected (side|hip)\)/, '(bilateral)'));
+  out.delete(s);
+  return [...out];
+}
+
+// ---------------------------------------------------------------- builder
+const BK = 'protocol-build';
+const bstats = JSON.parse(localStorage.getItem(BK) || '{}');
+const BUILDS = EXAMS.flatMap(e => [{ key: e.id, name: e.name, e, proto: e.proto[1], slide: e.proto[0] },
+  ...(e.variants || []).map((v, i) => ({ key: `${e.id}:${i}`, name: v.name, e, proto: fullProto(e, v), slide: v.slide, v }))]);
+let bcur = null, pool = [], picked = [], checked = false;
+$('buildExam').innerHTML = BUILDS.map(b => `<option value="${b.key}">${esc(b.name)}</option>`).join('');
+function newBuild(key) {
+  bcur = BUILDS.find(b => b.key === key) || BUILDS[0];
+  $('buildExam').value = bcur.key;
+  const right = new Set(bcur.proto);
+  const near = shuffle([...new Set(bcur.proto.flatMap(lookalikes))].filter(s => !right.has(s)));
+  // a couple of real sequences from another exam of the same limb, too
+  const other = shuffle([...new Set(BUILDS.filter(b => b.e.limb === bcur.e.limb && b.e !== bcur.e).flatMap(b => b.proto))].filter(s => !right.has(s)));
+  const nWrong = Math.max(4, Math.round(bcur.proto.length * 0.8));
+  const wrong = [...new Set([...near.slice(0, nWrong - 2), ...other.slice(0, 2), ...near.slice(nWrong - 2)])].slice(0, nWrong);
+  pool = shuffle([...bcur.proto, ...wrong]);
+  picked = []; checked = false; $('buildResult').innerHTML = ''; $('buildCheck').textContent = 'Check'; renderBuild();
+}
+function renderBuild() {
+  const best = bstats[bcur.key];
+  $('buildBest').textContent = best != null ? `best: ${best}%` : '';
+  $('pool').innerHTML = pool.map((s, i) => `<button class="chip${picked.includes(i) ? ' used' : ''}" data-i="${i}">${esc(s)}</button>`).join('');
+  const right = bcur.proto;
+  let html = `<div class="chip used" style="opacity:.6"><span class="n">0</span>3-plane localizer</div>`;
+  picked.forEach((i, k) => {
+    const s = pool[i];
+    let cls = '';
+    if (checked) cls = right.includes(s) ? ' ok' : ' no';
+    html += `<button class="chip${cls}" data-p="${k}"><span class="n">${k + 1}</span>${esc(s)}</button>`;
+  });
+  if (checked) right.filter(s => !picked.some(i => pool[i] === s)).forEach(s => html += `<div class="chip miss"><span class="n">+</span>${esc(s)} <span class="src">(missing)</span></div>`);
+  $('picked').innerHTML = html;
+}
+$('pool').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-i]'); if (!b || checked) return;
+  picked.push(+b.dataset.i); renderBuild();
+});
+$('picked').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-p]'); if (!b || checked) return;
+  picked.splice(+b.dataset.p, 1); renderBuild();
+});
+$('buildUndo').onclick = () => { if (!checked) { picked.pop(); renderBuild(); } };
+$('buildReset').onclick = () => newBuild(bcur.key);
+$('buildExam').onchange = () => newBuild($('buildExam').value);
+$('buildRandom').onclick = () => newBuild(pick(BUILDS.filter(b => b.key !== bcur.key)).key);
+// longest common subsequence: how many of her correct picks are in the deck's order
+function lcs(a, b) { const d = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = a[i - 1] === b[j - 1] ? d[i - 1][j - 1] + 1 : Math.max(d[i - 1][j], d[i][j - 1]);
+  return d[a.length][b.length]; }
+$('buildCheck').onclick = () => {
+  if (checked) return newBuild(pick(BUILDS.filter(b => b.key !== bcur.key)).key);
+  checked = true;
+  const right = bcur.proto, mine = picked.map(i => pool[i]);
+  const hits = mine.filter(s => right.includes(s)), wrong = mine.length - hits.length, miss = right.length - hits.length;
+  const inOrder = lcs(hits, right);
+  // sequences 70%, order 30%; each wrong pick costs as much as a miss
+  const setScore = Math.max(0, hits.length - wrong) / right.length;
+  const orderScore = hits.length ? inOrder / hits.length : 0;
+  const pct = Math.round(100 * (0.7 * setScore + 0.3 * orderScore * setScore));
+  bstats[bcur.key] = Math.max(bstats[bcur.key] || 0, pct); localStorage.setItem(BK, JSON.stringify(bstats));
+  renderBuild();
+  const cls = pct >= 90 ? 'good' : pct >= 60 ? 'mid' : 'bad';
+  $('buildResult').innerHTML = `<div class="result ${cls}"><b>${pct}%</b> · ${hits.length} of ${right.length} sequences${wrong ? `, ${wrong} that ${wrong > 1 ? "aren't" : "isn't"} in it` : ''}${miss ? `, ${miss} missing` : ''}.
+    ${hits.length > 1 && inOrder < hits.length ? ` Order: ${inOrder} of ${hits.length} in the deck's order.` : hits.length > 1 ? ' Order matches the deck.' : ''}
+    <h3>The deck's protocol <span class="src">· ${cite(bcur.e.deck, bcur.slide)}</span></h3>
+    <ol class="proto"><li>3-plane localizer</li>${right.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>`;
+  $('buildCheck').textContent = 'Next exam';
+};
+
+// ---------------------------------------------------------------- quick quiz
+const QK = 'protocol-quiz';
+let qs = JSON.parse(localStorage.getItem(QK) || '{"right":0,"total":0}');
+let q = null, qAnswered = false;
+const GEN = {
+  coil() {
+    // leave out options that share a coil with the answer ("Torso coil or body coil" is half right for the hip)
+    const kinds = s => new Set((s.toLowerCase().match(/extremity|torso|body|shoulder|surface|foot\/ankle/g) || []));
+    const e = pick(EXAMS), mine = kinds(e.coilShort);
+    let wrong = shuffle([...new Set(EXAMS.map(x => x.coilShort))].filter(c => ![...kinds(c)].some(k => mine.has(k))));
+    wrong = wrong.concat(shuffle(['Head coil', 'Dedicated breast coil', 'Cardiac (chest) coil', 'Neurovascular coil'])).slice(0, 3);
+    return { text: `Which coil does the deck use for the <b>${esc(e.name.toLowerCase())}</b>?`, right: e.coilShort, wrong, src: cite(e.deck, e.coil[0]) };
+  },
+  mark() {
+    const pool = EXAMS.filter(x => x.mark), e = pick(pool);
+    return { text: `Where do you landmark (center) for the <b>${esc(e.name.toLowerCase())}</b>?`, right: e.mark, wrong: shuffle(pool.filter(x => x !== e).map(x => x.mark)).slice(0, 3), src: cite(e.deck, e.pos[0]) };
+  },
+  notin() {
+    const b = pick(BUILDS.filter(b => !b.v || !b.v.base)), right = new Set(b.proto);
+    const fakes = shuffle([...new Set(b.proto.flatMap(lookalikes))].filter(s => !right.has(s)));
+    if (!fakes.length || b.proto.length < 3) return GEN.coil();
+    return { text: `Which of these is <b>not</b> in the ${esc(b.name.toLowerCase())} protocol?`, right: fakes[0], wrong: shuffle([...right]).slice(0, 3), src: cite(b.e.deck, b.slide), mono: true,
+      after: `<ol class="proto">${b.proto.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` };
+  },
+  whose() {
+    const b = pick(BUILDS);
+    const names = [...new Set(BUILDS.filter(x => x !== b && x.proto.join() !== b.proto.join()).map(x => x.name))];
+    return { text: `Whose routine protocol is this?<ol>${b.proto.map(s => `<li>${esc(s)}</li>`).join('')}</ol>`, right: b.name, wrong: shuffle(names).slice(0, 3), src: cite(b.e.deck, b.slide) };
+  },
+  ind() {
+    // only indications that belong to a single exam
+    const all = EXAMS.flatMap(e => e.ind[1].map(i => [i, e]));
+    const uniq = all.filter(([i]) => all.filter(([j]) => j === i).length === 1 && !/^(Single|Bilateral)/.test(i));
+    const [i, e] = pick(uniq);
+    return { text: `"${esc(i)}" is a common indication for which exam?`, right: e.name, wrong: shuffle(EXAMS.filter(x => x !== e).map(x => x.name)).slice(0, 3), src: cite(e.deck, e.ind[0]) };
+  },
+  fact() {
+    const [text, right, wrong, id, s] = pick(FACTS);
+    return { text: esc(text), right, wrong, src: cite(BY[id].deck, s) };
+  },
+};
+const GEN_W = [['coil', 2], ['mark', 2], ['notin', 3], ['whose', 2], ['ind', 2], ['fact', 3]];
+function newQ() {
+  let r = Math.random() * GEN_W.reduce((a, [, w]) => a + w, 0), k = GEN_W[0][0];
+  for (const [g, w] of GEN_W) { if ((r -= w) < 0) { k = g; break; } }
+  q = GEN[k](); q.opts = shuffle([q.right, ...q.wrong]); qAnswered = false; renderQ();
+}
+function renderQ() {
+  $('quizScore').textContent = qs.total ? `${qs.right} / ${qs.total} right (${Math.round(100 * qs.right / qs.total)}%)` : 'No answers yet';
+  $('quizCard').innerHTML = `<div class="q">${q.text}</div><div class="opts">${q.opts.map((o, i) => {
+    let cls = ''; if (qAnswered) cls = o === q.right ? 'right' : (i === q.chosen ? 'wrong' : '');
+    return `<button data-o="${i}" class="${cls}"${q.mono ? ' style="font-family:var(--font-mono);font-size:.9rem"' : ''}>${esc(o)}</button>`; }).join('')}</div>
+    ${qAnswered ? `${q.after ? `<h3>The protocol</h3>${q.after}` : ''}<p class="src" style="margin-top:10px">${q.src}</p><div class="row" style="margin-top:8px"><button class="btn primary" id="quizNext">Next</button></div>` : ''}`;
+}
+$('quizCard').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  if (b.id === 'quizNext') return newQ();
+  if (qAnswered || b.dataset.o == null) return;
+  q.chosen = +b.dataset.o; qAnswered = true;
+  qs.total++; if (q.opts[q.chosen] === q.right) qs.right++;
+  localStorage.setItem(QK, JSON.stringify(qs)); renderQ();
+});
+$('quizReset').onclick = () => { qs = { right: 0, total: 0 }; localStorage.setItem(QK, JSON.stringify(qs)); renderQ(); };
+
+// ---------------------------------------------------------------- tabs
+function showTab(t) {
+  if (!['sheet', 'flash', 'build', 'quiz'].includes(t)) t = 'sheet';
+  for (const el of document.querySelectorAll('[id^="tab-"]')) el.hidden = el.id !== 'tab-' + t;
+  for (const b of document.querySelectorAll('#tabs [data-tab]')) b.classList.toggle('on', b.dataset.tab === t);
+  if (t === 'sheet') renderSheet();
+  if (t === 'flash' && !cur && !queue.length) deal();
+  if (t === 'build' && !bcur) newBuild(BUILDS[0].key);
+  if (t === 'quiz' && !q) newQ();
+}
+$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) location.hash = b.dataset.tab; });
+addEventListener('hashchange', () => showTab(location.hash.slice(1)));
+showTab(location.hash.slice(1));
+
+// Reload when this page changes (not mid-question or mid-build).
+let ver = null;
+if (!window.STATIC_SITE) setInterval(async () => {
+  try { const v = (await (await fetch('/api/version?page=protocols')).json()).version;
+    const busy = (q && !qAnswered && location.hash === '#quiz') || (picked.length && !checked && location.hash === '#build');
+    if (ver && v !== ver && !busy) location.reload(); ver = v; } catch {}
+}, 4000);
+</script>
+</body>
+</html>
