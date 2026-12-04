@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>window.STATIC_SITE = true;</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anatomy find-it</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#f3f6f8; --surface:#ffffff; --ink:#14212b; --muted:#5b6b78; --line:#d6e0e7;
+  --accent:#1f7a4d; --accent-ink:#ffffff; --accent-soft:#e2f4ea;
+  --good:#1f7a4d; --good-soft:#e2f4ea; --mid:#a86a00; --mid-soft:#fbf0d9; --bad:#b3261e; --bad-soft:#fbe4e2;
+  --font-display:"Space Grotesk",system-ui,sans-serif;
+  --font-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --r:14px}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0d151b; --surface:#15212a; --ink:#e6eef3; --muted:#93a5b2; --line:#26353f;
+  --accent:#5fd39a; --accent-ink:#082015; --accent-soft:#123326;
+  --good:#5fd39a; --good-soft:#123326; --mid:#e7b84b; --mid-soft:#33290f; --bad:#ff8a80; --bad-soft:#3a1a18; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 var(--font-body)}
+a{color:var(--accent)}
+button{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bar h1{font:700 1.15rem var(--font-display);margin:0;margin-right:auto}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  padding:7px 14px;cursor:pointer;text-decoration:none;color:var(--ink);font-size:.92rem}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn[hidden]{display:none}
+.tabs{max-width:1180px;margin:0 auto;padding:12px 16px 0;display:flex;gap:6px;flex-wrap:wrap}
+.tab{background:none;border:1px solid transparent;border-radius:999px;padding:7px 16px;cursor:pointer;color:var(--muted)}
+.tab[aria-selected="true"]{background:var(--accent-soft);color:var(--ink);font-weight:700;border-color:var(--line)}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+h2{font:700 1.35rem/1.2 var(--font-display);margin:0 0 8px}
+h3{font:700 .78rem var(--font-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 6px}
+.lede{color:var(--muted);margin:0 0 14px;max-width:70ch}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 14px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;cursor:pointer;font-size:.9rem}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.chip .n{font:500 .72rem var(--font-mono);opacity:.75;margin-left:4px}
+.play{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,1fr);gap:16px;align-items:start}
+.stage{position:relative;background:#000;border-radius:var(--r);overflow:hidden;user-select:none;-webkit-user-select:none;max-width:720px}
+.stage svg{display:block;width:100%;height:auto;touch-action:manipulation;cursor:crosshair}
+.stage svg.done{cursor:default}
+.prompt{font:700 1.6rem/1.2 var(--font-display);margin:2px 0 4px}
+.where{font:500 .78rem var(--font-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.progress{font:500 .82rem var(--font-mono);color:var(--muted)}
+.result{border-radius:10px;padding:12px 14px;margin-top:14px}
+.result.good{background:var(--good-soft)} .result.mid{background:var(--mid-soft)} .result.bad{background:var(--bad-soft)}
+.result b.big{font:700 1.2rem var(--font-display);display:block}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.how{font-size:.88rem;color:var(--muted);margin:10px 0 0}
+.src{font:500 .78rem var(--font-mono);color:var(--muted);margin-top:10px}
+.summary ul{margin:8px 0 0;padding-left:1.2em}
+.big-score{font:700 2.4rem var(--font-display)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-bottom:16px}
+.thumb{border:2px solid transparent;border-radius:10px;overflow:hidden;cursor:pointer;background:#000;padding:0;position:relative}
+.thumb img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.thumb[aria-current="true"]{border-color:var(--accent)}
+.thumb span{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.65);color:#fff;font:500 .68rem var(--font-mono);padding:3px 5px;text-align:left}
+ol.names{margin:0;padding-left:1.6em;display:flex;flex-direction:column;gap:2px}
+ol.names li{cursor:pointer;border-radius:6px;padding:1px 6px}
+ol.names li:hover,ol.names li.hot{background:var(--accent-soft)}
+ol.names li .hide{color:var(--muted);font-style:italic}
+.weak{margin:8px 0 0;padding-left:1.2em;font-size:.92rem}
+.muted{color:var(--muted)}
+label.tog{display:inline-flex;gap:6px;align-items:center;font-size:.92rem;cursor:pointer}
+kbd{font:500 .78rem var(--font-mono);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+[hidden]{display:none !important}
+.mprompt{display:none;font:700 1.25rem/1.2 var(--font-display);margin:0 0 8px}
+@media (max-width:860px){ .play{grid-template-columns:1fr} .prompt{font-size:1.35rem} .mprompt{display:block} .how{display:none} }
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <h1>Anatomy find-it</h1>
+  <a class="btn" href="./">Home</a>
+  <a class="btn" href="quiz.html">Quiz</a>
+</div></header>
+<div class="tabs" role="tablist">
+  <button class="tab" role="tab" data-tab="drill" aria-selected="true">Find it</button>
+  <button class="tab" role="tab" data-tab="study" aria-selected="false">Study the images</button>
+</div>
+
+<div class="wrap" id="drill">
+  <section class="card" id="setup">
+    <h2>Find the structure</h2>
+    <p class="lede">A structure is named; tap where it is on the scan. The images and labels are the course's own, from the
+      lower-limb review deck. After each tap you see the course's label line, and if you tapped something else, what it was.
+      Structures you miss come back more often.</p>
+    <h3>Region</h3><div class="chips" id="f-region"></div>
+    <h3>Images</h3><div class="chips" id="f-mod"></div>
+    <h3>How many</h3><div class="chips" id="f-len"></div>
+    <div class="actions"><button class="btn primary" id="go">Start</button></div>
+    <div id="weak-box" hidden><h3 style="margin-top:18px">Missed most</h3><ul class="weak" id="weak"></ul></div>
+  </section>
+
+  <div class="play" id="play" hidden>
+    <section>
+      <div class="mprompt" id="mprompt"></div>
+      <div class="stage" id="stage"><svg id="svg" role="img" aria-label="Scan: tap the named structure"></svg></div>
+      <p class="how">Tap or click on the structure. <kbd>Enter</kbd> goes to the next one.</p>
+    </section>
+    <section class="card">
+      <div class="progress" id="progress"></div>
+      <div class="where" id="where"></div>
+      <div class="prompt" id="prompt"></div>
+      <div id="feedback"></div>
+      <div class="actions">
+        <button class="btn primary" id="next" hidden>Next</button>
+        <button class="btn" id="show-all" hidden>Show every label</button>
+        <button class="btn" id="quit">End round</button>
+      </div>
+      <div class="src" id="src"></div>
+    </section>
+  </div>
+
+  <section class="card summary" id="summary" hidden></section>
+</div>
+
+<div class="wrap" id="study" hidden>
+  <section class="card">
+    <h2>Study the images</h2>
+    <p class="lede">Every labeled image from the review deck. Hide the names to test yourself: tap a number (or a line in the list) to reveal it.</p>
+    <div class="thumbs" id="thumbs"></div>
+    <div class="play">
+      <div class="stage" id="s-stage"><svg id="s-svg" role="img"></svg></div>
+      <div>
+        <div class="where" id="s-where"></div>
+        <div class="actions" style="margin:6px 0 10px"><label class="tog"><input type="checkbox" id="s-hide"> Hide the names</label></div>
+        <ol class="names" id="s-names"></ol>
+        <div class="src" id="s-src"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const STATS_KEY = 'findit-stats', PREFS_KEY = 'findit-prefs';
+const stats = JSON.parse(localStorage.getItem(STATS_KEY) || '{}');   // key → { n, r } (r: right taps)
+const prefs = Object.assign({ region: 'all', mod: 'all', len: 15 }, JSON.parse(localStorage.getItem(PREFS_KEY) || '{}'));
+const saveStats = () => localStorage.setItem(STATS_KEY, JSON.stringify(stats));
+
+// Groups shown as "Region", from the deck's section titles.
+const regionOf = view => /hip|thigh|femur/i.test(view) ? 'Hip & thigh' : /knee/i.test(view) ? 'Knee' : /ankle|foot/i.test(view) ? 'Ankle & foot' : 'Other';
+let IMAGES = [], ITEMS = [];
+
+// ---------- drawing ----------
+// Coordinates in sets.json are % of the image; the SVG works in the image's pixels. Its viewBox adds a black margin
+// wherever the course put a number outside the picture, so labels sit where the slide had them.
+function frame(svg, im, alt) {
+  const u = im.w / 100, v = im.h / 100, pad = 5;
+  const xs = [0, 100, ...im.labels.flatMap(l => [l.num[0] - pad, l.num[0] + pad])], ys = [0, 100, ...im.labels.flatMap(l => [l.num[1] - pad * im.w / im.h, l.num[1] + pad * im.w / im.h])];
+  const x0 = Math.min(...xs) * u, y0 = Math.min(...ys) * v, x1 = Math.max(...xs) * u, y1 = Math.max(...ys) * v;
+  svg.innerHTML = ''; svg.setAttribute('viewBox', `${x0} ${y0} ${x1 - x0} ${y1 - y0}`); svg.setAttribute('aria-label', alt);
+  el('image', { href: 'findit/img/' + im.img, x: 0, y: 0, width: im.w, height: im.h }, svg);
+}
+// screen point → % of the image
+function toImage(svg, im, ev) {
+  const pt = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  return [pt.x / im.w * 100, pt.y / im.h * 100];
+}
+function el(name, attrs, parent) { const e = document.createElementNS(NS, name); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.append(e); return e; }
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+// nameAt: 'tip' (above the structure), 'below' (under it) or 'num' (beside the number, which the course spaced out)
+function drawLabel(svg, im, lab, { color = '#ffd23f', number = true, lines = true, name = '', nameAt = 'tip', id } = {}) {
+  const g = el('g', id ? { 'data-n': id } : {}, svg), u = im.w / 100, v = im.h / 100, sw = Math.max(2, im.w / 260), r = im.w / 34;
+  if (lines) for (const [x1, y1, x2, y2] of lab.lines) {
+    el('line', { x1: x1 * u, y1: y1 * v, x2: x2 * u, y2: y2 * v, stroke: '#000', 'stroke-width': sw * 2.4, 'stroke-linecap': 'round', opacity: .6 }, g);
+    el('line', { class: 'c', x1: x1 * u, y1: y1 * v, x2: x2 * u, y2: y2 * v, stroke: color, 'stroke-width': sw, 'stroke-linecap': 'round' }, g);
+  }
+  for (const [x, y] of lab.tips) {
+    el('circle', { class: 'c', cx: x * u, cy: y * v, r: sw * 2.2, fill: color, stroke: '#000', 'stroke-width': sw * .6 }, g);
+    if (!lines) el('circle', { cx: x * u, cy: y * v, r: sw * 6, fill: 'none', stroke: color, 'stroke-width': sw }, g);
+  }
+  if (number) {
+    const nx = lab.num[0] * u, ny = lab.num[1] * v;
+    el('circle', { class: 'c', cx: nx, cy: ny, r, fill: color, stroke: '#000', 'stroke-width': sw * .6 }, g);
+    const t = el('text', { x: nx, y: ny, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: '#000', 'font-size': r * 1.15, 'font-weight': 700, 'font-family': 'system-ui,sans-serif' }, g);
+    t.textContent = lab.n;
+  }
+  if (name) {
+    const fs = Math.max(13, im.w / 34), atNum = nameAt === 'num';
+    const [x, y] = atNum ? lab.num : lab.tips[0];
+    const tx = x * u + (atNum ? (x > 50 ? -r * 1.3 : r * 1.3) : 0), ty = atNum ? y * v + fs * .35 : nameAt === 'below' ? y * v + sw * 6 + fs : y * v - r * 1.1;
+    const t = el('text', { x: tx, y: ty, 'text-anchor': atNum ? (x > 50 ? 'end' : 'start') : x > 60 ? 'end' : x < 40 ? 'start' : 'middle', fill: '#fff', stroke: '#000', 'stroke-width': fs / 4.5, 'paint-order': 'stroke',
+      'font-size': fs, 'font-weight': 700, 'font-family': 'system-ui,sans-serif' }, g);
+    t.textContent = name;
+  }
+  return g;
+}
+
+// ---------- drill ----------
+let round = null;
+const keyOf = it => `${it.set}:${it.im.slide}:${it.lab.n}`;
+function filtered() {
+  return ITEMS.filter(it => (prefs.region === 'all' || it.region === prefs.region) && (prefs.mod === 'all' || it.im.modality === prefs.mod));
+}
+function chips(box, opts, cur, set) {
+  box.innerHTML = '';
+  for (const [val, label, n] of opts) {
+    const b = document.createElement('button'); b.className = 'chip'; b.setAttribute('aria-pressed', String(val === cur));
+    b.innerHTML = esc(label) + (n != null ? `<span class="n">${n}</span>` : '');
+    b.onclick = () => { set(val); localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); renderSetup(); };
+    box.append(b);
+  }
+}
+function renderSetup() {
+  const regions = ['Hip & thigh', 'Knee', 'Ankle & foot'].filter(r => ITEMS.some(i => i.region === r));
+  const inMod = i => prefs.mod === 'all' || i.im.modality === prefs.mod, inReg = i => prefs.region === 'all' || i.region === prefs.region;
+  chips($('f-region'), [['all', 'All', ITEMS.filter(inMod).length], ...regions.map(r => [r, r, ITEMS.filter(i => i.region === r && inMod(i)).length])], prefs.region, v => prefs.region = v);
+  chips($('f-mod'), [['all', 'CT and MR', ITEMS.filter(inReg).length], ['CT', 'CT only', ITEMS.filter(i => inReg(i) && i.im.modality === 'CT').length], ['MR', 'MR only', ITEMS.filter(i => inReg(i) && i.im.modality === 'MR').length]], prefs.mod, v => prefs.mod = v);
+  chips($('f-len'), [[10, '10'], [15, '15'], [25, '25'], [0, 'All']], prefs.len, v => prefs.len = v);
+  const pool = filtered();
+  $('go').disabled = !pool.length;
+  $('go').textContent = pool.length ? `Start (${prefs.len && prefs.len < pool.length ? prefs.len : pool.length} structures)` : 'Nothing matches';
+  // structures missed most, by name across images
+  const byName = {};
+  for (const it of ITEMS) { const s = stats[keyOf(it)]; if (!s) continue; const b = byName[it.lab.name] ??= { n: 0, r: 0 }; b.n += s.n; b.r += s.r; }
+  const weak = Object.entries(byName).filter(([, s]) => s.n - s.r > 0).sort((a, b) => (b[1].n - b[1].r) / b[1].n - (a[1].n - a[1].r) / a[1].n || b[1].n - a[1].n).slice(0, 8);
+  $('weak-box').hidden = !weak.length;
+  $('weak').innerHTML = weak.map(([name, s]) => `<li>${esc(name)} <span class="muted">· right ${s.r} of ${s.n}</span></li>`).join('');
+}
+// Unseen and often-missed structures first; the same image never twice in a row.
+function pickRound(pool, len) {
+  const w = it => { const s = stats[keyOf(it)]; return !s ? 3 : 1 + 4 * (s.n - s.r) / s.n; };
+  const bag = pool.map(it => ({ it, k: Math.random() ** (1 / w(it)) })).sort((a, b) => b.k - a.k).map(x => x.it);
+  const out = bag.slice(0, len || bag.length);
+  for (let i = 1; i < out.length; i++) if (out[i].im === out[i - 1].im) {
+    const j = out.findIndex((x, k) => k > i && x.im !== out[i - 1].im && (!out[k + 1] || out[k + 1].im !== out[i].im));
+    if (j > 0) [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+function start() {
+  const pool = filtered(); if (!pool.length) return;
+  round = { items: pickRound(pool, prefs.len), i: 0, results: [] };
+  $('setup').hidden = true; $('summary').hidden = true; $('play').hidden = false;
+  show();
+}
+function show() {
+  const it = round.items[round.i];
+  round.answered = false;
+  const svg = $('svg'); frame(svg, it.im, `${it.im.modality} ${it.im.view}: tap the ${it.lab.name}`); svg.classList.remove('done');
+  $('progress').textContent = `${round.i + 1} of ${round.items.length}` + (round.results.length ? ` · ${round.results.filter(r => r === 'right').length} right` : '');
+  $('where').textContent = `${it.im.modality} · ${it.im.view}`;
+  $('prompt').textContent = it.lab.name; $('mprompt').textContent = 'Find: ' + it.lab.name;
+  $('feedback').innerHTML = '<p class="muted" style="margin:6px 0 0">Tap where this structure is.</p>';
+  $('next').hidden = true; $('show-all').hidden = true;
+  $('src').textContent = `${it.deck}, slide ${it.im.slide}`;
+}
+// Grading. Distances are in % of the image width. A tap counts if the structure's label tip is the nearest
+// labeled point on the image and within 8%, or within 4% whatever else is near (crowded spots like the adductors).
+// Within 13% is "close". The leader tip is one point inside the structure, so big muscles get the most slack.
+function grade(it, x, y) {
+  const ar = it.im.h / it.im.w, d = ([tx, ty]) => Math.hypot(tx - x, (ty - y) * ar);
+  const near = it.im.labels.map(lab => ({ lab, d: Math.min(...lab.tips.map(d)) })).sort((a, b) => a.d - b.d);
+  const mine = near.find(n => n.lab === it.lab);
+  const right = mine.d <= 4 || (near[0].lab === it.lab && mine.d <= 8);
+  const other = near[0].lab !== it.lab && near[0].d <= 9 && near[0].lab.name !== it.lab.name ? near[0].lab : null;
+  return { result: right ? 'right' : mine.d <= 13 ? 'close' : 'miss', dist: mine.d, other };
+}
+function tap(ev) {
+  if (!round || round.answered) return;
+  const it = round.items[round.i], [x, y] = toImage($('svg'), it.im, ev);
+  const g = grade(it, x, y);
+  round.answered = true; round.results.push(g.result);
+  const s = stats[keyOf(it)] ??= { n: 0, r: 0 }; s.n++; if (g.result === 'right') s.r++; saveStats();
+  const svg = $('svg'); svg.classList.add('done');
+  if (g.other) drawLabel(svg, it.im, g.other, { color: '#ff9b5c', number: false, lines: false, name: g.other.name, nameAt: 'below' });
+  drawLabel(svg, it.im, it.lab, { color: g.result === 'right' ? '#3ddc84' : '#ffd23f', name: g.result === 'right' ? '' : it.lab.name });
+  const u = it.im.w / 100, v = it.im.h / 100, c = g.result === 'right' ? '#3ddc84' : g.result === 'close' ? '#ffd23f' : '#ff6b6b', k = it.im.w / 60;
+  const mark = el('g', {}, svg);
+  for (const [dx, dy] of [[1, 1], [1, -1]]) {
+    el('line', { x1: x * u - k * dx, y1: y * v - k * dy, x2: x * u + k * dx, y2: y * v + k * dy, stroke: '#000', 'stroke-width': k / 2.2, 'stroke-linecap': 'round' }, mark);
+    el('line', { x1: x * u - k * dx, y1: y * v - k * dy, x2: x * u + k * dx, y2: y * v + k * dy, stroke: c, 'stroke-width': k / 4, 'stroke-linecap': 'round' }, mark);
+  }
+  const cls = { right: 'good', close: 'mid', miss: 'bad' }[g.result];
+  const head = { right: 'Right.', close: 'Close, but not quite on it.', miss: 'Not there.' }[g.result];
+  let body = g.result === 'right' ? `That's the ${esc(it.lab.name)} (label ${it.lab.n} on the course slide).`
+    : `The <b>${esc(it.lab.name)}</b> is at the yellow line, label ${it.lab.n} on the course slide.`;
+  if (g.other) body += ` You tapped nearer the <b style="color:#c2510a">${esc(g.other.name)}</b> (orange).`;
+  $('feedback').innerHTML = `<div class="result ${cls}"><b class="big">${head}</b>${body}</div>`;
+  $('next').hidden = false; $('next').textContent = round.i + 1 < round.items.length ? 'Next' : 'See results';
+  $('show-all').hidden = false; $('next').focus();
+}
+function showAll() {
+  const it = round.items[round.i], svg = $('svg');
+  for (const lab of it.im.labels) if (lab !== it.lab) drawLabel(svg, it.im, lab, { color: '#e8edf2' });
+  $('show-all').hidden = true;
+  // names as the course lists them, beside the image rather than on it
+  $('feedback').insertAdjacentHTML('beforeend', `<h3 style="margin-top:14px">On this image</h3><ol class="names">${it.im.labels.map(l => `<li value="${l.n}"${l === it.lab ? ' class="hot"' : ''}>${esc(l.name)}</li>`).join('')}</ol>`);
+}
+function next() {
+  if (!round || !round.answered) return;
+  if (++round.i < round.items.length) return show();
+  finish();
+}
+function finish() {
+  const r = round.results, right = r.filter(x => x === 'right').length, close = r.filter(x => x === 'close').length;
+  const missed = round.items.map((it, i) => [it, r[i]]).filter(([, x]) => x && x !== 'right');
+  $('play').hidden = true; $('summary').hidden = false;
+  $('summary').innerHTML = r.length ? `<h2>Round done</h2><div class="big-score">${right} / ${r.length}</div>
+    <p class="muted">${close ? `${close} close (counted as missed). ` : ''}Missed structures come back more often next round.</p>
+    ${missed.length ? `<h3 style="margin-top:12px">To look at again</h3><ul>${missed.map(([it, x]) => `<li>${esc(it.lab.name)} <span class="muted">· ${it.im.modality} ${esc(it.im.view)}, slide ${it.im.slide}${x === 'close' ? ' · close' : ''}</span></li>`).join('')}</ul>` : '<p>Every one right.</p>'}
+    <div class="actions"><button class="btn primary" id="again">Another round</button><button class="btn" id="to-setup">Change settings</button></div>`
+    : '<h2>Round ended</h2><div class="actions"><button class="btn primary" id="again">Start a round</button><button class="btn" id="to-setup">Change settings</button></div>';
+  $('again').onclick = start;
+  $('to-setup').onclick = () => { $('summary').hidden = true; $('setup').hidden = false; renderSetup(); };
+  round = null;
+}
+$('go').onclick = start;
+$('svg').addEventListener('pointerdown', tap);
+$('next').onclick = next;
+$('show-all').onclick = showAll;
+$('quit').onclick = () => { if (round) { round.items = round.items.slice(0, round.results.length); finish(); } };
+addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || $('play').hidden || !round || !round.answered) return;
+  e.preventDefault(); next();
+});
+
+// ---------- study ----------
+let cur = null;
+function renderThumbs() {
+  $('thumbs').innerHTML = '';
+  IMAGES.forEach((im, i) => {
+    const b = document.createElement('button'); b.className = 'thumb'; b.setAttribute('aria-current', String(im === cur));
+    b.innerHTML = `<img src="findit/img/${esc(im.img)}" alt="" loading="lazy"><span>${esc(im.modality)} ${esc(im.view)}</span>`;
+    b.onclick = () => { cur = im; renderThumbs(); renderStudy(); };
+    $('thumbs').append(b);
+  });
+}
+const revealed = new Set();
+function renderStudy() {
+  const im = cur, hide = $('s-hide').checked;
+  const svg = $('s-svg'); frame(svg, im, `${im.modality} ${im.view}, labeled`);
+  for (const lab of im.labels) {
+    const g = drawLabel(svg, im, lab, { color: '#ffd23f', id: lab.n });
+    g.style.cursor = 'pointer';
+    g.addEventListener('click', () => { revealed.add(im.img + lab.n); renderStudy(); });
+    g.addEventListener('mouseenter', () => hot(lab.n, true)); g.addEventListener('mouseleave', () => hot(lab.n, false));
+  }
+  $('s-where').textContent = `${im.modality} · ${im.view} · ${im.labels.length} labels`;
+  $('s-names').innerHTML = im.labels.map(lab => `<li value="${lab.n}" data-n="${lab.n}">${hide && !revealed.has(im.img + lab.n) ? '<span class="hide">tap to show</span>' : esc(lab.name)}</li>`).join('');
+  for (const li of $('s-names').children) {
+    const n = li.dataset.n;
+    li.onclick = () => { revealed.add(im.img + n); renderStudy(); };
+    li.onmouseenter = () => hot(n, true); li.onmouseleave = () => hot(n, false);
+  }
+  $('s-src').textContent = `${im.deck}, slide ${im.slide}`;
+}
+function hot(n, on) {
+  const g = $('s-svg').querySelector(`g[data-n="${n}"]`);
+  if (g) for (const e of g.querySelectorAll('.c')) e.setAttribute(e.tagName === 'line' ? 'stroke' : 'fill', on ? '#3ddc84' : '#ffd23f');
+  const li = $('s-names').querySelector(`li[data-n="${n}"]`); if (li) li.classList.toggle('hot', on);
+}
+$('s-hide').onchange = () => { revealed.clear(); renderStudy(); };
+
+// ---------- tabs and load ----------
+for (const t of document.querySelectorAll('.tab')) t.onclick = () => {
+  for (const u of document.querySelectorAll('.tab')) u.setAttribute('aria-selected', String(u === t));
+  $('drill').hidden = t.dataset.tab !== 'drill'; $('study').hidden = t.dataset.tab !== 'study';
+  if (t.dataset.tab === 'study' && !cur) { cur = IMAGES[0]; renderThumbs(); renderStudy(); }
+};
+fetch('findit/sets.json').then(r => r.json()).then(d => {
+  for (const set of d.sets) for (const im of set.slides) {
+    im.deck = set.deck; IMAGES.push(im);
+    for (const lab of im.labels) ITEMS.push({ set: set.id, deck: set.deck, im, lab, region: regionOf(im.view) });
+  }
+  renderSetup();
+});
+
+// Reload when the page or its data change (on the LAN server only), never mid-round.
+let ver = null;
+if (!window.STATIC_SITE) setInterval(async () => {
+  try {
+    const v = (await (await fetch('/api/version?page=findit')).json()).version;
+    if (ver && v !== ver && !round) location.reload();
+    ver = v;
+  } catch {}
+}, 4000);
+</script>
+</body>
+</html>

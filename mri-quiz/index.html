@@ -73,6 +73,7 @@ const ICONS = {
   cards: '<rect x="7" y="3" width="14" height="16" rx="2"/><path d="M3 7v12a2 2 0 0 0 2 2h10M11 8h6M11 12h6M11 16h3"/>',
   flask: '<path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7.5 15h9"/>',
   grid: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 12h18M12 3v18"/><circle cx="12" cy="12" r="3.2"/>',
+  target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/>',
   slides: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><circle cx="9" cy="10.5" r="1.6"/>',
 };
 // The static site (window.STATIC_SITE, set by tools/build-static.js) publishes only the tools marked pub:
@@ -95,6 +96,10 @@ const TOOLS = [
     stat: async () => { const s = JSON.parse(localStorage.getItem('kspace-practice') || '{}'); return s.n ? `${s.r}/${s.n} practice answers right` : 'Physics Exam IV: k-space, FSE'; } },
   { pub: true, href: '/prescribe', icon: 'slab', tone: 'blue', title: 'Slice prescription trainer', text: 'Plan axials, sagittals and coronals on real localizers (knee, ankle, foot, hip, wrist, shoulder, elbow) and check them against the course rules.',
     stat: async () => { const d = await (await fetch('prescribe/tasks.json')).json(); const b = JSON.parse(localStorage.getItem('prescribe-best') || '{}'); const done = d.tasks.filter(t => b[t.id] >= 85).length; return `${d.tasks.length} drills${done ? ` · ${done} done well` : ''}`; } },
+  { pub: true, href: '/findit', icon: 'target', tone: 'green', title: 'Anatomy find-it', text: 'A structure is named; tap where it is on the course’s own lower-limb CT and MR review images, then see the label line. Misses come back more often.',
+    stat: async () => { const d = await (await fetch('findit/sets.json')).json(); const ims = d.sets.flatMap(s => s.slides), n = ims.reduce((a, x) => a + x.labels.length, 0);
+      const s = Object.values(JSON.parse(localStorage.getItem('findit-stats') || '{}')), t = s.reduce((a, x) => a + x.n, 0), r = s.reduce((a, x) => a + x.r, 0);
+      return t ? `${r}/${t} taps right` : `${n} structures on ${ims.length} images · Anatomy Exam #4`; } },
   { pub: true, href: '/protocols', icon: 'cards', tone: 'orange', title: 'Protocol cards', text: 'Coil, positioning, landmark and routine protocol for every limb exam: study sheet, flashcards, build-the-protocol drill and a quick quiz.',
     stat: async () => { const q = JSON.parse(localStorage.getItem('protocol-quiz') || '{}'); return q.total ? `${q.right}/${q.total} quiz answers right` : 'Procedures Exam 3: limbs'; } },
   { pub: true, href: '/labs', icon: 'flask', tone: 'teal', title: 'Lab values & units', text: 'Type the number, pick the unit: labs, vitals, blood gas, O₂ flows, ECG timing and contrast numbers, plus safe dose notation and dose working.',
