@@ -3639,7 +3639,8 @@
     "a": [
       "single shot",
       "multi-shot",
-      "multi shot"
+      "multi shot",
+      "SS"
     ],
     "d": "Single-shot: all of k-space is filled after one excitation. Multi-shot: k-space is split into segments, each after its own excitation, for higher resolution at the cost of time.",
     "courses": [
@@ -3701,7 +3702,9 @@
     "t": "magnetization transfer",
     "a": [
       "MT",
-      "MT effect"
+      "MT effect",
+      "MTC",
+      "magnetization transfer contrast"
     ],
     "d": "Saturation of bound protons by off-resonance RF that passes to free water, slightly darkening tissues like muscle and cartilage (seen with FSE's many 180° pulses).",
     "courses": [
@@ -4629,7 +4632,9 @@
     "t": "oversampling",
     "a": [
       "phase oversampling",
-      "no phase wrap"
+      "no phase wrap",
+      "NPW",
+      "No Phase Wrap"
     ],
     "d": "Collecting data beyond the FOV in the phase direction so anatomy outside it doesn't wrap (alias) into the image."
   },
@@ -4863,5 +4868,363 @@
       "coil angled"
     ],
     "d": "Tilting the extremity coil on pads so a flat foot or forefoot fits inside it."
+  },
+  {
+    "t": "fractional NEX",
+    "a": [
+      "partial Fourier",
+      "½ NEX",
+      "half NEX",
+      "partial NEX"
+    ],
+    "d": "Filling only part of k-space (at least about 51% of the phase-encode lines) and using its symmetry to assume the rest: faster, but less SNR.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "fractional echo",
+    "a": [
+      "partial echo"
+    ],
+    "d": "Sampling only part of each echo (at least about 51%) and using symmetry for the rest, which shortens the minimum TE.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "fractional RF",
+    "a": [],
+    "d": "Sending only part of the RF sinc pulse to shorten TE; small gains, rarely used clinically.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "rectangular FOV",
+    "a": [
+      "asymmetric FOV",
+      "rectangular field of view",
+      "rectangular fields of view"
+    ],
+    "d": "A field of view shorter in the phase direction than in frequency, so fewer phase steps are needed and the scan is faster.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "SPIR",
+    "a": [
+      "SPAIR",
+      "spectral inversion recovery",
+      "spectral attenuated inversion recovery"
+    ],
+    "d": "Fat suppression with an inversion pulse tuned to fat’s frequency only, so gadolinium enhancement is not suppressed.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "time of flight",
+    "a": [
+      "TOF",
+      "TOF angiography"
+    ],
+    "d": "MR angiography that makes flowing blood bright: fresh, unsaturated blood flowing into the slice gives more signal than saturated stationary tissue.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "slew rate",
+    "a": [
+      "slew rates"
+    ],
+    "d": "How fast a gradient reaches its full strength (amplitude ÷ rise time), in mT/m/s; high-performance gradients exceed 120 mT/m/s.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "duty cycle",
+    "a": [],
+    "d": "The share of the TR that the gradients can be switched on; over 50% for ultrafast imaging, about 10% in standard imaging.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "ramp sampling",
+    "a": [],
+    "d": "Acquiring signal while a gradient is still ramping up, instead of only on its flat top.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "SS-FSE",
+    "a": [
+      "single-shot FSE",
+      "single shot fast spin echo",
+      "single-shot fast spin echo",
+      "HASTE"
+    ],
+    "d": "Fast spin echo that fills all of k-space in one TR using ½ NEX (HASTE); used for fetal and breath-hold imaging.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "MRCP",
+    "a": [
+      "MR cholangiopancreatography"
+    ],
+    "d": "Heavily T2-weighted imaging of the bile and pancreatic ducts, where the still fluid is bright.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "diffusion-weighted imaging",
+    "a": [
+      "DWI",
+      "diffusion weighted imaging",
+      "diffusion imaging"
+    ],
+    "d": "Imaging that uses strong bipolar gradients to sense the random (Brownian) motion of water; water that can’t move freely, as in cytotoxic edema, stays bright.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "b-value",
+    "a": [
+      "b-values",
+      "b value"
+    ],
+    "d": "The strength of diffusion weighting, set by the diffusion gradients’ amplitude, duration and spacing, in s/mm² (b = 0 looks almost T2 weighted).",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "Brownian motion",
+    "a": [
+      "Brownian"
+    ],
+    "d": "The random tumbling movement of water molecules, inside and outside cells, that diffusion imaging measures.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "cytotoxic edema",
+    "a": [],
+    "d": "Swelling of cells starved of energy (as in early stroke), which restricts the free movement of their water.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "perfusion",
+    "a": [
+      "perfusion MRI",
+      "perfusion imaging"
+    ],
+    "d": "The delivery of blood to tissue at the capillary level; MR perfusion measures its rate (rCBF) and volume (rCBV).",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "rCBF",
+    "a": [
+      "rCBV"
+    ],
+    "d": "Regional cerebral blood flow (rate) and regional cerebral blood volume, the two quantities perfusion MRI measures.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "DSC",
+    "a": [
+      "DCE"
+    ],
+    "d": "Contrast-bolus perfusion methods: DSC tracks gadolinium’s T2* (susceptibility) effect, DCE its T1-shortening effect.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "ASL",
+    "a": [
+      "arterial spin labeling"
+    ],
+    "d": "Perfusion imaging with no contrast: RF saturation pulses tag the incoming blood, and the tag is tracked through the tissue.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "BOLD",
+    "a": [
+      "blood oxygen level dependent"
+    ],
+    "d": "fMRI contrast from the susceptibility difference between diamagnetic oxyhemoglobin and slightly paramagnetic deoxyhemoglobin.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "fMRI",
+    "a": [
+      "functional MRI"
+    ],
+    "d": "Functional MRI: GRE-EPI maps tiny BOLD susceptibility changes in brain areas as they are used during tasks, compared with rest.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "parallel imaging",
+    "a": [
+      "phased array",
+      "phased array coil",
+      "phased array coils"
+    ],
+    "d": "Using the overlapping signals of a phased-array coil’s many elements to skip phase-encode lines (acceleration factor R) and still reconstruct the image.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "acceleration factor",
+    "a": [
+      "R factor"
+    ],
+    "d": "R in parallel imaging: how many phase-encode lines are skipped (R = 2 skips every other line). Higher R is faster but lowers SNR.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "SENSE",
+    "a": [
+      "sensitivity encoding"
+    ],
+    "d": "Parallel imaging in the image domain: aliased reduced-FOV images are unfolded after the FFT using coil sensitivity maps.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "GRAPPA",
+    "a": [],
+    "d": "Parallel imaging in k-space (the frequency domain): the missing lines are filled in before the image is reconstructed; handles noise more efficiently.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ],
+    "cs": true
+  },
+  {
+    "t": "g-factor",
+    "a": [
+      "geometry factor"
+    ],
+    "d": "The noise amplification that parallel imaging adds because of the coils’ overlapping geometry; g = 1 is ideal.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "FFT",
+    "a": [
+      "fast Fourier transform",
+      "Fourier transform"
+    ],
+    "d": "The calculation that turns the raw k-space data into the image.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "MR spectroscopy",
+    "a": [
+      "MRS",
+      "spectroscopy"
+    ],
+    "d": "Measuring a chemical profile (metabolite peaks) from one or more chosen voxels rather than making an image; best at high field (over 2 T), where the peaks separate.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "NMR",
+    "a": [
+      "nuclear magnetic resonance"
+    ],
+    "d": "Nuclear magnetic resonance: the chemistry technique that measures the resonance of nuclei, from which MRI and MR spectroscopy grew.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
   }
 ]

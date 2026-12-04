@@ -24,7 +24,7 @@
    }
   ],
   "date": "2026-12-04",
-  "built": "2026-11-29T16:36:38.699Z",
+  "built": "2026-12-04T02:47:25.738Z",
   "model": "highest weight across meta.exams; see tools/exam-weights.js"
  },
  "weights": {
@@ -7348,6 +7348,655 @@
    "by": {},
    "why": [
     "not on any upcoming exam"
+   ]
+  },
+  "ph-063": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 5): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-064": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 5): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-065": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 6): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-066": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 6): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-067": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 9): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-068": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 9): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-069": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 9): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-070": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 7): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-071": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 8): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-072": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 8): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-073": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 8): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-074": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 10): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-075": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 10): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-076": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 11): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-077": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 11): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-078": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 11): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-079": {
+   "w": 65,
+   "tier": "Medium",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 65
+   },
+   "why": [
+    "Advanced Scanning Features (slide 12): one of the three Exam IV lectures",
+    "slide is outside the listed learning objectives (×0.85)"
+   ]
+  },
+  "ph-080": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 13): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-081": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 13): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-082": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 14): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-083": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 14): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-084": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 20): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-085": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 19): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-086": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 20): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-087": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 20): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-088": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 17): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-089": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 15): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-090": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 18): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-091": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 18): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-092": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 18): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-093": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 22): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-094": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 22): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-095": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 23): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-096": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 23): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-097": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 23): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-098": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 24): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-099": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 24): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-100": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 24): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-101": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 24): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-102": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 25): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-103": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 26): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-104": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 26): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-105": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 26): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-106": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 27): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-107": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 27): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-108": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 28): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-109": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 28): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-110": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 29): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-111": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 29): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-112": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 30): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-113": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 30): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-114": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 31): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-115": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 31): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-116": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 5): one of the three Exam IV lectures"
    ]
   },
   "ph-013": {

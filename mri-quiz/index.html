@@ -90,7 +90,7 @@ const TOOLS = [
       return `${s.length} series · ${new Set(s.map(x => x.region)).size} body regions${h ? ` · ${h} highlights` : ''}`; } },
   { href: '/slides', icon: 'slides', tone: 'orange', title: 'Study slides', text: 'Course slides with tap-to-explain pins on the images, notes, and definitions for underlined words.',
     stat: async () => { const d = await (await fetch('/api/slides')).json(); return d.map(x => x.title).join(' · '); } },
-  { pub: true, href: '/physics', icon: 'wave', tone: 'rose', title: 'Physics sandbox', text: 'Move TR, TE, TI and flip angle and watch the contrast change; scan-time working; flip angle, fat/water and FSE echo calculators; endless practice problems.',
+  { pub: true, href: '/physics', icon: 'wave', tone: 'rose', title: 'Physics sandbox', text: 'Move TR, TE, TI and flip angle and watch the contrast change; scan-time working; flip angle, fat/water and FSE echo calculators; endless practice problems; a sequence drill with timing diagrams and vendor names.',
     stat: async () => { const s = JSON.parse(localStorage.getItem('physics-practice') || '{}'); const n = Object.values(s).reduce((a, x) => a + x.n, 0), r = Object.values(s).reduce((a, x) => a + x.r, 0); return n ? `${r}/${n} practice problems right` : 'Physics Exam IV: pulse sequences'; } },
   { pub: true, href: '/kspace', icon: 'grid', tone: 'violet', title: 'K-space explorer', text: 'Keep only the center or the edges of k-space, cut phase lines, add motion, watch spin-warp, FSE, EPI, radial and spiral fill it, and see how an FSE echo train sets TEeff.',
     stat: async () => { const s = JSON.parse(localStorage.getItem('kspace-practice') || '{}'); return s.n ? `${s.r}/${s.n} practice answers right` : 'Physics Exam IV: k-space, FSE'; } },

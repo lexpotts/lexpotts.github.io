@@ -99,6 +99,7 @@ th{font:700 .75rem var(--font-mono);text-transform:uppercase;letter-spacing:.05e
   <button class="btn" data-tab="time">Scan time</button>
   <button class="btn" data-tab="formulas">Flip angle · fat/water · FSE echoes</button>
   <button class="btn" data-tab="practice">Practice problems</button>
+  <button class="btn" data-tab="seq">Sequence drill</button>
 </nav>
 
 <!-- ================= CONTRAST LAB ================= -->
@@ -224,6 +225,16 @@ th{font:700 .75rem var(--font-mono);text-transform:uppercase;letter-spacing:.05e
       <p class="src">Pulse Sequences I, slides 8–16 and 29</p>
     </div>
   </div>
+</div>
+
+<!-- ================= SEQUENCE DRILL ================= -->
+<div class="wrap" id="tab-seq" hidden>
+  <div class="card">
+    <h2>Sequence drill</h2>
+    <p class="lede">Name the sequence from a clue or its timing diagram, match vendor names, fill in the vendor table, and call the weighting from the parameters. From the Advanced Scanning Features lecture: name the feature, pick the fat or fluid suppression, and say what a change does to time, SNR and artifacts. Keys 1–4 answer, Enter goes on. Misses come back a few questions later.</p>
+    <div class="row" style="margin-top:12px" id="seqModes"></div>
+  </div>
+  <div class="card" id="seqCard"></div>
 </div>
 
 <!-- ================= PRACTICE ================= -->
@@ -633,14 +644,350 @@ function newProblem() {
   }
 }
 
+// ---------- sequence drill ----------
+// Five modes, all from the two Exam IV decks: Pulse Sequences part I (PS) and GRE, EPI & steady state (GRE).
+const PS = 'Pulse Sequences I', GD = 'GRE, EPI & SS';
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+// Vendor names: GRE deck slide 18 (the table; "ARRT mostly uses GE terms") and PS slide 25 (FSE / TSE).
+const VENDOR = [
+  { fam: 'Fast spin echo', det: 'Echo train of 180° refocusing pulses', GE: ['FSE'], Siemens: ['TSE'], Philips: ['TSE'], src: `${PS}, slide 25` },
+  { fam: 'Coherent GRE', det: 'Preserves Mss', GE: ['GRASS'], Siemens: ['FISP'], Philips: ['FFE'], src: `${GD}, slide 18` },
+  { fam: 'Spoiled (incoherent) GRE', det: 'Destroys Mss', GE: ['SPGR'], Siemens: ['FLASH'], Philips: ['T1-FFE'], src: `${GD}, slide 18` },
+  { fam: 'Fast spoiled GRE', det: 'Faster incoherent gradient', GE: ['FSPGR', 'FMSPGR'], Siemens: ['Turbo-FLASH'], Philips: ['TFE'], src: `${GD}, slide 18` },
+  { fam: 'SSFP', det: 'Near spin-echo-like T2 contrast', GE: ['SSFP'], Siemens: ['PSIF'], Philips: ['T2-FFE'], src: `${GD}, slide 18` },
+  { fam: 'Balanced SSFP', det: 'Fully rewound', GE: ['FIESTA'], Siemens: ['TrueFISP'], Philips: ['b-FFE'], src: `${GD}, slide 18` },
+];
+const VENDORS = ['GE', 'Siemens', 'Philips'];
+const NOTES = { GRASS: 'Gradient Recalled Acquisition in the Steady State', PSIF: 'FISP spelled backwards', FSE: 'originally RARE', TSE: 'turbo spin echo; the ETL is the "turbo factor"' };
+
+// Name the sequence from one clue. Groups pick look-alike distractors.
+const SEQS = {
+  'Conventional spin echo': 'se', 'Fast spin echo': 'se', 'Dual-echo spin echo': 'se', 'GRASE': 'se',
+  'STIR': 'ir', 'FLAIR': 'ir', 'T1 inversion recovery': 'ir', 'MP-RAGE': 'ir',
+  'Coherent GRE (GRASS)': 'gre', 'Spoiled GRE (SPGR)': 'gre', 'Fast spoiled GRE (FSPGR)': 'gre', 'SSFP': 'gre', 'Balanced SSFP (FIESTA)': 'gre',
+  'Single-shot EPI': 'epi', 'Multi-shot EPI': 'epi', 'In/out-of-phase GRE (Dixon)': 'epi', 'Driven equilibrium': 'ir',
+};
+const CLUES = [
+  ['Conventional spin echo', 'One 180° refocusing pulse, halfway between the 90° pulse and the echo (τ = TE/2).', `${PS}, slide 17`],
+  ['Conventional spin echo', 'Fills one line of k-space per slice per TR.', `${PS}, slide 27`],
+  ['Conventional spin echo', 'TR 2500 × 256 × 2 NEX = 21 min 20 s: too slow for routine T2 imaging.', `${PS}, slide 24`],
+  ['Conventional spin echo', 'Fat is dark on its T2 images because J-coupling speeds up fat’s T2 decay.', `${PS}, slide 34`],
+  ['Fast spin echo', 'Several 180° refocusing pulses after one 90° pulse, each echo with its own phase-encode step.', `${PS}, slides 25 and 27`],
+  ['Fast spin echo', 'Contrast is set by the effective TE: the echo placed at the center of k-space.', `${PS}, slides 28–29`],
+  ['Fast spin echo', 'Fat stays bright on T2 images because the repeated 180° pulses disrupt J-coupling.', `${PS}, slide 34`],
+  ['Fast spin echo', 'Muscle, hyaline cartilage and nucleus pulposus look slightly darker (magnetization transfer).', `${PS}, slide 35`],
+  ['Fast spin echo', 'A long echo train blurs fine detail: weak late echoes fill the edges of k-space.', `${PS}, slide 37`],
+  ['Fast spin echo', 'Hides blood-product susceptibility, so a GRE is added to look for hemorrhage.', `${PS}, slide 36`],
+  ['Dual-echo spin echo', 'Long TR with a short TE (20–30) and a long TE (80–120) in the same TR, filling a PD and a T2 k-space.', `${PS}, slide 20`],
+  ['GRASE', 'Several gradient echoes between each pair of 180° pulses: an FSE–GRE hybrid.', `${PS}, slide 40`],
+  ['STIR', 'Inversion with TI 150–175 ms at 1.5 T (260–280 at 3 T).', `${PS}, slide 12`],
+  ['STIR', 'Nulls the tissue whose T1 is 220–250 ms.', `${PS}, slide 11`],
+  ['STIR', 'Not for use after gadolinium: enhancing tissue (T1 about 200 ms) is nulled too.', `${PS}, slide 13`],
+  ['STIR', 'TE 10–30 for MSK (more PD), TE 70–120 for bone marrow edema (more T2).', `${PS}, slide 12`],
+  ['FLAIR', 'TI 1700–2200 ms, TR 6000–10,000 ms, TE 80–120 ms.', `${PS}, slide 15`],
+  ['FLAIR', 'Nulls CSF to show lesions or subarachnoid hemorrhage next to it.', `${PS}, slide 14`],
+  ['FLAIR', 'Its very long TR makes it prone to motion; adding NEX would make the scan far too long.', `${PS}, slide 15`],
+  ['T1 inversion recovery', 'TI 400–800, TR 2000+, TE 10–20: heavily T1 weighted, best for the pediatric brain.', `${PS}, slide 16`],
+  ['MP-RAGE', 'A 180° inversion pulse and a TI, then a rapid T1 gradient-echo readout.', `${GD}, slide 25`],
+  ['MP-RAGE', 'High-resolution brain sequence with heightened gray–white matter contrast, used for surgical navigation.', `${GD}, slide 25`],
+  ['Driven equilibrium', 'A 90°–180°–90° preparation adds T2 weighting, then tips the magnetization back to +z before a fast GRE readout.', `${GD}, slide 25`],
+  ['Coherent GRE (GRASS)', 'Keeps residual transverse magnetization (Mss), so fluid is bright like a myelogram or arthrogram.', `${GD}, slide 19`],
+  ['Coherent GRE (GRASS)', 'A rewinder gradient, equal and opposite to that TR’s phase-encode step, follows the readout.', `${GD}, slide 20`],
+  ['Coherent GRE (GRASS)', 'α 30–45°, TR 20–50 ms, TE 15–25 ms, sometimes with flow compensation.', `${GD}, slide 19`],
+  ['Spoiled GRE (SPGR)', 'Destroys residual Mss before the next pulse, leaving T1 or PD contrast.', `${GD}, slide 21`],
+  ['Spoiled GRE (SPGR)', 'With α 75–90°, TE under 10 ms and TR 20–50 ms, it is the T1 gradient echo used with gadolinium.', `${GD}, slide 21`],
+  ['Spoiled GRE (SPGR)', 'Uses RF spoiling (the most effective), spoiler gradients or a longer TR.', `${GD}, slide 22`],
+  ['Fast spoiled GRE (FSPGR)', 'TR under 10 ms and TE under 3 ms from fractional echoes and a wide receive bandwidth; used for breath-holds.', `${GD}, slide 24`],
+  ['SSFP', 'Reads the RF-refocused Hahn (stimulated) echo, at an effective TE of about 2 × TR − 10 ms.', `${GD}, slide 23`],
+  ['SSFP', 'True T2 weighting at gradient speeds, but low SNR, sensitive to flow and motion, and can’t be flow compensated.', `${GD}, slides 23 and 40`],
+  ['Balanced SSFP (FIESTA)', 'Steady-state sequence with gradients fully rewound.', `${GD}, slide 18`],
+  ['Single-shot EPI', 'One excitation; the readout gradient oscillates with small phase blips and fills all of k-space in a zig-zag.', `${GD}, slide 41`],
+  ['Single-shot EPI', 'ETL 32–128 with an echo spacing of about 1 ms.', `${GD}, slide 41`],
+  ['Multi-shot EPI', 'Fills k-space in segments over several TRs, allowing a larger matrix (256 × 256 instead of 256 × 128).', `${GD}, slides 42 and 44`],
+  ['In/out-of-phase GRE (Dixon)', 'Acquires in-phase and out-of-phase echoes; water = (in + out) / 2, fat = (in − out) / 2.', `${GD}, slide 30`],
+  ['In/out-of-phase GRE (Dixon)', 'Dark “India ink” borders where fat and water meet in the same voxel.', `${GD}, slide 29`],
+  ['In/out-of-phase GRE (Dixon)', 'At 1.5 T: in phase at 4.5, 9, 13.5 ms; out of phase at 2.25, 6.75, 11.25 ms.', `${GD}, slide 28`],
+];
+
+// Weighting from parameters drawn inside the course's ranges.
+const WEIGHTS = [
+  () => { const TR = rnd(8, 16) * 50, TE = rnd(10, 20); return { q: `Spin echo, TR ${TR} ms, TE ${TE} ms`, right: 'T1', opts: ['T1', 'PD', 'T2', 'T2*'], why: `Short TR (400–800) and short TE (under 20) → T1.`, src: `${PS}, slide 32` }; },
+  () => { const TR = rnd(15, 30) * 100, TE = rnd(15, 30); return { q: `Spin echo, TR ${TR} ms, TE ${TE} ms`, right: 'PD', opts: ['T1', 'PD', 'T2', 'T2*'], why: `Long TR (1500–3000) and short TE (20–30) → PD.`, src: `${PS}, slides 20 and 32` }; },
+  () => { const TR = rnd(16, 24) * 250, TE = rnd(8, 12) * 10, ETL = pick([12, 16, 20]); return { q: `Fast spin echo, TR ${TR} ms, TE eff ${TE} ms, ETL ${ETL}`, right: 'T2', opts: ['T1', 'PD', 'T2', 'T2*'], why: `Long TR (4000+) and long TE eff (80–120) with a long echo train → T2.`, src: `${PS}, slide 32` }; },
+  () => { const FA = rnd(15, 18) * 5, TR = rnd(2, 8) * 50, TE = rnd(2, 9); return { q: `Gradient echo, flip ${FA}°, TR ${TR} ms, TE ${TE} ms`, right: 'T1', opts: ['T1', 'PD', 'T2*', 'T2'], why: `Large flip (75–90°), short TE (under 10), intermediate TR (100–400) → T1.`, src: `${GD}, slide 15` }; },
+  () => { const FA = rnd(1, 6) * 5, TR = rnd(4, 10) * 5, TE = rnd(15, 25); return { q: `Gradient echo, flip ${FA}°, TR ${TR} ms, TE ${TE} ms`, right: 'T2*', opts: ['T1', 'PD', 'T2*', 'T2'], why: `Small flip (5–30°), long TE for a GRE (15–25), short TR (20–50) → T2*.`, src: `${GD}, slide 15` }; },
+  () => { const FA = rnd(1, 4) * 5, TR = rnd(2, 8) * 25, TE = rnd(2, 9); return { q: `Gradient echo, flip ${FA}°, TR ${TR} ms, TE ${TE} ms`, right: 'PD', opts: ['T1', 'PD', 'T2*', 'T2'], why: `Small flip (5–20°), short TE (under 10), short to intermediate TR (50–200) → PD.`, src: `${GD}, slide 15` }; },
+  () => { const TI = rnd(30, 35) * 5, TR = rnd(20, 40) * 100, TE = pick([20, 30, 70, 90]); return { q: `Inversion recovery at 1.5 T, TI ${TI} ms, TR ${TR} ms, TE ${TE} ms`, right: 'STIR (fat nulled)', opts: ['STIR (fat nulled)', 'FLAIR (fluid nulled)', 'T1 IR', 'MP-RAGE'], why: `TI 150–175 at 1.5 T nulls fat → STIR (TE ${TE}: ${TE < 50 ? 'more PD' : 'more T2'}).`, src: `${PS}, slides 12 and 16` }; },
+  () => { const TI = rnd(17, 22) * 100, TR = rnd(6, 10) * 1000, TE = rnd(8, 12) * 10; return { q: `Inversion recovery at 1.5 T, TI ${TI} ms, TR ${TR} ms, TE ${TE} ms`, right: 'FLAIR (fluid nulled)', opts: ['STIR (fat nulled)', 'FLAIR (fluid nulled)', 'T1 IR', 'MP-RAGE'], why: `TI 1700–2200 with TR 6000+ nulls CSF → FLAIR.`, src: `${PS}, slides 15–16` }; },
+  () => { const TI = rnd(8, 16) * 50, TR = rnd(20, 30) * 100, TE = rnd(10, 20); return { q: `Inversion recovery at 1.5 T, TI ${TI} ms, TR ${TR} ms, TE ${TE} ms`, right: 'T1 IR', opts: ['STIR (fat nulled)', 'FLAIR (fluid nulled)', 'T1 IR', 'MP-RAGE'], why: `TI 400–800, TR 2000+, short TE 10–20 → heavily T1-weighted IR (pediatric brain).`, src: `${PS}, slide 16` }; },
+];
+
+// ---------- timing diagrams ----------
+// Schematic diagrams in the style of the deck's handout pages: RF, slice (Gz), phase (Gy), read (Gx) and signal lanes,
+// time running left to right. Each lists the telltales a student should look for.
+const LANES = ['RF', 'Gz slice', 'Gy phase', 'Gx read', 'Signal'], DW = 640, LH = 52, X0 = 70;
+function diagram(spec) {
+  const X = t => X0 + t / 100 * (DW - X0 - 10), Y = (lane, a = 0) => 22 + lane * LH + LH / 2 - a * (LH / 2 - 6);
+  const ink = cssVar('--ink'), mut = cssVar('--muted'), acc = cssVar('--accent');
+  let s = LANES.map((n, i) => `<text x="4" y="${Y(i) + 4}" style="font-weight:700">${n}</text><line x1="${X0}" y1="${Y(i)}" x2="${DW - 6}" y2="${Y(i)}" stroke="${mut}" stroke-width=".6" opacity=".6"/>`).join('');
+  const trap = (l, t0, t1, a, col = ink) => { const r = Math.min(1.2, (t1 - t0) / 4); return `<path d="M${X(t0)},${Y(l)} L${X(t0 + r)},${Y(l, a)} L${X(t1 - r)},${Y(l, a)} L${X(t1)},${Y(l)}" fill="${col}" fill-opacity=".18" stroke="${col}" stroke-width="1.4"/>`; };
+  for (const e of spec) {
+    const [k, ...a] = e;
+    if (k === 'rf') { const [t, label, big] = a, h = big ? .95 : .6, w = big ? 3 : 2.2;
+      let d = ''; for (let i = 0; i <= 40; i++) { const u = (i / 40 - .5) * 2, x = X(t + u * w), v = u === 0 ? 1 : Math.sin(u * 3 * Math.PI) / (u * 3 * Math.PI); d += (i ? 'L' : 'M') + x.toFixed(1) + ',' + Y(0, h * v).toFixed(1); }
+      s += `<path d="${d}" fill="none" stroke="${acc}" stroke-width="1.8"/><text x="${X(t)}" y="${Y(0, 1) - 4}" text-anchor="middle" style="fill:${acc};font-weight:700">${label}</text>`; }
+    if (k === 'trap') s += trap(...a);
+    if (k === 'table') { const [l, t0, t1, flip] = a; for (const v of [.75, .5, .25, -.25, -.5, -.75]) s += trap(l, t0, t1, flip ? -v : v, mut); s += trap(l, t0, t1, 0.0001, ink); }
+    if (k === 'blips') { const [l, ts] = a; for (const t of ts) s += trap(l, t - .6, t + .6, .35); }
+    if (k === 'echo') { const [t, amp = .8, w = 4] = a; let d = ''; for (let i = 0; i <= 50; i++) { const u = (i / 50 - .5) * 2, v = Math.cos(u * 5 * Math.PI) * Math.exp(-u * u * 3); d += (i ? 'L' : 'M') + X(t + u * w).toFixed(1) + ',' + Y(4, amp * v).toFixed(1); } s += `<path d="${d}" fill="none" stroke="${ink}" stroke-width="1.4"/>`; }
+    if (k === 'span') { const [l, t0, t1, label] = a, y = Y(l) + LH / 2 - 8; s += `<line x1="${X(t0)}" y1="${y}" x2="${X(t1)}" y2="${y}" stroke="${mut}" stroke-dasharray="3 3"/><text x="${(X(t0) + X(t1)) / 2}" y="${y - 3}" text-anchor="middle">${label}</text>`; }
+    if (k === 'note') { const [l, t, label] = a; s += `<text x="${X(t)}" y="${Y(l) + LH / 2 + 1}" text-anchor="middle" style="fill:${acc}">${label}</text>`; }
+  }
+  return `<svg class="chart" viewBox="0 0 ${DW} ${22 + LANES.length * LH + 6}" role="img" aria-label="Pulse sequence timing diagram">${s}</svg>`;
+}
+const ss = (t, w = 3) => [['trap', 1, t - w, t + w, .7], ['trap', 1, t + w, t + w + 3, -.5]];   // slice select with its rephasing lobe
+const DIAGRAMS = {
+  'Conventional spin echo': { src: `${PS}, slides 17–23`, why: 'One 90° and one 180° pulse; crushers bookend the 180°; one phase-encode step, then a single echo at TE.',
+    spec: [['rf', 6, '90°', 1], ...ss(6), ['table', 2, 14, 22], ['trap', 3, 14, 22, .6], ['rf', 40, '180°', 1], ['trap', 1, 31, 36, .9], ['trap', 1, 37, 43, .6], ['trap', 1, 44, 49, .9], ['note', 1, 33.5, 'crushers'],
+      ['trap', 3, 62, 86, .6], ['echo', 74], ['echo', 10, .35, 3], ['span', 4, 6, 74, 'TE']] },
+  'Fast spin echo': { src: `${PS}, slides 25–29`, why: 'One 90° pulse, then a train of 180° pulses with an echo after each; the phase-encode step changes before every echo (and rewinds after).',
+    spec: [['rf', 4, '90°', 1], ...ss(4, 2), ...[14, 34, 54, 74].flatMap((t, i) => [['rf', t, '180°', 1], ['trap', 1, t - 2, t + 2, .7], ['table', 2, t + 3, t + 5], ['table', 2, t + 15.5, t + 17.5, true], ['trap', 3, t + 6, t + 14, .6], ['echo', t + 10, .8 - i * .15, 3]])] },
+  'Dual-echo spin echo': { src: `${PS}, slides 20 and 27`, why: 'Two 180° pulses and two echoes (short TE → PD, long TE → T2), but only ONE phase-encode step: each echo fills the same line of its own k-space. FSE would step Gy before every echo.',
+    spec: [['rf', 5, '90°', 1], ...ss(5, 2), ['table', 2, 11, 17], ['trap', 3, 11, 17, .6], ['rf', 20, '180°', 1], ['trap', 1, 18, 22, .7], ['trap', 3, 29, 41, .6], ['echo', 35, .9, 3.5], ['span', 4, 5, 35, 'TE 1 (PD)'],
+      ['rf', 58, '180°', 1], ['trap', 1, 56, 60, .7], ['trap', 3, 80, 96, .6], ['echo', 88, .5, 3.5], ['span', 0, 5, 88, 'TE 2 (T2)']] },
+  'Inversion recovery (STIR / FLAIR)': { src: `${PS}, slides 7–16`, why: 'A 180° inversion pulse first, then a wait (TI), then the usual 90°–180° spin echo.',
+    spec: [['rf', 6, '180°', 1], ['trap', 1, 3, 9, .7], ['span', 0, 6, 40, 'TI'], ['rf', 40, '90°', 1], ...ss(40, 2.5), ['table', 2, 46, 52], ['trap', 3, 46, 52, .6], ['rf', 62, '180°', 1], ['trap', 1, 59, 65, .7], ['trap', 3, 76, 94, .6], ['echo', 85]] },
+  'Spoiled GRE (SPGR)': { src: `${GD}, slides 7, 16, 22 and 39`, why: 'A partial flip α and no 180°; the echo comes from a bipolar readout (negative then positive Gx); a spoiler gradient after the echo destroys Mss before the next α.',
+    spec: [['rf', 6, 'α', 0], ...ss(6, 2.5), ['table', 2, 13, 20], ['trap', 3, 13, 20, -.6], ['trap', 3, 21, 41, .6], ['echo', 31], ['trap', 1, 46, 62, 1], ['note', 1, 54, 'spoiler'], ['rf', 84, 'α', 0], ...ss(84, 2.5), ['span', 0, 6, 84, 'TR']] },
+  'Coherent GRE (GRASS)': { src: `${GD}, slides 19–20 and 38`, why: 'A partial flip α with a bipolar readout; after the echo a rewinder on Gy (equal and opposite to that TR’s phase step) keeps Mss coherent. No spoiler.',
+    spec: [['rf', 6, 'α', 0], ...ss(6, 2.5), ['table', 2, 13, 20], ['trap', 3, 13, 20, -.6], ['trap', 3, 21, 41, .6], ['echo', 31], ['table', 2, 44, 51, true], ['note', 2, 47.5, 'rewinder'], ['rf', 84, 'α', 0], ...ss(84, 2.5), ['span', 0, 6, 84, 'TR']] },
+  'Balanced SSFP (FIESTA)': { src: `${GD}, slide 18`, why: 'A partial flip α with every gradient rewound: slice, phase and read each balance to zero within the TR (“fully rewound”).',
+    spec: [['rf', 6, 'α', 0], ['trap', 1, 2, 3, -.5], ...ss(6, 2.5), ['table', 2, 13, 20], ['trap', 3, 13, 20, -.6], ['trap', 3, 21, 41, .6], ['trap', 3, 42, 49, -.6], ['echo', 31], ['table', 2, 42, 49, true], ['trap', 1, 50, 53, -.5], ['note', 3, 45.5, 'rewound'], ['rf', 62, 'α', 0], ...ss(62, 2.5), ['span', 0, 6, 62, 'TR']] },
+  'Single-shot EPI': { src: `${GD}, slide 41`, why: 'One 90° (and here one 180°); then the read gradient oscillates back and forth with small phase blips, collecting the whole echo train in one shot.',
+    spec: [['rf', 5, '90°', 1], ...ss(5, 2), ['rf', 20, '180°', 1], ['trap', 1, 18, 22, .7], ...Array.from({ length: 12 }, (_, i) => ['trap', 3, 30 + i * 5.6, 35 + i * 5.6, i % 2 ? -.6 : .6]), ['blips', 2, Array.from({ length: 11 }, (_, i) => 35.3 + i * 5.6)],
+      ...Array.from({ length: 12 }, (_, i) => ['echo', 32.5 + i * 5.6, .8 * Math.exp(-Math.abs(i - 6) / 4), 1.8]), ['note', 2, 64, 'phase blips']] },
+  'MP-RAGE': { src: `${GD}, slide 25`, why: 'A 180° preparation pulse and a TI, then a rapid train of small α pulses with short gradient-echo readouts.',
+    spec: [['rf', 5, '180°', 1], ['trap', 1, 2, 8, .7], ['span', 0, 5, 30, 'TI'], ...[30, 40, 50, 60, 70, 80, 90].flatMap(t => [['rf', t, 'α', 0], ['trap', 1, t - 1.5, t + 1.5, .6], ['trap', 2, t + 2, t + 3.5, .4], ['trap', 3, t + 3.5, t + 8, .5], ['echo', t + 5.8, .45, 1.6]])] },
+};
+
+// ---------- Advanced Scanning Features (the third Exam IV lecture) ----------
+const AF = 'Advanced Scanning Features';
+// [feature, clue, slide, group]; distractors come from the same group first
+const FEATURES = [
+  ['Fractional NEX', 'Fills part of k-space top to bottom (at least about 51% of the lines) and uses symmetry to assume the rest.', 'slide 5', 'k'],
+  ['Fractional NEX', 'Costs SNR, and corrupted data becomes a bigger share of the whole; best kept for localizers and breath-holds.', 'slide 6', 'k'],
+  ['Fractional echo', 'Samples only the right side of each echo and assumes the left, shortening the minimum TE.', 'slide 9', 'k'],
+  ['Fractional echo', 'Also reduces flow artifact, and is built into GE’s FSPGR to emphasize T1 weighting.', 'slide 9', 'k'],
+  ['Fractional RF', 'Delivers only part of the RF sinc pulse to shorten TE; limited gains, rarely used clinically.', 'slide 9', 'k'],
+  ['Rectangular FOV', 'Fewer phase steps for a shorter scan, while frequency-direction resolution is kept or even increased.', 'slide 10', 'k'],
+  ['Parallel imaging (SENSE)', 'Unfolds aliased, reduced-FOV images after the FFT using coil sensitivity maps.', 'slides 29–30', 'k'],
+  ['Parallel imaging (GRAPPA)', 'Works in the frequency domain, replacing the missing k-space lines before reconstruction; handles noise more efficiently.', 'slide 29', 'k'],
+  ['No Phase Wrap', 'Doubles the phase FOV and phase steps, then halves the NEX: no wrap, little change in time or SNR, more motion artifact.', 'slide 11', 'w'],
+  ['Partial phase oversampling', 'Adds just enough extra phase lines to avoid aliasing; keeps the NEX, so it adds time and SNR.', 'slide 11', 'w'],
+  ['Saturation band', 'A 90° prep pulse placed with selection gradients, so tissue in an area gives no signal; reduces flow and motion artifact.', 'slide 13', 's'],
+  ['FATSAT', 'A 90° prep pulse tuned 220 Hz off water (1.5 T); gadolinium friendly but needs a clean B0 field.', 'slide 14', 's'],
+  ['SPIR / SPAIR', 'An inversion pulse tuned to fat’s Larmor frequency only, so contrast enhancement is not suppressed.', 'slide 19', 's'],
+  ['STIR', 'A non-selective 180° inversion with TI about 150 ms; not for use after gadolinium.', 'slide 20', 's'],
+  ['FLAIR', 'A non-selective 180° inversion with a long TI; used for periventricular lesions and staging CVA.', 'slide 20', 's'],
+  ['Magnetization transfer', 'RF aimed 1000–2000 Hz off the free-water peak saturates protein-bound water, which passes the saturation to free water.', 'slide 18', 's'],
+  ['Magnetization transfer', 'Used in TOF angiography, and seen as an FSE artifact from the many 180° pulses.', 'slide 18', 's'],
+  ['Variable receive bandwidth', 'A narrower rBW on the second echo of a dual spin echo to boost its weaker signal.', 'slide 15', 'h'],
+  ['Ramp sampling', 'Acquiring signal while the gradient is still being built, not only on its flat top.', 'slide 23', 'h'],
+  ['SS-FSE (HASTE)', 'Acquires all of k-space in one TR using ½ NEX; fetal or breath-hold imaging.', 'slide 23', 'h'],
+  ['3D FSE', 'Excites the whole slab for true T2 weighting with an isotropic volume; liver, MRCP.', 'slide 23', 'h'],
+  ['GRE-EPI', 'Rapid gradient reversals and no 180° pulse: the fastest, but severe susceptibility and distortion.', 'slide 24', 'e'],
+  ['SE-EPI', 'At least one 180° pulse refocuses inhomogeneity and chemical shift (true T2W); slightly slower, more SAR.', 'slide 24', 'e'],
+  ['Single-shot EPI', 'All of k-space in one excitation: freezes larger motion, but T2* blurring and chemical shift so extreme it needs FATSAT.', 'slide 24', 'e'],
+  ['Multi-shot EPI', 'k-space in segments over a few TRs: less blurring and distortion, more sensitive to motion between shots.', 'slide 24', 'e'],
+  ['Diffusion (DWI)', 'Strong bipolar gradients in several directions sense Brownian motion; trapped water in cytotoxic edema stays bright.', 'slide 25', 'f'],
+  ['Diffusion (DWI)', 'Its b-value, in s/mm², rises with steeper gradients applied closer together.', 'slide 26', 'f'],
+  ['Perfusion with a contrast bolus (DSC / DCE)', 'Tracks a gadolinium bolus in real time through its T2* or T1 effect to measure rCBF and rCBV.', 'slide 27', 'f'],
+  ['Arterial spin labeling (ASL)', 'Heavy RF saturation pulses tag incoming blood, and the tag is tracked through the tissue: perfusion with no contrast.', 'slide 27', 'f'],
+  ['BOLD fMRI', 'GRE-EPI maps the brief susceptibility changes as active brain uses O2 (oxy- vs deoxyhemoglobin).', 'slide 28', 'f'],
+  ['MR spectroscopy', 'A chemical profile of metabolite peaks from selected voxels, best above 2 T where the peaks separate.', 'slide 31', 'f'],
+];
+// Slide 20, the tissue suppression summary
+const SUPP_COLS = [['sel', 'Selection'], ['gd', 'Gadolinium safe'], ['app', 'Application']];
+const SUPP_TABLE = [
+  { name: 'STIR', sel: 'Non-selective 180° IR pulse, TI ≈ 150 ms', gd: 'No: it nulls the contrast', app: 'Bone marrow imaging, edema, tumors' },
+  { name: 'FATSAT', sel: '90° prep pulse 220 Hz off resonance', gd: 'Yes, but it needs a clean B0 field', app: 'Most post-contrast sequences' },
+  { name: 'SPIR', sel: '180° inversion pulse 220 Hz off resonance', gd: 'Yes; also sensitive to frequency distortion', app: 'Clean fat suppression with contrast' },
+  { name: 'FLAIR', sel: 'Non-selective 180° pulse, TI ≈ 2500 ms', gd: 'Yes? (meningitis)', app: 'Periventricular lesions, staging CVA' },
+];
+const SUPPRESS = [
+  { q: 'The patient has just had gadolinium. Which fat suppression must be avoided?', opts: ['STIR', 'FATSAT', 'SPIR', 'Saturation band'], right: 'STIR', why: 'STIR’s non-selective inversion also inverts (and nulls) gadolinium-enhanced tissue, whose T1 is shortened toward fat’s. FATSAT and SPIR are tuned to fat’s frequency and spare the enhancement.', src: 'slides 19–20' },
+  { q: 'Fat suppression is needed next to a hip prosthesis, where B0 is badly distorted. No contrast is given.', opts: ['STIR', 'FATSAT', 'SPIR', 'Magnetization transfer'], right: 'STIR', why: 'FATSAT and SPIR are tuned to fat’s frequency, so B0 inhomogeneity throws them off. STIR’s inversion is non-selective and nulls fat by its T1, so it still works.', src: 'slides 14 and 20' },
+  { q: 'Lesions sit right next to the ventricles and need to stand out from the CSF.', opts: ['FLAIR', 'STIR', 'FATSAT', 'Saturation band'], right: 'FLAIR', why: 'FLAIR’s long TI nulls CSF, so periventricular lesions show against it.', src: 'slide 20' },
+  { q: 'Flow artifact from blood entering the slices from above needs to be reduced.', opts: ['Saturation band', 'FATSAT', 'STIR', 'FLAIR'], right: 'Saturation band', why: 'A spatial SAT band placed over the incoming vessels saturates that blood before it enters, reducing flow and motion artifact (at the cost of extra SAR and time).', src: 'slide 13' },
+  { q: 'Background brain tissue should be darkened so vessels stand out on a TOF MRA.', opts: ['Magnetization transfer', 'FATSAT', 'STIR', 'Saturation band'], right: 'Magnetization transfer', why: 'MT pulses saturate protein-bound water, lowering signal from brain tissue but not from blood. It is usually seen in TOF angiography.', src: 'slide 18' },
+  { q: 'A fast post-contrast breast or abdomen scan needs clean fat suppression with an inversion pulse that spares the enhancement.', opts: ['SPIR', 'STIR', 'FLAIR', 'Magnetization transfer'], right: 'SPIR', why: 'SPIR (SPAIR) tunes its inversion pulse to fat’s Larmor frequency only, so enhancement isn’t suppressed. It is typically used in fast abdominal or breast imaging after contrast.', src: 'slide 19' },
+  { q: 'Bone marrow edema needs to be seen on a non-contrast scan of a large, off-center FOV.', opts: ['STIR', 'FATSAT', 'SPIR', 'FLAIR'], right: 'STIR', why: 'STIR is the summary table’s choice for bone marrow, edema and tumors, and it doesn’t depend on a clean B0 field the way FATSAT and SPIR do.', src: 'slides 14 and 20' },
+];
+// What a change does: dir is 'Increases', 'Decreases' or 'Stays about the same'
+const TRADES = [
+  { change: 'Fractional NEX (½ NEX instead of 1)', prop: 'scan time', dir: 'Decreases', why: 'Only part of k-space is filled; symmetry assumes the rest.', src: 'slide 5' },
+  { change: 'Fractional NEX (½ NEX instead of 1)', prop: 'SNR', dir: 'Decreases', why: 'Fewer phase-encode lines are collected, so there is an SNR penalty.', src: 'slide 6' },
+  { change: 'Fractional echo', prop: 'the minimum TE', dir: 'Decreases', why: 'Sampling only the right side of the echo shortens the minimum TE, and with it the scan.', src: 'slide 9' },
+  { change: 'Rectangular FOV (shorter in the phase direction)', prop: 'scan time', dir: 'Decreases', why: 'Fewer phase steps are needed, so rectangular FOVs are a common way to reduce scan time.', src: 'slide 10' },
+  { change: 'No Phase Wrap', prop: 'scan time', dir: 'Stays about the same', why: 'Phase FOV and steps double, but NEX halves, so the time barely changes.', src: 'slide 11' },
+  { change: 'No Phase Wrap', prop: 'SNR', dir: 'Stays about the same', why: 'NPW eliminates wrap without significant change to scan time or SNR.', src: 'slide 11' },
+  { change: 'No Phase Wrap', prop: 'motion artifact', dir: 'Increases', why: 'With the NEX halved, motion artifacts are more dominant.', src: 'slide 11' },
+  { change: 'Partial phase oversampling', prop: 'scan time', dir: 'Increases', why: 'It adds phase lines without lowering the NEX, so it adds time (and SNR).', src: 'slide 11' },
+  { change: 'Partial phase oversampling', prop: 'SNR', dir: 'Increases', why: 'The extra lines are acquired at the same NEX, adding SNR (and time).', src: 'slide 11' },
+  { change: 'Adding saturation bands', prop: 'SAR', dir: 'Increases', why: 'Each SAT band is an extra 90° RF pulse, adding RF deposition.', src: 'slide 13' },
+  { change: 'Adding saturation bands', prop: 'flow and motion artifact', dir: 'Decreases', why: 'Saturated tissue in the band gives no signal, so it can’t ghost across the image.', src: 'slide 13' },
+  { change: 'Adding FATSAT', prop: 'SAR', dir: 'Increases', why: 'FATSAT is a globally applied extra RF pulse, adding RF deposition.', src: 'slide 14' },
+  { change: 'Narrower receive bandwidth on the second echo of a dual spin echo', prop: 'that echo’s SNR', dir: 'Increases', why: 'A narrower rBW gives the weaker second echo a slight SNR boost.', src: 'slide 15' },
+  { change: 'Narrower receive bandwidth on the second echo of a dual spin echo', prop: 'chemical shift artifact', dir: 'Increases', why: 'Chemical shift increases slightly, but it goes unseen on the T2 CSE.', src: 'slide 15' },
+  { change: 'Fast spin echo instead of conventional spin echo', prop: 'susceptibility artifact', dir: 'Decreases', why: 'The repeated 180° pulses smooth out susceptibility: good near implants, but hemorrhage can be missed.', src: 'slide 8' },
+  { change: 'Fast spin echo instead of conventional spin echo', prop: 'the brightness of fat on T2', dir: 'Increases', why: 'The repeated 180° pulses disrupt J-coupling, so fat stays in phase and bright.', src: 'slide 8' },
+  { change: 'Longer echo train on a PD fast spin echo', prop: 'CSF brightness', dir: 'Increases', why: 'Late long-TE echoes add hyperintensity to CSF, giving impure PD weighting.', src: 'slide 8' },
+  { change: 'Higher parallel imaging acceleration factor (R)', prop: 'scan time', dir: 'Decreases', why: 'More phase lines are skipped.', src: 'slide 30' },
+  { change: 'Higher parallel imaging acceleration factor (R)', prop: 'SNR', dir: 'Decreases', why: 'R adds speed but diminishes SNR.', src: 'slide 30' },
+  { change: 'A higher g-factor', prop: 'SNR', dir: 'Decreases', why: 'g measures noise amplification from the coil geometry; g = 1 is ideal for SNR.', src: 'slide 30' },
+  { change: 'Multi-shot EPI instead of single-shot', prop: 'blurring and distortion', dir: 'Decreases', why: 'Shorter echo trains reduce blurring and distortion.', src: 'slide 24' },
+  { change: 'Multi-shot EPI instead of single-shot', prop: 'sensitivity to motion', dir: 'Increases', why: 'Motion between the shots can corrupt the segmented k-space.', src: 'slide 24' },
+  { change: 'SE-EPI instead of GRE-EPI', prop: 'SAR', dir: 'Increases', why: 'The 180° refocusing pulse produces higher SAR.', src: 'slide 24' },
+  { change: 'SE-EPI instead of GRE-EPI', prop: 'susceptibility distortion', dir: 'Decreases', why: 'The 180° pulse refocuses inhomogeneities and chemical shift.', src: 'slide 24' },
+  { change: 'A higher b-value', prop: 'sensitivity to fine water motion', dir: 'Increases', why: 'Steeper or closer gradients (higher b) track finer motion of the water molecules.', src: 'slide 26' },
+  { change: 'A higher b-value', prop: 'CSF signal', dir: 'Decreases', why: 'Free-moving CSF dephases, so it disappears first as b rises (b = 0 looks almost T2 weighted).', src: 'slide 26' },
+  { change: 'MR spectroscopy at higher field strength', prop: 'separation between metabolite peaks', dir: 'Increases', why: 'High-field magnets separate the chemical peaks, revealing some that would otherwise merge.', src: 'slide 31' },
+];
+
+// ---------- drill state ----------
+const lc = s => /^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s;   // lower-case the first word, keep acronyms (GRE, SSFP, Mss)
+const SEQ_KEY = 'physics-seq';
+const seqStats = JSON.parse(localStorage.getItem(SEQ_KEY) || '{}');   // { mode: {n, r}, miss: {itemKey: count} }
+seqStats.miss ??= {};
+const saveSeq = () => localStorage.setItem(SEQ_KEY, JSON.stringify(seqStats));
+const SEQ_MODES = { name: 'Name the sequence', diagram: 'Timing diagrams', vendor: 'Vendor names', table: 'Vendor table', weight: 'Weighting',
+  feature: 'Scanning features', suppress: 'Fat & fluid suppression', trade: 'Trade-offs' };
+let seqMode = 'name', seqQ = null, seqDone = false, seqSince = 0;
+// A missed item comes back after a few questions; otherwise items are picked at random, missed ones more often.
+function pickItem(keys) {
+  const due = keys.filter(k => seqStats.miss[k] > 0);
+  if (due.length && seqSince >= 3) { seqSince = 0; return pick(due); }
+  seqSince++;
+  const w = keys.map(k => 1 + 3 * (seqStats.miss[k] || 0)), tot = w.reduce((a, b) => a + b, 0);
+  let r = Math.random() * tot; for (let i = 0; i < keys.length; i++) if ((r -= w[i]) < 0) return keys[i];
+  return keys[keys.length - 1];
+}
+function distractors(right, pool, groupOf, n = 3) {
+  const same = shuffle(pool.filter(x => x !== right && groupOf(x) === groupOf(right))), other = shuffle(pool.filter(x => x !== right && groupOf(x) !== groupOf(right)));
+  return shuffle([right, ...[...same.slice(0, 2), ...other, ...same.slice(2)].slice(0, n)]);
+}
+const SEQ_GEN = {
+  name() {
+    const i = +pickItem(CLUES.map((_, i) => 'c' + i).map(k => k)).slice(1), [right, clue, src] = CLUES[i];
+    return { key: 'c' + i, q: clue, ask: 'Which sequence is this?', opts: distractors(right, Object.keys(SEQS), x => SEQS[x]), right, why: '', src };
+  },
+  diagram() {
+    const name = pickItem(Object.keys(DIAGRAMS)), d = DIAGRAMS[name];
+    return { key: 'd:' + name, html: diagram(d.spec), ask: 'Which sequence does this timing diagram show?', opts: distractors(name, Object.keys(DIAGRAMS), x => SEQS[x] || (/GRE|SSFP|EPI|RAGE/.test(x) ? 'gre' : 'se')), right: name, why: d.why, src: d.src };
+  },
+  vendor() {
+    const all = VENDOR.flatMap(v => VENDORS.flatMap(ven => v[ven].map(n => ({ n, ven, v })))).filter((x, i, a) => a.findIndex(y => y.n === x.n && y.v === x.v) === i);
+    const style = pick(['fam', 'fam', 'name', 'who']);
+    if (style === 'fam') {   // name → family
+      const k = pickItem([...new Set(all.filter(y => y.n !== y.v.fam).map(y => 'v:' + y.n))]), x = all.find(y => 'v:' + y.n === k);
+      return { key: 'v:' + x.n, q: x.n, ask: 'What kind of sequence is this vendor name?', opts: distractors(x.v.fam, VENDOR.map(v => v.fam), f => /GRE|SSFP/.test(f) ? 'g' : 's', 3), right: x.v.fam,
+        why: `${x.n} is ${x.ven === 'Philips' && x.n === 'TSE' ? 'Siemens’ and Philips’' : x.ven + '’s'} name for ${lc(x.v.fam)} (${lc(x.v.det)})${NOTES[x.n] ? '; ' + NOTES[x.n] : ''}.`, src: x.v.src };
+    }
+    if (style === 'name') {  // family + vendor → name; distractors: other vendors' names for the same family first
+      const v = pick(VENDOR), ven = pick(['GE', 'GE', 'Siemens', 'Philips']), right = v[ven][0];
+      const pool = [...new Set([...VENDORS.flatMap(o => v[o]), ...VENDOR.flatMap(u => u[ven])])].filter(n => !v[ven].includes(n));
+      return { key: `n:${v.fam}:${ven}`, q: `${v.fam} (${lc(v.det)})`, ask: `What does ${ven} call it?`, opts: shuffle([right, ...shuffle(pool).slice(0, 3)]), right,
+        why: `${VENDORS.map(o => `${o}: ${v[o].join(' / ')}`).join(' · ')}${ven === 'GE' ? ' (ARRT mostly uses GE terms)' : ''}.`, src: v.src };
+    }
+    const x = pick(all.filter(y => !(y.n === 'TSE')));   // whose name is it?
+    return { key: 'w:' + x.n, q: x.n, ask: 'Which vendor uses this name?', opts: ['GE', 'Siemens', 'Philips'], right: x.ven,
+      why: `${x.n} is ${x.ven}’s name for ${lc(x.v.fam)}. ${VENDORS.map(o => `${o}: ${x.v[o].join(' / ')}`).join(' · ')}.`, src: x.v.src };
+  },
+  weight() {
+    const w = pick(WEIGHTS)();
+    return { key: null, q: w.q, ask: 'What weighting (or which IR sequence) is this?', opts: w.opts, right: w.right, why: w.why, src: w.src };
+  },
+  feature() {
+    const i = +pickItem(FEATURES.map((_, i) => 'f' + i)).slice(1), [right, clue, src] = FEATURES[i], grp = Object.fromEntries(FEATURES.map(f => [f[0], f[3]]));
+    return { key: 'f' + i, q: clue, ask: 'Which scanning feature is this?', opts: distractors(right, Object.keys(grp), x => grp[x]), right, why: '', src: `${AF}, ${src}` };
+  },
+  suppress() {
+    const k = pickItem([...SUPPRESS.map((_, i) => 's' + i), ...SUPP_TABLE.flatMap(r => SUPP_COLS.map(c => `t:${r.name}:${c[0]}`))]);
+    if (k[0] === 's') { const s = SUPPRESS[+k.slice(1)]; return { key: k, q: s.q, ask: 'Which technique?', opts: shuffle(s.opts), right: s.right, why: s.why, src: `${AF}, ${s.src}` }; }
+    const [, name, col] = k.split(':'), r = SUPP_TABLE.find(r => r.name === name), [, label] = SUPP_COLS.find(c => c[0] === col);
+    const row = `${r.name}: ${SUPP_COLS.map(([c, l]) => `${l.toLowerCase()} ${r[c]}`).join('; ')}.`;
+    if (Math.random() < .5) return { key: k, q: `${label}: ${r[col]}`, ask: 'Which technique is this, in the tissue suppression summary?', opts: shuffle(SUPP_TABLE.map(r => r.name)), right: r.name, why: row, src: `${AF}, slide 20` };
+    return { key: k, q: r.name, ask: `${label}?`, opts: shuffle(SUPP_TABLE.map(r => r[col])), right: r[col], why: row, src: `${AF}, slide 20` };
+  },
+  trade() {
+    const i = +pickItem(TRADES.map((_, i) => 't' + i)).slice(1), t = TRADES[i];
+    return { key: 't' + i, q: t.change, ask: `What happens to ${t.prop}?`, opts: ['Increases', 'Decreases', 'Stays about the same'], right: t.dir, why: t.why, src: `${AF}, ${t.src}` };
+  },
+};
+
+function renderSeqModes() {
+  $('seqModes').innerHTML = Object.entries(SEQ_MODES).map(([k, n]) => { const s = seqStats[k]; return `<button class="btn ${k === seqMode ? 'on' : ''}" data-m="${k}">${n}${s ? ` <span class="score">${s.r}/${s.n}</span>` : ''}</button>`; }).join('');
+}
+$('seqModes').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b) return; seqMode = b.dataset.m; seqSince = 0; renderSeqModes(); newSeq(); });
+function seqRecord(key, ok, n = 1, r = ok ? 1 : 0) {
+  const s = seqStats[seqMode] ??= { n: 0, r: 0 }; s.n += n; s.r += r;
+  if (key) { if (ok) { if (seqStats.miss[key]) seqStats.miss[key]--; if (!seqStats.miss[key]) delete seqStats.miss[key]; } else seqStats.miss[key] = (seqStats.miss[key] || 0) + 1; }
+  saveSeq(); renderSeqModes();
+}
+function newSeq() {
+  seqDone = false;
+  const el = $('seqCard');
+  if (seqMode === 'table') return vendorTable(el);
+  seqQ = SEQ_GEN[seqMode]();
+  el.innerHTML = `<h3>${esc(SEQ_MODES[seqMode])}</h3>${seqQ.html ? `<div style="max-width:720px">${seqQ.html}</div>` : `<p class="q"><b>${esc(seqQ.q)}</b></p>`}
+    <p style="margin:8px 0">${esc(seqQ.ask)}</p><div class="opts">${seqQ.opts.map((o, i) => `<button data-o="${i}"><b>${i + 1}</b>&nbsp; ${esc(o)}</button>`).join('')}</div>
+    <div id="seqFb"></div><div class="row" style="margin-top:12px"><button class="btn" id="seqNext">${seqDone ? 'Next' : 'Skip'}</button></div>`;
+  el.querySelector('.opts').onclick = e => { const b = e.target.closest('[data-o]'); if (b) answerSeq(+b.dataset.o); };
+  $('seqNext').onclick = newSeq;
+}
+function answerSeq(i) {
+  if (seqDone || !seqQ) return; seqDone = true;
+  const el = $('seqCard'), ok = seqQ.opts[i] === seqQ.right;
+  seqRecord(seqQ.key, ok);
+  for (const b of el.querySelectorAll('[data-o]')) { const o = seqQ.opts[+b.dataset.o]; if (o === seqQ.right) b.classList.add('right'); else if (+b.dataset.o === i) b.classList.add('wrong'); }
+  $('seqFb').innerHTML = `<div class="result ${ok ? 'good' : 'bad'}"><b>${ok ? 'Right.' : `It's ${esc(seqQ.right)}.`}</b> ${esc(seqQ.why)}</div><p class="src" style="margin-top:6px">${esc(seqQ.src)}</p>`;
+  $('seqNext').textContent = 'Next'; $('seqNext').focus();
+}
+function vendorTable(el) {
+  const names = [...new Set(VENDOR.flatMap(v => VENDORS.flatMap(o => v[o].length > 1 ? [v[o].join(' / ')] : v[o])))].sort((a, b) => a.localeCompare(b));
+  const cell = (v, o) => v[o].length > 1 ? v[o].join(' / ') : v[o][0];
+  el.innerHTML = `<h3>Vendor table</h3><p>Fill in each vendor’s name, then check. ARRT mostly uses the GE terms.</p>
+    <div style="overflow-x:auto"><table><thead><tr><th>Sequence</th>${VENDORS.map(o => `<th>${o}</th>`).join('')}</tr></thead><tbody>
+    ${VENDOR.map((v, r) => `<tr><td><b>${esc(v.fam)}</b><br><span class="src">${esc(v.det)}</span></td>${VENDORS.map((o, c) => `<td><select data-r="${r}" data-c="${c}"><option value="">—</option>${names.map(n => `<option>${esc(n)}</option>`).join('')}</select></td>`).join('')}</tr>`).join('')}
+    </tbody></table></div><div id="seqFb"></div>
+    <div class="row" style="margin-top:12px"><button class="btn primary" id="tCheck">Check</button><button class="btn" id="tReveal">Show the answers</button><button class="btn" id="tNew">Clear</button></div>
+    <p class="src" style="margin-top:8px">${GD}, slide 18 · ${PS}, slide 25</p>`;
+  const sels = [...el.querySelectorAll('select')], want = s => cell(VENDOR[+s.dataset.r], VENDORS[+s.dataset.c]);
+  const mark = s => { s.style.borderColor = s.value === want(s) ? cssVar('--good') : cssVar('--bad'); s.style.background = s.value === want(s) ? cssVar('--good-soft') : cssVar('--bad-soft'); };
+  $('tCheck').onclick = () => {
+    if (seqDone) return; const right = sels.filter(s => s.value === want(s)).length;
+    sels.forEach(mark); seqDone = true; seqRecord(null, right === sels.length, sels.length, right);
+    $('seqFb').innerHTML = `<div class="result ${right === sels.length ? 'good' : 'bad'}"><b>${right} of ${sels.length} right.</b> ${right < sels.length ? 'Red cells are wrong; “Show the answers” fills them in.' : ''}</div>`;
+  };
+  $('tReveal').onclick = () => { for (const s of sels) { if (s.value !== want(s)) { s.value = want(s); s.style.borderColor = cssVar('--mid'); s.style.background = cssVar('--mid-soft'); } } };
+  $('tNew').onclick = newSeq;
+}
+addEventListener('keydown', e => {
+  if ($('tab-seq').hidden || seqMode === 'table' || /input|select|textarea/i.test(document.activeElement.tagName)) return;
+  if (!seqDone && /^[1-4]$/.test(e.key)) answerSeq(+e.key - 1);
+  else if (seqDone && e.key === 'Enter') { e.preventDefault(); newSeq(); }
+});
+
 // ---------- tabs ----------
 function showTab(t) {
   if (!$('tab-' + t)) t = 'contrast';
   for (const b of $('tabs').children) b.classList.toggle('on', b.dataset.tab === t);
-  for (const id of ['contrast', 'time', 'formulas', 'practice']) $('tab-' + id).hidden = id !== t;
+  for (const id of ['contrast', 'time', 'formulas', 'practice', 'seq']) $('tab-' + id).hidden = id !== t;
   if (t === 'contrast') updateContrast();
   if (t === 'formulas') { updateFA(); updateErnst(); updateFW(); updateDixon(); updateFSE(); updateNull(); }
   if (t === 'practice' && !prob) { renderKinds(); newProblem(); }
+  if (t === 'seq' && !seqQ && !$('seqCard').innerHTML) { renderSeqModes(); newSeq(); }
 }
 $('tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) location.hash = b.dataset.tab; });
 addEventListener('hashchange', () => showTab(location.hash.slice(1)));
@@ -651,7 +998,7 @@ showTab(location.hash.slice(1));
 // Reload when this page changes (not while she's mid-problem).
 let ver = null;
 if (!window.STATIC_SITE) setInterval(async () => {
-  try { const v = (await (await fetch('/api/version?page=physics')).json()).version; if (ver && v !== ver && (!prob || answered)) location.reload(); ver = v; } catch {}
+  try { const v = (await (await fetch('/api/version?page=physics')).json()).version; if (ver && v !== ver && (!prob || answered) && (!seqQ || seqDone)) location.reload(); ver = v; } catch {}
 }, 4000);
 </script>
 </body>
