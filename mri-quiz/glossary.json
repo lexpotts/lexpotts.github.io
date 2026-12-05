@@ -2319,7 +2319,10 @@
   {
     "t": "receiver bandwidth",
     "a": [
-      "bandwidth"
+      "bandwidth",
+      "receive bandwidth",
+      "receive BW",
+      "rBW"
     ],
     "d": "The range of frequencies sampled. Wider bandwidth reduces metal and chemical shift artifact but lowers SNR.",
     "courses": [
@@ -5387,6 +5390,86 @@
       "blood products"
     ],
     "d": "Bleeding. Blood products cause susceptibility, which GRE shows and FSE tends to hide.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "sample time",
+    "a": [
+      "sampling time",
+      "Ts"
+    ],
+    "d": "How long the echo is recorded (sampled) during the readout, only a few milliseconds. The readout gradient is on for this time; a wider receive bandwidth shortens it.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "readout gradient",
+    "a": [
+      "readout",
+      "frequency encoding gradient",
+      "frequency encode gradient",
+      "Gx"
+    ],
+    "d": "The frequency encoding gradient (Gx), switched on while the echo is acquired so each position along it has its own frequency.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "dephasing lobe",
+    "a": [
+      "pre-dephasing lobe",
+      "dephasing gradient lobe"
+    ],
+    "d": "A negative lobe on the readout gradient before the frequency encoding lobe, so the spins come back into phase at the center of the echo (TE).",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "dB/dt",
+    "a": [],
+    "cs": true,
+    "d": "How fast the gradient field changes as it is switched. High dB/dt induces electric fields that can cause peripheral nerve stimulation (muscle twitches) and currents in implants.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "spatial frequency",
+    "a": [
+      "spatial frequencies",
+      "low spatial frequencies",
+      "high spatial frequencies"
+    ],
+    "d": "How quickly signal changes across the image. Low spatial frequencies (center of k-space) carry the bulk contrast; high ones (edges of k-space) carry fine detail and resolution.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "CNR",
+    "a": [
+      "contrast-to-noise ratio",
+      "contrast to noise ratio"
+    ],
+    "cs": true,
+    "d": "Contrast-to-noise ratio: the difference in signal between two tissues compared with the noise, i.e. how well they can be told apart.",
     "courses": [
       "Physics",
       "MRI Safety",

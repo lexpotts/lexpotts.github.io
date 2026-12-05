@@ -5,12 +5,6 @@
   "short": "upcoming exams",
   "exams": [
    {
-    "id": "procedures-exam3",
-    "exam": "Procedures Exam 3 (Limbs)",
-    "short": "Procedures Exam 3",
-    "date": "2026-12-04"
-   },
-   {
     "id": "physics-exam4",
     "exam": "Physics Exam IV (Pulse Sequences)",
     "short": "Physics Exam IV",
@@ -23,8 +17,8 @@
     "date": null
    }
   ],
-  "date": "2026-12-04",
-  "built": "2026-12-05T18:45:01.645Z",
+  "date": "2026-12-08",
+  "built": "2026-12-05T18:55:12.636Z",
   "model": "highest weight across meta.exams; see tools/exam-weights.js"
  },
  "weights": {
@@ -9081,6 +9075,110 @@
     "slide is outside the listed learning objectives (×0.85)"
    ]
   },
+  "ph-155": {
+   "w": 92,
+   "tier": "High",
+   "section": "Physics Exam IV › Earlier physics",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 92
+   },
+   "why": [
+    "Spatial Encoding: earlier lecture, but asked on the instructor's Exam 4 review Kahoot (×1.2)"
+   ]
+  },
+  "ph-156": {
+   "w": 92,
+   "tier": "High",
+   "section": "Physics Exam IV › Pulse Sequences part I",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 92
+   },
+   "why": [
+    "Pulse Sequences part I (slide 24): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
+   ]
+  },
+  "ph-157": {
+   "w": 92,
+   "tier": "High",
+   "section": "Physics Exam IV › GRE, EPI & steady state",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 92
+   },
+   "why": [
+    "GRE, EPI & steady state (slide 22): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
+   ]
+  },
+  "ph-158": {
+   "w": 100,
+   "tier": "High",
+   "section": "Physics Exam IV › GRE, EPI & steady state",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 100
+   },
+   "why": [
+    "GRE, EPI & steady state (slide 23): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)",
+    "slide note: \"Know the Hahn echo\" (SSFP) (×1.3)"
+   ]
+  },
+  "ph-159": {
+   "w": 100,
+   "tier": "High",
+   "section": "Physics Exam IV › GRE, EPI & steady state",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 100
+   },
+   "why": [
+    "GRE, EPI & steady state (slide 23): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)",
+    "slide note: \"Know the Hahn echo\" (SSFP) (×1.3)"
+   ]
+  },
+  "ph-160": {
+   "w": 92,
+   "tier": "High",
+   "section": "Physics Exam IV › Earlier physics",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 92
+   },
+   "why": [
+    "Image formation and K-Space: earlier lecture, but asked on the instructor's Exam 4 review Kahoot (×1.2)"
+   ]
+  },
+  "ph-161": {
+   "w": 79,
+   "tier": "High",
+   "section": "Physics Exam IV › GRE, EPI & steady state",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 79
+   },
+   "why": [
+    "GRE, EPI & steady state (slide 24): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)",
+    "slide is outside the listed learning objectives (×0.85)"
+   ]
+  },
+  "ph-162": {
+   "w": 92,
+   "tier": "High",
+   "section": "Physics Exam IV › Earlier physics",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 92
+   },
+   "why": [
+    "MRI Instrumentation and Equipment: earlier lecture, but asked on the instructor's Exam 4 review Kahoot (×1.2)"
+   ]
+  },
   "ph-001": {
    "w": 8,
    "tier": "Low",
@@ -9229,507 +9327,381 @@
    ]
   },
   "pr-009": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Upper Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Upper Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-010": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Upper Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Upper Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-011": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Upper Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Upper Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-012": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Upper Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Upper Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-013": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Upper Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Upper Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-014": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Upper Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Upper Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-015": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Upper Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Upper Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-016": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Upper Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Upper Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-017": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Upper Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Upper Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-018": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Upper Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Upper Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-019": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Upper Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Upper Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-020": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Upper Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Upper Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-021": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Upper Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Upper Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-022": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Upper Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Upper Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-023": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Upper Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Upper Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-024": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Upper/Lower Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Upper/Lower Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-025": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Upper/Lower Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Upper/Lower Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-026": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Upper/Lower Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Upper/Lower Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-027": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Upper/Lower Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Upper/Lower Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-028": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Upper/Lower Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Upper/Lower Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-029": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Upper/Lower Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Upper/Lower Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-030": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Upper/Lower Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Upper/Lower Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-031": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Upper/Lower Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Upper/Lower Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-032": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Upper/Lower Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Upper/Lower Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-033": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Upper/Lower Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Upper/Lower Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-034": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Upper/Lower Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Upper/Lower Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-035": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Upper/Lower Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Upper/Lower Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-036": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Upper/Lower Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Upper/Lower Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-037": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Upper/Lower Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Upper/Lower Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-038": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Upper/Lower Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Upper/Lower Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-039": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Lower Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Lower Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-040": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Lower Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Lower Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-041": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Lower Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Lower Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-042": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Lower Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Lower Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-043": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Lower Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Lower Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-044": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Lower Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Lower Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-045": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Lower Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Lower Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-046": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Lower Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Lower Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-047": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Lower Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Lower Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-048": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Lower Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Lower Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-049": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Lower Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Lower Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-050": {
-   "w": 77,
-   "tier": "High",
-   "section": "Procedures Exam 3 › Lower Limb",
-   "exam": "procedures-exam3",
-   "by": {
-    "procedures-exam3": 77
-   },
+   "w": 0,
+   "tier": "Not on exam",
+   "section": "Procedures",
+   "by": {},
    "why": [
-    "Lower Limb: one of the three limb lectures on Exam 3"
+    "not on any upcoming exam"
    ]
   },
   "pr-001": {
