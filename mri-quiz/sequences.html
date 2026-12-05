@@ -99,7 +99,19 @@ details summary{cursor:pointer;font-weight:700}
 .echo-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px;align-items:start}
 @media (max-width:900px){.echo-grid{grid-template-columns:1fr}}
 #ringSvg{max-width:380px;margin:0 auto;cursor:default}
-#big3d{max-width:520px;margin:0 auto}
+.views{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:8px}
+.views figure{margin:0;text-align:center}
+.views svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
+.views figcaption{font:700 .9rem var(--font-display)}
+.pick{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pick label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--surface);cursor:pointer;font-size:.9rem}
+.pick label.on{border-color:var(--ink);font-weight:700}
+.pick input{margin:0;accent-color:var(--accent)}
+.pick i{display:inline-block;width:11px;height:11px;border-radius:3px}
+.tis .t{position:relative;cursor:pointer;border:1px solid transparent;border-radius:10px;padding:4px 2px}
+.tis .t.sel{border-color:var(--line);background:var(--bg)}
+.tis .t .ck{position:absolute;top:4px;left:6px;width:18px;height:18px;border:1.5px solid var(--muted);border-radius:5px;font:700 13px/15px var(--font-mono);color:var(--surface);text-align:center}
+.tis .t.sel .ck{background:var(--accent);border-color:var(--accent)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -143,10 +155,14 @@ details summary{cursor:pointer;font-weight:700}
     <div class="legend" id="legend"></div>
   </div>
 
+  <div class="card">
+    <h3>Inside the magnet right now</h3>
+    <div class="pick" id="pick"></div>
+    <div class="views" id="views"></div>
+  </div>
   <div class="grid2">
     <div class="card">
-      <h3>Inside the magnet right now: <span id="focusName"></span></h3>
-      <svg class="chart" id="big3d" viewBox="0 0 440 330" role="img" aria-label="Magnetization in the rotating frame" style="cursor:default"></svg>
+      <h3>Fields on now</h3>
       <ul class="fields" id="fields"></ul>
       <p class="note">Seen in the <b>rotating frame</b>: we spin along with the protons at the Larmor frequency, so their precession around B0 is hidden and the RF field B1 sits still along x′.
         The thick arrow is the tissue's net magnetization M; the thin ones are spins in slightly different local fields (inhomogeneity). They fan out, and a 180° flips the fan over so they come back together.
@@ -158,7 +174,7 @@ details summary{cursor:pointer;font-weight:700}
     </div>
   </div>
   <div class="card">
-    <h3>Every tissue right now <span class="src">(tap one to follow it above)</span></h3>
+    <h3>Every tissue right now <span class="src">(check the ones to watch side by side above)</span></h3>
     <div class="tis" id="tis"></div>
     <h3 style="margin-top:16px">What the image shows (at the echo)</h3>
     <div id="predictBox"></div>
@@ -526,6 +542,23 @@ function weighting() {
 const LANES = ['RF', 'Gz slice', 'Gy phase', 'Gx read', 'Signal'], LH = 44, TOP = 18;
 const MZ0 = TOP + LANES.length * LH + 30, MZH = 170, MXY0 = MZ0 + MZH + 34, MXYH = 120;
 let focus = 'wm';
+let shown = (() => { try { const a = JSON.parse(localStorage.getItem('sequences-shown')); if (Array.isArray(a) && a.length) return a; } catch (e) {} return ['wm']; })();
+function toggleShown(id) {
+  if (shown.includes(id)) { if (shown.length === 1) return; shown = shown.filter(x => x !== id); if (focus === id) focus = shown[0]; }
+  else { shown = TISSUES.map(t => t.id).filter(x => x === id || shown.includes(x)); focus = id; }
+  localStorage.setItem('sequences-shown', JSON.stringify(shown));
+  renderViews(); draw(); update();
+}
+function renderViews() {
+  shown = shown.filter(id => TISSUES.some(t => t.id === id)); if (!shown.length) shown = ['wm'];
+  if (!shown.includes(focus)) focus = shown[0];
+  const cols = TISSUES.map(t => cssVar('--' + t.id)), n = shown.length, [w, h] = n === 1 ? [440, 330] : n === 2 ? [380, 300] : [330, 270];
+  $('pick').innerHTML = '<span class="src">Show:</span>' + TISSUES.map((t, i) => `<label class="${shown.includes(t.id) ? 'on' : ''}"><input type="checkbox" data-show="${t.id}"${shown.includes(t.id) ? ' checked' : ''}><i style="background:${cols[i]}"></i>${t.name}</label>`).join('');
+  $('views').innerHTML = shown.map(id => `<figure><figcaption style="color:${cols[TISSUES.findIndex(t => t.id === id)]}">${TISSUES.find(t => t.id === id).name}</figcaption><svg class="chart" data-view="${id}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Magnetization in the rotating frame" style="cursor:default"></svg></figure>`).join('');
+  $('views').style.gridTemplateColumns = n <= 3 ? `repeat(${n},minmax(0,${n === 1 ? '520px' : '1fr'}))` : '';
+  $('views').style.justifyContent = n === 1 ? 'center' : '';
+  renderViews.dim = [w, h];
+}
 const laneY = (l, a = 0) => TOP + l * LH + LH / 2 - a * (LH / 2 - 5);
 const yMz = v => MZ0 + MZH / 2 - v * (MZH / 2 - 6), yMxy = v => MXY0 + MXYH - 4 - v * (MXYH - 12);
 
@@ -621,15 +654,14 @@ function update() {
   const reveal = !hide || t < V.echoT - 1;
   const cols = TISSUES.map(t => cssVar('--' + t.id)), fi = TISSUES.findIndex(t => t.id === focus);
   const states = TISSUES.map((tis, i) => spinState(i, j));
-  const big = states[fi];
-  $('big3d').innerHTML = view3d({ size: 440, h: 330, s: 120, st: big, col: cols[fi], fan: true, labels: true, reveal });
-  $('focusName').textContent = TISSUES[fi].name;
+  const big = states[fi], [vw, vh] = renderViews.dim;
+  for (const el of $('views').querySelectorAll('[data-view]')) { const i = TISSUES.findIndex(t => t.id === el.dataset.view); el.innerHTML = view3d({ size: vw, h: vh, s: vw * .273, st: states[i], col: cols[i], fan: true, labels: true, reveal }); }
   const g = $('tis').children;
   TISSUES.forEach((tis, i) => {
     const el = g[i]; if (!el) return; const st = states[i];
     el.querySelector('svg').innerHTML = view3d({ size: 170, h: 150, s: 52, st, col: cols[i], fan: false, labels: false, reveal });
     el.querySelector('.v').textContent = `Mz ${fmt(st.net[2], 2)} · Mxy ${reveal ? fmt(st.mxy, 2) : '?'}`;
-    el.classList.toggle('on', i === fi);
+    el.classList.toggle('on', i === fi); el.classList.toggle('sel', shown.includes(tis.id));
   });
   $('fields').innerHTML = fieldsNow(t, big, reveal);
 }
@@ -718,7 +750,7 @@ function renderSteps() {
   $('steps').innerHTML = V.steps.map((st, i) => `<li data-i="${i}"><span class="t">${st.t >= 1000 ? fmt(st.t / 1000, 2) + ' s' : fmt(st.t, st.t < 20 ? 1 : 0) + ' ms'}</span><b>${st.title}</b><div class="txt">${st.text}<div class="src">${st.src}</div></div></li>`).join('');
 }
 function renderTissues() {
-  $('tis').innerHTML = TISSUES.map((t, i) => `<div class="t" data-focus="${t.id}"><svg viewBox="0 0 170 150"></svg><b>${t.name}</b><div class="v"></div></div>`).join('');
+  $('tis').innerHTML = TISSUES.map((t, i) => `<div class="t" data-focus="${t.id}"><span class="ck">✓</span><svg viewBox="0 0 170 150"></svg><b>${t.name}</b><div class="v"></div></div>`).join('');
 }
 function renderImage() {
   const hide = $('predictMode').checked && predicted === null;
@@ -756,7 +788,7 @@ function renderSeqButtons() {
   $('greEpiRow').hidden = seq !== 'epi'; $('greEpi').checked = !!p.gre;
 }
 function refresh(keepPos = false) {
-  compute(); draw(); renderSteps(); renderTissues(); renderImage();
+  compute(); renderViews(); draw(); renderSteps(); renderTissues(); renderImage();
   if (!keepPos) pos = 0;
   update();
   for (const k of SEQS[seq].params) { const el = $('s-' + k); if (el) { el.value = P[seq][k]; $('o-' + k).textContent = `${fmt(P[seq][k], 1)} ${UNIT[k]}`; } }
@@ -777,8 +809,9 @@ $('predictBox').addEventListener('click', e => {
   const st = JSON.parse(localStorage.getItem('sequences-predict') || '{"n":0,"r":0}'); st.n++; if (predicted === best) st.r++; localStorage.setItem('sequences-predict', JSON.stringify(st));
   renderImage(); update(); pos = 0; setPlaying(true);
 });
-$('tis').addEventListener('click', e => { const c = e.target.closest('[data-focus]'); if (!c) return; focus = c.dataset.focus; draw(); update(); });
-$('legend').addEventListener('click', e => { const c = e.target.closest('[data-focus]'); if (!c) return; focus = c.dataset.focus; draw(); update(); });
+$('tis').addEventListener('click', e => { const c = e.target.closest('[data-focus]'); if (!c) return; toggleShown(c.dataset.focus); });
+$('pick').addEventListener('change', e => { const c = e.target.closest('[data-show]'); if (c) toggleShown(c.dataset.show); });
+$('legend').addEventListener('click', e => { const c = e.target.closest('[data-focus]'); if (!c) return; focus = c.dataset.focus; if (!shown.includes(focus)) { toggleShown(focus); return; } draw(); update(); });
 $('playBtn').onclick = () => setPlaying(!playing);
 $('scrub').addEventListener('input', e => { setPlaying(false); pos = e.target.value / 1000; update(); });
 const jump = dir => {
