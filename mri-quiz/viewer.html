@@ -51,6 +51,16 @@ label.row input{accent-color:var(--accent);width:16px;height:16px;flex:none}
 .slider{display:grid;grid-template-columns:62px 1fr 48px;align-items:center;gap:8px;padding:3px 0;font-size:14px}
 .slider input{accent-color:var(--accent);width:100%}
 .slider output{font:500 12px var(--font-mono);color:var(--muted);text-align:right}
+.slider input:disabled{opacity:.35;cursor:not-allowed;filter:grayscale(1)}
+.slider.cut{grid-template-columns:62px 1fr 48px}
+.slider.cut label{display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+.slider.cut label input{accent-color:var(--accent);width:16px;height:16px;margin:0;flex:none}
+.slider.cut.off output{opacity:.5}
+.note:empty{display:none}
+[hidden]{display:none!important}
+details.add summary{cursor:pointer;font-size:14px;color:var(--accent);list-style:none}
+details.add summary::-webkit-details-marker{display:none}
+details.add[open] summary{margin-bottom:6px}
 .note{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 13px;font-size:14px}
 .note b{color:var(--accent)}
 .note ul{margin:6px 0 0;padding-left:18px}
@@ -150,12 +160,12 @@ a{color:var(--accent)}
       <button data-v="cor">Coronal</button>
       <button data-v="sag">Sagittal</button>
     </div>
-    <label class="row" style="margin-top:8px"><input type="checkbox" id="compare"> Compare with a second series</label>
+    <label class="row" style="margin-top:8px" id="compareRow"><input type="checkbox" id="compare"> Compare with a second series</label>
     <div id="compareWrap" hidden><div class="list" id="series2" role="group" aria-label="Second series"></div></div>
   </section>
 
-  <section>
-    <h2>Tools</h2>
+  <section id="toolSection">
+    <h2>Measure</h2>
     <div class="seg" id="tool" role="group" aria-label="Mouse tool">
       <button data-v="point" aria-pressed="true">Point</button>
       <button data-v="ruler">Ruler</button>
@@ -165,30 +175,33 @@ a{color:var(--accent)}
     <button class="btn" id="clearTools">Clear rulers and angles</button>
   </section>
 
-  <section>
+  <section id="labelSection">
     <h2>Labels</h2>
-    <form class="addrow" id="labelForm" autocomplete="off">
-      <input id="labelText" maxlength="80" placeholder="Name the spot at the crosshair" aria-label="Label name">
-      <button id="labelAdd" type="submit">Add</button>
-    </form>
-    <label class="row" style="margin-top:6px"><input type="checkbox" id="showLabels" checked> Show labels on the scan</label>
+    <label class="row" id="showLabelsRow"><input type="checkbox" id="showLabels" checked> Show labels on the scan</label>
+    <details class="add" id="labelAddBox">
+      <summary>+ Add a label at the crosshair</summary>
+      <form class="addrow" id="labelForm" autocomplete="off">
+        <input id="labelText" maxlength="80" placeholder="Name the spot at the crosshair" aria-label="Label name">
+        <button id="labelAdd" type="submit">Add</button>
+      </form>
+    </details>
     <div class="labels" id="labelList"></div>
     <div class="quiz" id="quizArea"></div>
   </section>
 
   <section>
     <h2>Reference lines</h2>
-    <label class="row"><input type="checkbox" id="lines" checked> Show crosshair in 2D views</label>
-    <label class="row"><input type="checkbox" id="lines3d" checked> Show slice planes in 3D</label>
-    <label class="row"><input type="checkbox" id="orient" checked> Orientation letters (R/L, A/P, S/I)</label>
-    <label class="row"><input type="checkbox" id="radio" checked> Radiological view (patient's left on screen right)</label>
+    <label class="row" data-need="2d"><input type="checkbox" id="lines" checked> Show crosshair in 2D views</label>
+    <label class="row" data-need="3d"><input type="checkbox" id="lines3d" checked> Show slice planes in 3D</label>
+    <label class="row" data-need="2d"><input type="checkbox" id="orient" checked> Orientation letters (R/L, A/P, S/I)</label>
+    <label class="row" data-need="2d"><input type="checkbox" id="radio" checked> Radiological view (patient's left on screen right)</label>
   </section>
 
   <section>
     <h2>Window / level</h2>
     <div class="slider"><span>Window</span><input type="range" id="ww" min="1" max="100" step="1"><output id="wwOut"></output></div>
     <div class="slider"><span>Level</span><input type="range" id="wl" min="0" max="100" step="1"><output id="wlOut"></output></div>
-    <div class="slider"><span>3D cut</span><input type="range" id="clip" min="0" max="100" step="1" value="0"><output id="clipOut">off</output></div>
+    <div class="slider cut off" id="clipRow" data-need="3d"><label title="Cut away the front of the 3D render to see inside"><input type="checkbox" id="clipOn"> 3D cut</label><input type="range" id="clip" min="0" max="100" step="1" value="50" disabled aria-label="How deep to cut"><output id="clipOut">off</output></div>
     <button class="btn" id="reset">Reset view</button>
   </section>
 
@@ -391,6 +404,7 @@ async function loadInto(nv, file, keepMM) {
   nv.updateGLVolume();
   if (keepMM) { try { const f = nv.mm2frac(keepMM); if (f.every(x => x >= 0 && x <= 1)) nv.scene.crosshairPos = f; } catch {} }
   applyView(nv);
+  if ($('clipOn').checked) applyClip();
   await syncHighlights(nv);
 }
 
@@ -410,7 +424,7 @@ async function openCase(keep) {
 }
 
 function afterLoad() {
-  updateTags(); syncSliders(); updateNote(); report(nvA);
+  updateTags(); syncSliders(); updateNote(); report(nvA); refreshPanels();
   history.replaceState(null, '', `#case=${encodeURIComponent(state.case)}&series=${encodeURIComponent(state.a)}${state.seq ? '&seq=' + state.seq : ''}`);
 }
 
@@ -424,6 +438,17 @@ function applyView(nv) {
   nv.setSliceType(v.st);
 }
 
+// Show only the controls that do something for this scan and layout.
+function refreshPanels() {
+  const v = state.view, has3d = v === '4up' || v === '3d', has2d = v !== '3d';
+  for (const el of document.querySelectorAll('[data-need]')) el.hidden = el.dataset.need === '3d' ? !has3d : !has2d;
+  $('toolSection').hidden = !has2d;          // rulers and angles are drawn on 2D slices
+  $('labelSection').hidden = !has2d;         // labels are drawn on 2D slices
+  $('compareRow').hidden = seriesOf(state.case).length < 2 && !state.compare;
+  const n = caseLabels().length;
+  $('showLabelsRow').hidden = !n;
+  if (!n && !quiz) $('labelAddBox').open = false;
+}
 function updateTags() {
   $('tagA').hidden = !state.compare;
   $('tagA').textContent = entry(state.a)?.label || '';
@@ -520,7 +545,7 @@ $('series2').onclick = async e => {
 $('layout').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   state.view = b.dataset.v; pressed($('layout'), state.view);
-  both().forEach(applyView);
+  both().forEach(applyView); refreshPanels();
 };
 $('compare').onchange = async e => {
   state.compare = e.target.checked;
@@ -532,14 +557,18 @@ $('compare').onchange = async e => {
 };
 for (const id of ['lines', 'lines3d', 'orient', 'radio']) $(id).onchange = () => both().forEach(applyView);
 $('ww').oninput = setWL; $('wl').oninput = setWL;
-$('clip').oninput = () => {
-  const c = +$('clip').value;
-  $('clipOut').textContent = c ? c + '%' : 'off';
+// 3D cut: off until checked; checking it starts halfway through the volume.
+function applyClip() {
+  const on = $('clipOn').checked, c = +$('clip').value;
+  $('clip').disabled = !on; $('clipRow').classList.toggle('off', !on);
+  $('clipOut').textContent = on ? c + '%' : 'off';
   // Cut the 3D render from the front: depth runs -0.5..0.5 across the volume; 2 = no cut.
-  for (const nv of both()) nv.setClipPlane(c ? [0.5 - c / 100, 180, 0] : [2, 0, 0]);
-};
+  for (const nv of both()) nv.setClipPlane(on && c ? [0.5 - c / 100, 180, 0] : [2, 0, 0]);
+}
+$('clipOn').onchange = () => { if ($('clipOn').checked) $('clip').value = 50; applyClip(); };
+$('clip').oninput = applyClip;
 $('reset').onclick = async () => {
-  $('clip').value = 0; $('clipOut').textContent = 'off';
+  $('clipOn').checked = false; $('clip').value = 50; applyClip();
   for (const nv of both()) { nv.setClipPlane([2, 0, 0]); nv.scene.pan2Dxyzmm = [0, 0, 0, 1]; }
   await loadInto(nvA, state.a, null);
   if (state.compare) await loadInto(nvB, state.b, null);
@@ -703,8 +732,8 @@ function renderLabels() {
       <small>${l.by === 'ref' ? 'ref' : 'yours'}</small>
       ${l.by !== 'ref' || isHost ? `<button class="del" data-id="${l.id}" title="Delete" aria-label="Delete ${esc(l.text)}">×</button>` : ''}
     </div>`).join('')
-    : '<div class="hint" style="margin:2px 0 0">No labels on this case yet. Click a structure, type its name above and press Add.</div>';
-  renderQuiz();
+    : '<div class="hint" style="margin:2px 0 0">No labels on this case yet.</div>';
+  renderQuiz(); refreshPanels();
   queueOverlay();
 }
 function goTo(l) {
