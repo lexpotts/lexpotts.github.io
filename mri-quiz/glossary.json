@@ -4634,7 +4634,8 @@
       "phase oversampling",
       "no phase wrap",
       "NPW",
-      "No Phase Wrap"
+      "No Phase Wrap",
+      "partial phase oversampling"
     ],
     "d": "Collecting data beyond the FOV in the phase direction so anatomy outside it doesn't wrap (alias) into the image."
   },
@@ -4842,7 +4843,9 @@
   {
     "t": "dual echo",
     "a": [
-      "PD/T2 dual echo"
+      "PD/T2 dual echo",
+      "dual spin echo",
+      "dual-echo"
     ],
     "d": "One sequence that records an early echo (PD) and a late echo (T2) at the same slice positions."
   },
@@ -4985,7 +4988,8 @@
       "single-shot FSE",
       "single shot fast spin echo",
       "single-shot fast spin echo",
-      "HASTE"
+      "HASTE",
+      "SSFSE"
     ],
     "d": "Fast spin echo that fills all of k-space in one TR using ½ NEX (HASTE); used for fetal and breath-hold imaging.",
     "courses": [
@@ -5011,7 +5015,8 @@
     "a": [
       "DWI",
       "diffusion weighted imaging",
-      "diffusion imaging"
+      "diffusion imaging",
+      "diffusion weighted"
     ],
     "d": "Imaging that uses strong bipolar gradients to sense the random (Brownian) motion of water; water that can’t move freely, as in cytotoxic edema, stays bright.",
     "courses": [
@@ -5130,11 +5135,7 @@
   },
   {
     "t": "parallel imaging",
-    "a": [
-      "phased array",
-      "phased array coil",
-      "phased array coils"
-    ],
+    "a": [],
     "d": "Using the overlapping signals of a phased-array coil’s many elements to skip phase-encode lines (acceleration factor R) and still reconstruct the image.",
     "courses": [
       "Physics",
@@ -5221,6 +5222,171 @@
       "nuclear magnetic resonance"
     ],
     "d": "Nuclear magnetic resonance: the chemistry technique that measures the resonance of nuclei, from which MRI and MR spectroscopy grew.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "No Frequency Wrap",
+    "a": [
+      "NFW",
+      "frequency oversampling"
+    ],
+    "d": "Frequency oversampling: the system doubles the sampling rate to record frequencies beyond the FOV, which stops frequency wrap without adding scan time. Always on.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "Nyquist",
+    "a": [
+      "Nyquist theorem",
+      "Nyquist requirement"
+    ],
+    "d": "A signal must be sampled at least twice per cycle of its highest frequency to be recorded correctly; under-sampled frequencies alias (wrap).",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "GRASE",
+    "a": [
+      "SAGE"
+    ],
+    "cs": true,
+    "d": "Gradient and spin echo: a hybrid that makes several gradient echoes between FSE 180° pulses. Very fast, with some GRE susceptibility artifact.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "RARE",
+    "a": [],
+    "cs": true,
+    "d": "Rapid Acquisition with Relaxation Enhancement: the original name for fast spin echo.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "oxyhemoglobin",
+    "a": [
+      "deoxyhemoglobin"
+    ],
+    "d": "Oxyhemoglobin (oxygen-carrying) is diamagnetic; deoxyhemoglobin is slightly paramagnetic. BOLD fMRI detects the difference.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "paramagnetic",
+    "a": [
+      "diamagnetic",
+      "superparamagnetic"
+    ],
+    "d": "Diamagnetic materials slightly oppose B0 (negative susceptibility); paramagnetic ones slightly add to it (gadolinium, deoxyhemoglobin); superparamagnetic ones add strongly.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "phased array",
+    "a": [
+      "phased array coil",
+      "phased array coils"
+    ],
+    "d": "A coil made of many small surface coils (32+) that each receive signal independently, with overlapping coverage.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "metabolite",
+    "a": [
+      "metabolites"
+    ],
+    "d": "A chemical in tissue (such as NAA, choline, creatine) that shows as a peak on MR spectroscopy.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "sinc pulse",
+    "a": [
+      "sinc"
+    ],
+    "d": "The shape of a standard slice-selective RF pulse in time, which gives a near-rectangular slice profile.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "CVA",
+    "a": [
+      "cerebrovascular accident"
+    ],
+    "cs": true,
+    "d": "Cerebrovascular accident: a stroke.",
+    "courses": [
+      "Physics",
+      "Procedures",
+      "MRI Safety"
+    ]
+  },
+  {
+    "t": "MS",
+    "a": [
+      "multiple sclerosis",
+      "MS plaques"
+    ],
+    "cs": true,
+    "d": "Multiple sclerosis: a demyelinating disease. Its plaques sit near the ventricles, best seen on FLAIR.",
+    "courses": [
+      "Physics",
+      "Procedures",
+      "Anatomy"
+    ]
+  },
+  {
+    "t": "MSK",
+    "a": [
+      "musculoskeletal"
+    ],
+    "cs": true,
+    "d": "Musculoskeletal (bones, joints, muscles) imaging.",
+    "courses": [
+      "Physics",
+      "MRI Safety",
+      "Procedures"
+    ]
+  },
+  {
+    "t": "hemorrhage",
+    "a": [
+      "hemorrhages",
+      "blood products"
+    ],
+    "d": "Bleeding. Blood products cause susceptibility, which GRE shows and FSE tends to hide.",
     "courses": [
       "Physics",
       "MRI Safety",

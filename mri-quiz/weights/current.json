@@ -24,7 +24,7 @@
    }
   ],
   "date": "2026-12-04",
-  "built": "2026-12-04T02:47:25.738Z",
+  "built": "2026-12-05T18:45:01.645Z",
   "model": "highest weight across meta.exams; see tools/exam-weights.js"
  },
  "weights": {
@@ -7351,27 +7351,29 @@
    ]
   },
   "ph-063": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Advanced Scanning Features",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Advanced Scanning Features (slide 5): one of the three Exam IV lectures"
+    "Advanced Scanning Features (slide 5): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-064": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Advanced Scanning Features",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Advanced Scanning Features (slide 5): one of the three Exam IV lectures"
+    "Advanced Scanning Features (slide 5): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-065": {
@@ -7399,39 +7401,42 @@
    ]
   },
   "ph-067": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Advanced Scanning Features",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Advanced Scanning Features (slide 9): one of the three Exam IV lectures"
+    "Advanced Scanning Features (slide 9): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-068": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Advanced Scanning Features",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Advanced Scanning Features (slide 9): one of the three Exam IV lectures"
+    "Advanced Scanning Features (slide 9): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-069": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Advanced Scanning Features",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Advanced Scanning Features (slide 9): one of the three Exam IV lectures"
+    "Advanced Scanning Features (slide 9): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-070": {
@@ -7447,39 +7452,42 @@
    ]
   },
   "ph-071": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Advanced Scanning Features",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Advanced Scanning Features (slide 8): one of the three Exam IV lectures"
+    "Advanced Scanning Features (slide 8): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-072": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Advanced Scanning Features",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Advanced Scanning Features (slide 8): one of the three Exam IV lectures"
+    "Advanced Scanning Features (slide 8): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-073": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Advanced Scanning Features",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Advanced Scanning Features (slide 8): one of the three Exam IV lectures"
+    "Advanced Scanning Features (slide 8): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-074": {
@@ -7507,39 +7515,42 @@
    ]
   },
   "ph-076": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Advanced Scanning Features",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Advanced Scanning Features (slide 11): one of the three Exam IV lectures"
+    "Advanced Scanning Features (slide 11): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-077": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Advanced Scanning Features",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Advanced Scanning Features (slide 11): one of the three Exam IV lectures"
+    "Advanced Scanning Features (slide 11): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-078": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Advanced Scanning Features",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Advanced Scanning Features (slide 11): one of the three Exam IV lectures"
+    "Advanced Scanning Features (slide 11): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-079": {
@@ -7556,27 +7567,29 @@
    ]
   },
   "ph-080": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Advanced Scanning Features",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Advanced Scanning Features (slide 13): one of the three Exam IV lectures"
+    "Advanced Scanning Features (slide 13): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-081": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Advanced Scanning Features",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Advanced Scanning Features (slide 13): one of the three Exam IV lectures"
+    "Advanced Scanning Features (slide 13): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-082": {
@@ -7652,15 +7665,16 @@
    ]
   },
   "ph-088": {
-   "w": 77,
+   "w": 100,
    "tier": "High",
    "section": "Physics Exam IV › Advanced Scanning Features",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 100
    },
    "why": [
-    "Advanced Scanning Features (slide 17): one of the three Exam IV lectures"
+    "Advanced Scanning Features (slide 17): one of the three Exam IV lectures",
+    "slide note: \"Remember this equation\" (TI null = 0.693 × T1) (×1.3)"
    ]
   },
   "ph-089": {
@@ -7676,195 +7690,211 @@
    ]
   },
   "ph-090": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Advanced Scanning Features",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Advanced Scanning Features (slide 18): one of the three Exam IV lectures"
+    "Advanced Scanning Features (slide 18): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-091": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Advanced Scanning Features",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Advanced Scanning Features (slide 18): one of the three Exam IV lectures"
+    "Advanced Scanning Features (slide 18): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-092": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Advanced Scanning Features",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Advanced Scanning Features (slide 18): one of the three Exam IV lectures"
+    "Advanced Scanning Features (slide 18): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-093": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Advanced Scanning Features",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Advanced Scanning Features (slide 22): one of the three Exam IV lectures"
+    "Advanced Scanning Features (slide 22): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-094": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Advanced Scanning Features",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Advanced Scanning Features (slide 22): one of the three Exam IV lectures"
+    "Advanced Scanning Features (slide 22): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-095": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Advanced Scanning Features",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Advanced Scanning Features (slide 23): one of the three Exam IV lectures"
+    "Advanced Scanning Features (slide 23): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-096": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Advanced Scanning Features",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Advanced Scanning Features (slide 23): one of the three Exam IV lectures"
+    "Advanced Scanning Features (slide 23): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-097": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Advanced Scanning Features",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Advanced Scanning Features (slide 23): one of the three Exam IV lectures"
+    "Advanced Scanning Features (slide 23): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-098": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Advanced Scanning Features",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Advanced Scanning Features (slide 24): one of the three Exam IV lectures"
+    "Advanced Scanning Features (slide 24): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-099": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Advanced Scanning Features",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Advanced Scanning Features (slide 24): one of the three Exam IV lectures"
+    "Advanced Scanning Features (slide 24): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-100": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Advanced Scanning Features",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Advanced Scanning Features (slide 24): one of the three Exam IV lectures"
+    "Advanced Scanning Features (slide 24): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-101": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Advanced Scanning Features",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Advanced Scanning Features (slide 24): one of the three Exam IV lectures"
+    "Advanced Scanning Features (slide 24): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-102": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Advanced Scanning Features",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Advanced Scanning Features (slide 25): one of the three Exam IV lectures"
+    "Advanced Scanning Features (slide 25): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-103": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Advanced Scanning Features",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Advanced Scanning Features (slide 26): one of the three Exam IV lectures"
+    "Advanced Scanning Features (slide 26): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-104": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Advanced Scanning Features",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Advanced Scanning Features (slide 26): one of the three Exam IV lectures"
+    "Advanced Scanning Features (slide 26): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-105": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Advanced Scanning Features",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Advanced Scanning Features (slide 26): one of the three Exam IV lectures"
+    "Advanced Scanning Features (slide 26): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-106": {
@@ -7892,51 +7922,55 @@
    ]
   },
   "ph-108": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Advanced Scanning Features",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Advanced Scanning Features (slide 28): one of the three Exam IV lectures"
+    "Advanced Scanning Features (slide 28): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-109": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Advanced Scanning Features",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Advanced Scanning Features (slide 28): one of the three Exam IV lectures"
+    "Advanced Scanning Features (slide 28): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-110": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Advanced Scanning Features",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Advanced Scanning Features (slide 29): one of the three Exam IV lectures"
+    "Advanced Scanning Features (slide 29): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-111": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Advanced Scanning Features",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Advanced Scanning Features (slide 29): one of the three Exam IV lectures"
+    "Advanced Scanning Features (slide 29): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-112": {
@@ -7964,39 +7998,42 @@
    ]
   },
   "ph-114": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Advanced Scanning Features",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Advanced Scanning Features (slide 31): one of the three Exam IV lectures"
+    "Advanced Scanning Features (slide 31): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-115": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Advanced Scanning Features",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Advanced Scanning Features (slide 31): one of the three Exam IV lectures"
+    "Advanced Scanning Features (slide 31): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-116": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Advanced Scanning Features",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Advanced Scanning Features (slide 5): one of the three Exam IV lectures"
+    "Advanced Scanning Features (slide 5): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-013": {
@@ -8012,39 +8049,42 @@
    ]
   },
   "ph-014": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › GRE, EPI & steady state",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "GRE, EPI & steady state (slide 6): one of the three Exam IV lectures"
+    "GRE, EPI & steady state (slide 6): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-015": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › GRE, EPI & steady state",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "GRE, EPI & steady state (slide 5): one of the three Exam IV lectures"
+    "GRE, EPI & steady state (slide 5): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-016": {
-   "w": 65,
-   "tier": "Medium",
+   "w": 79,
+   "tier": "High",
    "section": "Physics Exam IV › GRE, EPI & steady state",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 65
+    "physics-exam4": 79
    },
    "why": [
     "GRE, EPI & steady state (slide 4): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)",
     "slide is outside the listed learning objectives (×0.85)"
    ]
   },
@@ -8073,27 +8113,29 @@
    ]
   },
   "ph-019": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › GRE, EPI & steady state",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "GRE, EPI & steady state (slide 8): one of the three Exam IV lectures"
+    "GRE, EPI & steady state (slide 8): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-020": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › GRE, EPI & steady state",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "GRE, EPI & steady state (slide 8): one of the three Exam IV lectures"
+    "GRE, EPI & steady state (slide 8): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-021": {
@@ -8194,15 +8236,16 @@
    ]
   },
   "ph-029": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › GRE, EPI & steady state",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "GRE, EPI & steady state (slide 13): one of the three Exam IV lectures"
+    "GRE, EPI & steady state (slide 13): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-030": {
@@ -8242,27 +8285,29 @@
    ]
   },
   "ph-033": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › GRE, EPI & steady state",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "GRE, EPI & steady state (slide 20): one of the three Exam IV lectures"
+    "GRE, EPI & steady state (slide 20): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-034": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › GRE, EPI & steady state",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "GRE, EPI & steady state (slide 22): one of the three Exam IV lectures"
+    "GRE, EPI & steady state (slide 22): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-035": {
@@ -8326,6 +8371,7 @@
    },
    "why": [
     "GRE, EPI & steady state (slide 23): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)",
     "slide note: \"Know the Hahn echo\" (SSFP) (×1.3)"
    ]
   },
@@ -8339,6 +8385,7 @@
    },
    "why": [
     "GRE, EPI & steady state (slide 23): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)",
     "slide note: \"Know the Hahn echo\" (SSFP) (×1.3)"
    ]
   },
@@ -8356,15 +8403,16 @@
    ]
   },
   "ph-042": {
-   "w": 65,
-   "tier": "Medium",
+   "w": 79,
+   "tier": "High",
    "section": "Physics Exam IV › GRE, EPI & steady state",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 65
+    "physics-exam4": 79
    },
    "why": [
     "GRE, EPI & steady state (slide 25): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)",
     "slide is outside the listed learning objectives (×0.85)"
    ]
   },
@@ -8382,27 +8430,29 @@
    ]
   },
   "ph-044": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › GRE, EPI & steady state",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "GRE, EPI & steady state (slide 27): one of the three Exam IV lectures"
+    "GRE, EPI & steady state (slide 27): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-045": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › GRE, EPI & steady state",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "GRE, EPI & steady state (slide 28): one of the three Exam IV lectures"
+    "GRE, EPI & steady state (slide 28): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-046": {
@@ -8430,39 +8480,42 @@
    ]
   },
   "ph-048": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › GRE, EPI & steady state",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "GRE, EPI & steady state (slide 41): one of the three Exam IV lectures"
+    "GRE, EPI & steady state (slide 41): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-049": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › GRE, EPI & steady state",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "GRE, EPI & steady state (slide 44): one of the three Exam IV lectures"
+    "GRE, EPI & steady state (slide 44): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-050": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › GRE, EPI & steady state",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "GRE, EPI & steady state (slide 43): one of the three Exam IV lectures"
+    "GRE, EPI & steady state (slide 43): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-051": {
@@ -8478,27 +8531,29 @@
    ]
   },
   "ph-052": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Pulse Sequences part I",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Pulse Sequences part I (slide 10): one of the three Exam IV lectures"
+    "Pulse Sequences part I (slide 10): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-053": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Pulse Sequences part I",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Pulse Sequences part I (slide 14): one of the three Exam IV lectures"
+    "Pulse Sequences part I (slide 14): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-054": {
@@ -8523,6 +8578,7 @@
    },
    "why": [
     "Pulse Sequences part I (slide 16): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)",
     "slide note: \"Understand these values\" (IR summary) (×1.3)"
    ]
   },
@@ -8539,27 +8595,29 @@
    ]
   },
   "ph-057": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Pulse Sequences part I",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Pulse Sequences part I (slide 22): one of the three Exam IV lectures"
+    "Pulse Sequences part I (slide 22): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-058": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Pulse Sequences part I",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Pulse Sequences part I (slide 24): one of the three Exam IV lectures"
+    "Pulse Sequences part I (slide 24): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-059": {
@@ -8575,30 +8633,261 @@
    ]
   },
   "ph-060": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Pulse Sequences part I",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Pulse Sequences part I (slide 34): one of the three Exam IV lectures"
+    "Pulse Sequences part I (slide 34): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-061": {
-   "w": 77,
+   "w": 92,
    "tier": "High",
    "section": "Physics Exam IV › Pulse Sequences part I",
    "exam": "physics-exam4",
    "by": {
-    "physics-exam4": 77
+    "physics-exam4": 92
    },
    "why": [
-    "Pulse Sequences part I (slide 31): one of the three Exam IV lectures"
+    "Pulse Sequences part I (slide 31): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
    ]
   },
   "ph-062": {
+   "w": 92,
+   "tier": "High",
+   "section": "Physics Exam IV › Pulse Sequences part I",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 92
+   },
+   "why": [
+    "Pulse Sequences part I (slide 32): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
+   ]
+  },
+  "ph-123": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 6): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-124": {
+   "w": 92,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 92
+   },
+   "why": [
+    "Advanced Scanning Features (slide 8): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
+   ]
+  },
+  "ph-125": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 10): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-126": {
+   "w": 92,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 92
+   },
+   "why": [
+    "Advanced Scanning Features (slide 11): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
+   ]
+  },
+  "ph-127": {
+   "w": 92,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 92
+   },
+   "why": [
+    "Advanced Scanning Features (slide 11): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
+   ]
+  },
+  "ph-128": {
+   "w": 65,
+   "tier": "Medium",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 65
+   },
+   "why": [
+    "Advanced Scanning Features (slide 12): one of the three Exam IV lectures",
+    "slide is outside the listed learning objectives (×0.85)"
+   ]
+  },
+  "ph-129": {
+   "w": 92,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 92
+   },
+   "why": [
+    "Advanced Scanning Features (slide 13): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
+   ]
+  },
+  "ph-130": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 14): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-131": {
+   "w": 100,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 100
+   },
+   "why": [
+    "Advanced Scanning Features (slide 17): one of the three Exam IV lectures",
+    "slide note: \"Remember this equation\" (TI null = 0.693 × T1) (×1.3)"
+   ]
+  },
+  "ph-132": {
+   "w": 92,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 92
+   },
+   "why": [
+    "Advanced Scanning Features (slide 18): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
+   ]
+  },
+  "ph-133": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 20): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-134": {
+   "w": 92,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 92
+   },
+   "why": [
+    "Advanced Scanning Features (slide 22): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
+   ]
+  },
+  "ph-135": {
+   "w": 92,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 92
+   },
+   "why": [
+    "Advanced Scanning Features (slide 24): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
+   ]
+  },
+  "ph-136": {
+   "w": 92,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 92
+   },
+   "why": [
+    "Advanced Scanning Features (slide 29): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
+   ]
+  },
+  "ph-137": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Advanced Scanning Features",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Advanced Scanning Features (slide 30): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-138": {
+   "w": 92,
+   "tier": "High",
+   "section": "Physics Exam IV › Pulse Sequences part I",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 92
+   },
+   "why": [
+    "Pulse Sequences part I (slide 7): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
+   ]
+  },
+  "ph-139": {
+   "w": 92,
+   "tier": "High",
+   "section": "Physics Exam IV › Pulse Sequences part I",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 92
+   },
+   "why": [
+    "Pulse Sequences part I (slide 8): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
+   ]
+  },
+  "ph-140": {
    "w": 77,
    "tier": "High",
    "section": "Physics Exam IV › Pulse Sequences part I",
@@ -8607,7 +8896,189 @@
     "physics-exam4": 77
    },
    "why": [
-    "Pulse Sequences part I (slide 32): one of the three Exam IV lectures"
+    "Pulse Sequences part I (slide 12): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-141": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Pulse Sequences part I",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Pulse Sequences part I (slide 12): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-142": {
+   "w": 100,
+   "tier": "High",
+   "section": "Physics Exam IV › Pulse Sequences part I",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 100
+   },
+   "why": [
+    "Pulse Sequences part I (slide 15): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)",
+    "slide note: \"Remember this\" (FLAIR parameters) (×1.3)"
+   ]
+  },
+  "ph-143": {
+   "w": 100,
+   "tier": "High",
+   "section": "Physics Exam IV › Pulse Sequences part I",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 100
+   },
+   "why": [
+    "Pulse Sequences part I (slide 15): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)",
+    "slide note: \"Remember this\" (FLAIR parameters) (×1.3)"
+   ]
+  },
+  "ph-144": {
+   "w": 100,
+   "tier": "High",
+   "section": "Physics Exam IV › Pulse Sequences part I",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 100
+   },
+   "why": [
+    "Pulse Sequences part I (slide 16): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)",
+    "slide note: \"Understand these values\" (IR summary) (×1.3)"
+   ]
+  },
+  "ph-145": {
+   "w": 100,
+   "tier": "High",
+   "section": "Physics Exam IV › Pulse Sequences part I",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 100
+   },
+   "why": [
+    "Pulse Sequences part I (slide 16): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)",
+    "slide note: \"Understand these values\" (IR summary) (×1.3)"
+   ]
+  },
+  "ph-146": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Pulse Sequences part I",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Pulse Sequences part I (slide 20): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-147": {
+   "w": 92,
+   "tier": "High",
+   "section": "Physics Exam IV › Pulse Sequences part I",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 92
+   },
+   "why": [
+    "Pulse Sequences part I (slide 22): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
+   ]
+  },
+  "ph-148": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Pulse Sequences part I",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Pulse Sequences part I (slide 23): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-149": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Pulse Sequences part I",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Pulse Sequences part I (slide 25): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-150": {
+   "w": 92,
+   "tier": "High",
+   "section": "Physics Exam IV › Pulse Sequences part I",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 92
+   },
+   "why": [
+    "Pulse Sequences part I (slide 27): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
+   ]
+  },
+  "ph-151": {
+   "w": 92,
+   "tier": "High",
+   "section": "Physics Exam IV › Pulse Sequences part I",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 92
+   },
+   "why": [
+    "Pulse Sequences part I (slide 30): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
+   ]
+  },
+  "ph-152": {
+   "w": 92,
+   "tier": "High",
+   "section": "Physics Exam IV › Pulse Sequences part I",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 92
+   },
+   "why": [
+    "Pulse Sequences part I (slide 37): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)"
+   ]
+  },
+  "ph-153": {
+   "w": 77,
+   "tier": "High",
+   "section": "Physics Exam IV › Pulse Sequences part I",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 77
+   },
+   "why": [
+    "Pulse Sequences part I (slide 36): one of the three Exam IV lectures"
+   ]
+  },
+  "ph-154": {
+   "w": 79,
+   "tier": "High",
+   "section": "Physics Exam IV › Pulse Sequences part I",
+   "exam": "physics-exam4",
+   "by": {
+    "physics-exam4": 79
+   },
+   "why": [
+    "Pulse Sequences part I (slide 41): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)",
+    "slide is outside the listed learning objectives (×0.85)"
    ]
   },
   "ph-001": {
@@ -8741,6 +9212,7 @@
    },
    "why": [
     "Pulse Sequences part I (slide 16): one of the three Exam IV lectures",
+    "on the instructor's Exam 4 review Kahoot (×1.2)",
     "slide note: \"Understand these values\" (IR summary) (×1.3)"
    ]
   },
