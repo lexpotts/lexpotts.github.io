@@ -112,6 +112,12 @@ details summary{cursor:pointer;font-weight:700}
 .tis .t.sel{border-color:var(--line);background:var(--bg)}
 .tis .t .ck{position:absolute;top:4px;left:6px;width:18px;height:18px;border:1.5px solid var(--muted);border-radius:5px;font:700 13px/15px var(--font-mono);color:var(--surface);text-align:center}
 .tis .t.sel .ck{background:var(--accent);border-color:var(--accent)}
+.vendor{margin-top:14px}
+.vendor table{width:100%;border-collapse:collapse;font-size:.92rem}
+.vendor td.n{font-weight:700}
+.vendor td i{color:var(--muted)}
+.vendor tr.grp td{font:700 .72rem var(--font-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--accent);padding-top:12px}
+.vendor .head{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -135,6 +141,7 @@ details summary{cursor:pointer;font-weight:700}
     <div class="row" style="margin-top:12px" id="seqBtns"></div>
     <div class="row" style="margin-top:10px" id="presets"></div>
     <div class="sliders" id="sliders"></div>
+    <div class="vendor" id="vendor"></div>
     <div class="row" style="margin-top:10px;gap:18px">
       <label class="check" id="restRow"><input type="checkbox" id="fromRest"> Start from rest (watch the steady state build up over many TRs)</label>
       <label class="check" id="greEpiRow"><input type="checkbox" id="greEpi"> Gradient echo readout (GRE-EPI, no 180°)</label>
@@ -239,6 +246,46 @@ const TISSUES = [
 const T2P = 40; // ms: field inhomogeneity term of T2* (a 180° undoes it, a gradient echo doesn't)
 
 // ---------- sequences ----------
+// What each scanner maker calls these sequences. [variant, GE, Siemens, Philips, source]. A name starting with *
+// isn't in her course slides (standard vendor naming); the course gives FSE/TSE, the GRE table, HASTE, SPIR/SPAIR
+// and MP-RAGE = FSPGR. ARRT mostly uses GE terms (GRE deck slide 18).
+const VENDOR = {
+  se: [['Conventional spin echo', '*SE', '*SE', '*SE', '']],
+  fse: [
+    ['Fast spin echo', 'FSE', 'TSE (turbo spin echo)', 'TSE', `${PS}, slide 25`],
+    ['Single-shot FSE (½ NEX, one TR)', 'SS-FSE (SSFSE)', 'HASTE', '*SSh-TSE', `${AF}, slide 23`],
+  ],
+  ir: [
+    ['STIR (nulls fat)', '*STIR', '*STIR (TIRM)', '*STIR', ''],
+    ['FLAIR (nulls CSF)', '*T2 FLAIR', '*TIRM dark fluid', '*FLAIR', ''],
+    ['Fast IR (IR with an echo train)', '*FSE-IR', '*TIR / TIRM', '*IR-TSE', ''],
+    ['Spectral fat inversion (fat-only IR)', '*ASPIR / SPECIAL', '*SPAIR', 'SPIR / SPAIR', `${AF}, slide 19`],
+  ],
+  spgr: [
+    ['Spoiled (incoherent) GRE', 'SPGR', 'FLASH', 'T1-FFE', `${GD}, slide 18`],
+    ['Fast spoiled GRE', 'FSPGR, FMSPGR', 'Turbo-FLASH', 'TFE', `${GD}, slide 18`],
+    ['3D T1 brain (magnetization prepared)', 'FSPGR (*BRAVO)', 'MP-RAGE', '*3D TFE', 'Procedures Head (2), slide 15'],
+  ],
+  grass: [
+    ['Coherent GRE', 'GRASS', 'FISP', 'FFE', `${GD}, slide 18`],
+    ['SSFP (echo before the next pulse)', 'SSFP', 'PSIF (FISP backwards)', 'T2-FFE', `${GD}, slide 18`],
+    ['Balanced SSFP (fully rewound)', 'FIESTA', 'TrueFISP', 'b-FFE', `${GD}, slide 18`],
+  ],
+  epi: [
+    ['Spin echo EPI', '*SE-EPI', '*EPI (ep2d SE)', '*SE-EPI', ''],
+    ['Gradient echo EPI', '*GRE-EPI', '*EPI (ep2d FID)', '*FFE-EPI', ''],
+    ['Diffusion-weighted EPI', '*DWI', '*ep2d diff (RESOLVE: segmented)', '*DWI', ''],
+  ],
+};
+function renderVendor() {
+  const all = $('vendorAll')?.checked;
+  const cell = n => n.startsWith('*') ? `<i>${n.slice(1)}</i>` : n.replace(/\*([^)]+)/g, '<i>$1</i>');
+  const rows = k => VENDOR[k].map(([v, ge, si, ph, src]) => `<tr><td class="n">${v}</td><td>${cell(ge)}</td><td>${cell(si)}</td><td>${cell(ph)}</td><td class="src">${src}</td></tr>`).join('');
+  $('vendor').innerHTML = `<div class="head"><h3 style="margin:0">Names on each manufacturer's scanner</h3><label class="check"><input type="checkbox" id="vendorAll"${all ? ' checked' : ''}> All sequences</label></div>
+    <table><tr><th></th><th>GE</th><th>Siemens</th><th>Philips</th><th>Source</th></tr>${all ? Object.keys(VENDOR).map(k => `<tr class="grp"><td colspan="5">${SEQS[k].name}</td></tr>` + rows(k)).join('') : rows(seq)}</table>
+    <p class="src" style="margin:6px 0 0">ARRT mostly uses GE terms (${GD}, slide 18). <i>Grey italic</i> names are the makers' usual names but aren't in your course slides.</p>`;
+  $('vendorAll').onchange = renderVendor;
+}
 const SEQS = {
   se: { name: 'Spin echo (CSE)', params: ['TR', 'TE'] },
   fse: { name: 'Fast spin echo', params: ['TR', 'ETL', 'ESP', 'TEeff'] },
@@ -786,6 +833,7 @@ function renderSeqButtons() {
     return `<div class="ctl"><label for="s-${k}">${LABEL[k]}</label><input type="range" id="s-${k}" data-k="${k}" min="${a}" max="${b}" step="${st}" value="${p[k]}"><output id="o-${k}">${fmt(p[k], 1)} ${UNIT[k]}</output></div>`; }).join('');
   $('restRow').hidden = !(seq === 'spgr' || seq === 'grass'); $('fromRest').checked = !!p.rest;
   $('greEpiRow').hidden = seq !== 'epi'; $('greEpi').checked = !!p.gre;
+  renderVendor();
 }
 function refresh(keepPos = false) {
   compute(); renderViews(); draw(); renderSteps(); renderTissues(); renderImage();
