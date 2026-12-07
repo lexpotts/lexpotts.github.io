@@ -425,7 +425,7 @@ async function send(url, body){
   if (STATIC) {   // no server: answers and reports are kept in this browser for good
     const rec = { ...body, v: ANSWER_FORMAT, savedAt: new Date().toISOString() };
     if (url === '/api/answers') await answersPut(rec); else await flagsPut(rec);
-    requestPersist();
+    requestPersist(); scheduleSync();
     return true;
   }
   await outboxPut({ uid: body.uid, url, body, queued: Date.now() });
@@ -1038,7 +1038,9 @@ async function renderProgressCard(){
   const n = HISTORY.filter(h => h.who === who()).length, all = HISTORY.length;
   let kept = '';
   try { if (await navigator.storage?.persisted?.()) kept = ' Your browser has agreed to keep it.' } catch {}
-  $('#progress-note').textContent = `Your answers are saved only in this browser on this device (${n} answers as ${who()}${all !== n ? `, ${all} in total` : ''}).${kept} To move to another device or keep a backup, save your progress to a file.`;
+  $('#progress-note').textContent = syncActive()
+    ? `Your answers are saved in this browser (${n} answers as ${who()}${all !== n ? `, ${all} in total` : ''}) and synced, encrypted, to your other devices.${SYNC.last ? ` Last synced ${new Date(SYNC.last).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}.` : ''}${SYNC.err ? ' Not synced right now (offline?); it will retry.' : ''}`
+    : `Your answers are saved only in this browser on this device (${n} answers as ${who()}${all !== n ? `, ${all} in total` : ''}).${kept} To move to another device or keep a backup, save your progress to a file.`;
 }
 const PROGRESS_APP = 'mri-quiz-progress', PROGRESS_FORMAT = 1;
 $('#export').onclick = async () => {
@@ -1119,7 +1121,7 @@ async function unlockHistory(typed){
   if (store.get('quiz-history-tried', '') === tried) return;   // known not to match
   const useName = n => { if (who().toLowerCase() === name) { whoEl.value = n; store.set('quiz-who', n) } };
   if (store.get('quiz-history-loaded', '') === tried && HISTORY.some(h => h.who === name)) {   // already here
-    useName(name); renderPicker(); renderStats(); renderProgressCard(); return;
+    useName(name); store.set('quiz-sync-name', name); renderPicker(); renderStats(); renderProgressCard(); syncNow(); return;
   }
   try {
     const p = await getJSON('history-pack.json?v=' + CONFIG.history);
@@ -1133,15 +1135,91 @@ async function unlockHistory(typed){
     catch { store.set('quiz-history-tried', tried); return }   // not this name: an ordinary user
     const data = JSON.parse(new TextDecoder().decode(plain));
     const added = await mergeAnswers(data.answers);
+    markSent(data.answers.map(a => a.uid));   // the pack came from the LAN server, which already has these
+    store.set('quiz-sync-name', name);
     requestPersist();
     useName(data.who);
     await loadStatic();
     const el = $('#sync'); el.hidden = false; el.classList.add('ok');
     el.textContent = added ? `Loaded ${added} saved ${added === 1 ? 'answer' : 'answers'}. New answers are saved in this browser.` : 'Your saved answers are already here.';
     store.set('quiz-history-loaded', tried);
+    syncNow();
   } catch {}   // offline or storage trouble: tried again on the next visit or when the name is entered again
 }
 function checkHistory(){ const name = who(); return unlocking = unlocking.then(() => unlockHistory(name)) }
+
+// ---------- static mode: sync between devices (sync-worker/, a Cloudflare Worker) ----------
+// Only for the name that unlocked the history pack. Every answer and note is encrypted here with a key derived
+// from that name (PBKDF2 like the pack) before it leaves the browser; the box is named by a hash of the name.
+// The Worker only stores ciphertext. Other devices with the same name pull and merge by uid, and
+// tools/pull-sync.js copies new answers into the LAN server's data. Sent uids are remembered in localStorage
+// ("quiz-sync-sent"), the pull position in "quiz-sync-after". Items: { kind: 'answer' | 'flag', rec }.
+const SYNC = { key: null, box: null, name: '', timer: null, running: null, last: 0, err: false };
+const syncName = () => store.get('quiz-sync-name', '');
+const syncActive = () => STATIC && !!CONFIG.sync && !!syncName() && who().trim().toLowerCase() === syncName() && !!crypto.subtle;
+function sentSet(){ try { return new Set(JSON.parse(store.get('quiz-sync-sent', '[]'))) } catch { return new Set() } }
+function markSent(uids){ const s = sentSet(); for (const u of uids) if (u) s.add(u); store.set('quiz-sync-sent', JSON.stringify([...s])) }
+const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64 = str => Uint8Array.from(atob(str), c => c.charCodeAt(0));
+async function syncKeys(){
+  const name = syncName();
+  if (SYNC.key && SYNC.name === name) return;
+  const enc = new TextEncoder();
+  const base = await crypto.subtle.importKey('raw', enc.encode(name), 'PBKDF2', false, ['deriveKey']);
+  SYNC.key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode('mri-quiz-sync/v1'), iterations: 600000 },
+    base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  const h = await crypto.subtle.digest('SHA-256', enc.encode('mri-quiz-sync-box/v1:' + name));
+  SYNC.box = [...new Uint8Array(h)].map(x => x.toString(16).padStart(2, '0')).join('');
+  SYNC.name = name;
+}
+function scheduleSync(ms = 4000){ if (!syncActive()) return; clearTimeout(SYNC.timer); SYNC.timer = setTimeout(syncNow, ms) }
+function syncNow(){
+  if (!syncActive()) return Promise.resolve();
+  return SYNC.running ||= (async () => {
+    try {
+      await syncKeys();
+      const base = CONFIG.sync.replace(/\/$/, ''), me = syncName();
+      // push what this device has that the box doesn't
+      const sent = sentSet(), mine = r => r.uid && !sent.has(r.uid) && String(r.who || '').trim().toLowerCase() === me;
+      const out = [...(await answersAll()).filter(mine).map(rec => ({ kind: 'answer', rec })), ...(await flagsAll()).filter(mine).map(rec => ({ kind: 'flag', rec }))];
+      for (let i = 0; i < out.length; i += 100) {
+        const chunk = out.slice(i, i + 100), items = [];
+        for (const it of chunk) {
+          const iv = crypto.getRandomValues(new Uint8Array(12));
+          const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, SYNC.key, new TextEncoder().encode(JSON.stringify(it)));
+          items.push({ id: it.rec.uid, iv: b64(iv), ct: b64(ct) });
+        }
+        const r = await fetchT(base + '/push', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ box: SYNC.box, items }), keepalive: JSON.stringify(items).length < 60000 });
+        if (!r.ok) throw new Error('push ' + r.status);
+        markSent(chunk.map(it => it.rec.uid));
+      }
+      // pull what other devices added
+      let after = +store.get('quiz-sync-after', '0') || 0, added = 0, more = true;
+      while (more) {
+        const p = await getJSON(base + '/pull?box=' + SYNC.box + '&after=' + after);
+        const got = [], flags = [];
+        for (const it of p.items || []) {
+          after = Math.max(after, it.seq);
+          try {
+            const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(it.iv) }, SYNC.key, unb64(it.ct));
+            const d = JSON.parse(new TextDecoder().decode(plain));
+            if (d.kind === 'answer') got.push(d.rec); else if (d.kind === 'flag') flags.push(d.rec);
+          } catch {}   // not ours or damaged: skip
+        }
+        added += await mergeAnswers(got);
+        for (const fl of flags) if (fl && fl.uid) await flagsPut(fl);
+        markSent([...got, ...flags].map(r => r.uid));
+        store.set('quiz-sync-after', String(after));
+        more = !!p.more;
+      }
+      SYNC.last = Date.now(); SYNC.err = false;
+      if (added) { await loadStatic(); const el = $('#sync'); el.hidden = false; el.classList.add('ok'); el.textContent = `Synced ${added} ${added === 1 ? 'answer' : 'answers'} from your other devices.` }
+    } catch { SYNC.err = true; setTimeout(() => scheduleSync(0), 60000) }
+    finally { SYNC.running = null; renderProgressCard() }
+  })();
+}
+document.addEventListener('visibilitychange', () => { if (STATIC) { if (document.hidden) { clearTimeout(SYNC.timer); syncNow() } else scheduleSync(500) } });
+window.addEventListener('online', () => scheduleSync(500));
 
 // ---------- start: decide the mode, then load ----------
 (async function boot(){
