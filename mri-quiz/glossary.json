@@ -5475,5 +5475,1070 @@
       "MRI Safety",
       "Procedures"
     ]
+  },
+  {
+    "t": "tort",
+    "a": [
+      "torts",
+      "intentional tort",
+      "intentional torts",
+      "unintentional tort"
+    ],
+    "d": "A civil wrong that causes harm; the injured person can sue for damages. Intentional (assault, battery, false imprisonment, defamation, invasion of privacy) or unintentional (negligence, malpractice).",
+    "courses": [
+      "Patient Care"
+    ]
+  },
+  {
+    "t": "assault",
+    "a": [],
+    "d": "A threat that makes someone expect imminent harmful or offensive contact, e.g. \"Hold still or I'll strap you down.\" No touch is needed.",
+    "courses": [
+      "Patient Care"
+    ]
+  },
+  {
+    "t": "battery",
+    "a": [],
+    "d": "Touching without consent, including continuing after the patient says stop.",
+    "courses": [
+      "Patient Care"
+    ]
+  },
+  {
+    "t": "false imprisonment",
+    "a": [],
+    "d": "Confining someone against their will, e.g. immobilizing a patient who refuses."
+  },
+  {
+    "t": "defamation",
+    "a": [
+      "libel",
+      "slander"
+    ],
+    "d": "False statements to others that harm a reputation: libel is written, slander is spoken."
+  },
+  {
+    "t": "invasion of privacy",
+    "a": [],
+    "d": "Exposing private facts or the body without need, e.g. leaving a patient uncovered or posting about a patient."
+  },
+  {
+    "t": "negligence",
+    "a": [
+      "negligent"
+    ],
+    "d": "Failing to use reasonable care (unintentional). Proving it takes four elements: duty, breach, causation and damages.",
+    "courses": [
+      "Patient Care"
+    ]
+  },
+  {
+    "t": "malpractice",
+    "a": [],
+    "d": "Negligence by a professional, judged against the standard of care."
+  },
+  {
+    "t": "standard of care",
+    "a": [],
+    "d": "What a reasonably prudent technologist would do in the same situation; negligence and malpractice are judged against it."
+  },
+  {
+    "t": "respondeat superior",
+    "a": [],
+    "d": "\"Let the master answer\": the employer can be liable for an employee's acts on the job. The employee can still be named in the suit."
+  },
+  {
+    "t": "res ipsa loquitur",
+    "a": [],
+    "d": "\"The thing speaks for itself\": negligence may be inferred when the injury wouldn't normally happen without it and the defendant controlled the cause (e.g. a burn from equipment)."
+  },
+  {
+    "t": "beneficence",
+    "a": [],
+    "d": "Acting to benefit the patient and prevent harm, e.g. speaking up for a patient at risk."
+  },
+  {
+    "t": "nonmaleficence",
+    "a": [],
+    "d": "Do not cause harm, e.g. lock the stretcher and use the lowest dose that works."
+  },
+  {
+    "t": "autonomy",
+    "a": [],
+    "d": "The patient decides about their own care; respect a refusal and explain what refusing means.",
+    "courses": [
+      "Patient Care"
+    ]
+  },
+  {
+    "t": "justice",
+    "a": [],
+    "d": "As an ethical principle: fair and equal treatment, the same care whoever the patient is.",
+    "courses": [
+      "Patient Care"
+    ]
+  },
+  {
+    "t": "veracity",
+    "a": [],
+    "d": "Telling the truth; never claim a check you did not do."
+  },
+  {
+    "t": "fidelity",
+    "a": [],
+    "d": "Keeping promises and being loyal, e.g. coming back when you said you would.",
+    "courses": [
+      "Patient Care"
+    ]
+  },
+  {
+    "t": "paternalism",
+    "a": [],
+    "d": "Deciding for a patient \"for their own good.\" It overrides autonomy, so it needs a strong reason (an unconscious patient in an emergency); it isn't itself an ethical principle."
+  },
+  {
+    "t": "utilitarianism",
+    "a": [
+      "utilitarian"
+    ],
+    "d": "An ethical theory that judges an act by its outcomes: the most good for the most people (e.g. disaster triage)."
+  },
+  {
+    "t": "deontology",
+    "a": [
+      "deontological",
+      "duty-based"
+    ],
+    "d": "An ethical theory that asks \"What is my duty?\" and judges an act by whether it follows a rule, whatever the outcome."
+  },
+  {
+    "t": "virtue ethics",
+    "a": [],
+    "d": "An ethical theory that asks what a person of good character would do (honesty, compassion, practical wisdom)."
+  },
+  {
+    "t": "bioethics",
+    "a": [],
+    "d": "The ethics of life, health care and death."
+  },
+  {
+    "t": "statutory law",
+    "a": [
+      "statute",
+      "statutes"
+    ],
+    "d": "Law passed by a legislature (Congress or the General Assembly), e.g. HIPAA."
+  },
+  {
+    "t": "common law",
+    "a": [
+      "case law",
+      "precedent"
+    ],
+    "d": "Law built by judges case by case through precedent (not local custom).",
+    "courses": [
+      "Patient Care"
+    ]
+  },
+  {
+    "t": "CFR",
+    "a": [
+      "Code of Federal Regulations"
+    ],
+    "cs": true,
+    "d": "Code of Federal Regulations: rules written by federal agencies under a statute (e.g. 42 CFR 482.13 on restraints)."
+  },
+  {
+    "t": "PHI",
+    "a": [
+      "protected health information"
+    ],
+    "cs": true,
+    "d": "Protected health information: any health information that can identify the patient, even the fact of a visit, in paper, electronic or spoken form."
+  },
+  {
+    "t": "audit trail",
+    "a": [],
+    "d": "The log of who opened an electronic chart and when; it can be reviewed to catch improper access."
+  },
+  {
+    "t": "implied consent",
+    "a": [],
+    "d": "Consent shown by actions, e.g. holding out an arm after the exam is explained; also assumed for an unconscious patient in an emergency."
+  },
+  {
+    "t": "express consent",
+    "a": [],
+    "d": "Consent stated aloud or in writing, e.g. saying \"yes\" to a chest radiograph. Oral consent is hard to prove later."
+  },
+  {
+    "t": "living will",
+    "a": [],
+    "d": "An advance directive stating the care the patient wants or refuses."
+  },
+  {
+    "t": "health care agent",
+    "a": [
+      "proxy"
+    ],
+    "d": "The person an advance directive names to make health care decisions when the patient can't.",
+    "courses": [
+      "Patient Care"
+    ]
+  },
+  {
+    "t": "EMTALA",
+    "a": [
+      "Emergency Medical Treatment and Labor Act"
+    ],
+    "cs": true,
+    "d": "Requires Medicare-participating hospitals to screen anyone who comes to the ED and stabilize or appropriately transfer an emergency, regardless of ability to pay."
+  },
+  {
+    "t": "IRB",
+    "a": [
+      "institutional review board"
+    ],
+    "cs": true,
+    "d": "Institutional review board: approves human-subject research before it begins; the institution, not the researcher, decides exemptions."
+  },
+  {
+    "t": "Universal Protocol",
+    "a": [],
+    "d": "Pre-procedure verification, site marking and a time-out, to prevent wrong-patient, wrong-procedure and wrong-site events."
+  },
+  {
+    "t": "time-out",
+    "a": [
+      "time out"
+    ],
+    "d": "A hard stop just before a procedure: the whole team pauses and confirms patient, procedure and site. Anyone, a student included, can call stop."
+  },
+  {
+    "t": "site marking",
+    "a": [
+      "site mark"
+    ],
+    "d": "The practitioner doing the procedure marks the site when side, level or digit matters, before sedation and draping."
+  },
+  {
+    "t": "Belmont Report",
+    "a": [],
+    "d": "1979 report setting three research principles: respect for persons, beneficence and justice."
+  },
+  {
+    "t": "Nuremberg Code",
+    "a": [],
+    "d": "1947 research code written after the Nazi experiments: voluntary consent is essential."
+  },
+  {
+    "t": "Tuskegee study",
+    "a": [
+      "Tuskegee"
+    ],
+    "d": "1932–1972 study in which Black men with syphilis were observed, not treated; it led to the National Research Act and the Belmont Report."
+  },
+  {
+    "t": "Section 1557",
+    "a": [],
+    "d": "The Affordable Care Act section barring discrimination in federally funded health programs by race, color, national origin (including language), sex, age or disability."
+  },
+  {
+    "t": "CMS",
+    "a": [
+      "Centers for Medicare & Medicaid Services"
+    ],
+    "cs": true,
+    "d": "Centers for Medicare & Medicaid Services: sets federal rules hospitals must follow (e.g. on restraints)."
+  },
+  {
+    "t": "AHA",
+    "a": [
+      "American Hospital Association"
+    ],
+    "cs": true,
+    "d": "American Hospital Association, which publishes the Patient Care Partnership."
+  },
+  {
+    "t": "Patient Care Partnership",
+    "a": [
+      "Patient's Bill of Rights"
+    ],
+    "d": "An AHA plain-language brochure (2003, replacing the Patient's Bill of Rights) that sets patient expectations; it is guidance, not law."
+  },
+  {
+    "t": "OCR",
+    "a": [
+      "Office for Civil Rights",
+      "HHS"
+    ],
+    "cs": true,
+    "d": "The HHS (Health and Human Services) Office for Civil Rights, which enforces HIPAA with civil fines against covered entities."
+  },
+  {
+    "t": "Code of Ethics",
+    "a": [],
+    "d": "ARRT's 11 aspirational statements describing professional conduct; a guide, not enforced."
+  },
+  {
+    "t": "Rules of Ethics",
+    "a": [],
+    "d": "ARRT's 22 mandatory, enforceable rules: the minimum acceptable conduct, with sanctions for violations. They apply to candidates and students who apply too."
+  },
+  {
+    "t": "subversion",
+    "a": [],
+    "d": "ARRT Rules 4–6: cheating on exams, CE, CQR or clinical records, or lying to ARRT."
+  },
+  {
+    "t": "preapplication",
+    "a": [
+      "ethics preapplication"
+    ],
+    "d": "An optional ARRT review of a possible ethics violation before you apply, so eligibility is decided early (can take 3 months or more)."
+  },
+  {
+    "t": "QC",
+    "a": [
+      "quality control"
+    ],
+    "cs": true,
+    "d": "Quality control: testing and records that equipment performs correctly. False QC entries break ARRT Rule 15."
+  },
+  {
+    "t": "EI",
+    "a": [
+      "exposure index"
+    ],
+    "cs": true,
+    "d": "Exposure index: a number for how much exposure the digital detector received.",
+    "courses": [
+      "Patient Care"
+    ]
+  },
+  {
+    "t": "DI",
+    "a": [
+      "deviation index"
+    ],
+    "cs": true,
+    "d": "Deviation index: how far the exposure was from the target. 0 is on target; +1 about 25% over, +2 about double; −1 about 20% under, −2 about half.",
+    "courses": [
+      "Patient Care"
+    ]
+  },
+  {
+    "t": "dose creep",
+    "a": [],
+    "d": "Exposures drifting upward over time because digital systems rescale overexposed images so they still look good."
+  },
+  {
+    "t": "collimation",
+    "a": [
+      "collimate",
+      "collimator"
+    ],
+    "d": "Limiting the x-ray beam before the exposure. The only post-processing-like step that lowers dose: less tissue irradiated, less scatter.",
+    "courses": [
+      "Patient Care"
+    ]
+  },
+  {
+    "t": "electronic masking",
+    "a": [
+      "masking",
+      "cropping",
+      "shuttering",
+      "electronic shuttering"
+    ],
+    "d": "Post-exposure processing that blacks out or cuts parts of the image. It doesn't lower dose and must never remove irradiated anatomy (ASRT, 2018).",
+    "courses": [
+      "Patient Care"
+    ]
+  },
+  {
+    "t": "ALARA",
+    "a": [
+      "as low as reasonably achievable"
+    ],
+    "cs": true,
+    "d": "As low as reasonably achievable: the best image at the lowest reasonable radiation dose."
+  },
+  {
+    "t": "DLP",
+    "a": [
+      "dose length product",
+      "CTDIvol"
+    ],
+    "cs": true,
+    "d": "CT dose measures recorded for every exam: CTDIvol (volume CT dose index) and DLP (dose length product)."
+  },
+  {
+    "t": "MCARE",
+    "a": [
+      "MCARE Act"
+    ],
+    "cs": true,
+    "d": "Pennsylvania's MCARE Act; section 504 says the physician or a qualified practitioner (PA, NP), not a technologist, obtains informed consent for surgery, radiation, implants and similar care."
+  },
+  {
+    "t": "PSQIA",
+    "a": [
+      "Patient Safety and Quality Improvement Act"
+    ],
+    "cs": true,
+    "d": "Patient Safety and Quality Improvement Act (2005): confidential error reporting; reports to a patient safety organization can be privileged."
+  },
+  {
+    "t": "crisis standards of care",
+    "a": [
+      "crisis standards"
+    ],
+    "d": "Plans activated when a surge overwhelms resources: scarce resources go to the patients most likely to benefit, by clinical scoring."
+  },
+  {
+    "t": "ethics committee",
+    "a": [
+      "ethics consult"
+    ],
+    "d": "A team (physicians, nurses, chaplains, social workers, lawyers, ethicists) that advises on hard decisions; start with your supervisor, though most hospitals let anyone request a consult."
+  },
+  {
+    "t": "triage",
+    "a": [
+      "mass-casualty triage"
+    ],
+    "d": "Sorting patients by urgency. In a mass casualty: red immediate, yellow delayed, green minor, black dead or not expected to survive; salvageable critical patients first.",
+    "courses": [
+      "Patient Care"
+    ]
+  },
+  {
+    "t": "National Performance Goal",
+    "a": [
+      "National Performance Goals"
+    ],
+    "d": "The Joint Commission's 2026 goals; Goal 1 \"Right Patient, Right Care\" covers patient ID and the Universal Protocol, Goal 4 covers equity."
+  },
+  {
+    "t": "21st Century Cures Act",
+    "a": [
+      "Cures Act"
+    ],
+    "d": "Federal law under which many reports post to the patient portal right away, sometimes before the doctor calls. Technologists still don't interpret."
+  },
+  {
+    "t": "AAP",
+    "a": [
+      "American Academy of Pediatrics"
+    ],
+    "cs": true,
+    "d": "American Academy of Pediatrics; it discourages a fixed upper age limit for pediatric care."
+  },
+  {
+    "t": "neonate",
+    "a": [
+      "newborn"
+    ],
+    "d": "A baby from birth to 1 month."
+  },
+  {
+    "t": "toddler",
+    "a": [],
+    "d": "A child 1 to 3 years old: follows simple commands; stranger anxiety usually fades by about 2."
+  },
+  {
+    "t": "adolescent",
+    "a": [
+      "adolescence"
+    ],
+    "d": "About 11 to 21 years: abstract thinking, building an identity; privacy is critical."
+  },
+  {
+    "t": "NICU",
+    "a": [
+      "neonatal intensive care unit"
+    ],
+    "cs": true,
+    "d": "Neonatal intensive care unit. Warmth and asepsis come first; the infant's nurse positions and holds."
+  },
+  {
+    "t": "isolette",
+    "a": [
+      "incubator"
+    ],
+    "d": "The enclosed, warmed infant bed in the NICU; the image receptor goes in the tray slot below."
+  },
+  {
+    "t": "ICU",
+    "a": [
+      "intensive care unit"
+    ],
+    "cs": true,
+    "d": "Intensive care unit."
+  },
+  {
+    "t": "ED",
+    "a": [
+      "emergency department"
+    ],
+    "cs": true,
+    "d": "Emergency department."
+  },
+  {
+    "t": "stranger anxiety",
+    "a": [],
+    "d": "A baby's wariness of strangers; it usually begins around 8–9 months and fades by about age 2."
+  },
+  {
+    "t": "Pigg-O-Stat",
+    "a": [
+      "upright chest immobilizer"
+    ],
+    "d": "A bicycle-style seat with clear side panels holding an infant's arms up for an upright chest radiograph; expose on the deep breath after a cry."
+  },
+  {
+    "t": "Pedia-Poser",
+    "a": [
+      "positioning chair"
+    ],
+    "d": "A pediatric positioning chair on a locking caster base, for children up to about age 4."
+  },
+  {
+    "t": "mummy wrap",
+    "a": [
+      "sheet wrap",
+      "sheet immobilization"
+    ],
+    "d": "Wrapping a child in a folded sheet to hold them still: leave the imaged limb free, keep the chest loose and the hips free to bend, unwrap right after."
+  },
+  {
+    "t": "fontanelle",
+    "a": [
+      "fontanelles",
+      "fontanel"
+    ],
+    "d": "The soft spots of an infant's skull; never press on them when holding the head."
+  },
+  {
+    "t": "Code Pink",
+    "a": [],
+    "d": "A common hospital code for infant or child abduction; it can sound if an infant with a security tag is moved without following policy."
+  },
+  {
+    "t": "Image Gently",
+    "a": [],
+    "d": "Pediatric radiation safety campaign of the Alliance for Radiation Safety in Pediatric Imaging (SPR, ACR, ASRT, AAPM)."
+  },
+  {
+    "t": "Image Wisely",
+    "a": [],
+    "d": "Adult radiation safety campaign (2010) of the ACR, RSNA, ASRT and AAPM."
+  },
+  {
+    "t": "AAPM",
+    "a": [
+      "American Association of Physicists in Medicine"
+    ],
+    "cs": true,
+    "d": "American Association of Physicists in Medicine; in 2019 it recommended ending routine gonadal and fetal shielding."
+  },
+  {
+    "t": "NCRP",
+    "a": [
+      "National Council on Radiation Protection and Measurements"
+    ],
+    "cs": true,
+    "d": "National Council on Radiation Protection and Measurements: says pregnant women and anyone under 18 shouldn't hold patients, and advises ≤0.5 mSv/month to a declared pregnancy."
+  },
+  {
+    "t": "AEC",
+    "a": [
+      "automatic exposure control"
+    ],
+    "cs": true,
+    "d": "Automatic exposure control: ends the exposure when the detector has enough signal. A shield or lead in the field can make it raise its output."
+  },
+  {
+    "t": "gonadal shielding",
+    "a": [
+      "gonad shield",
+      "gonadal shield"
+    ],
+    "d": "Lead over the gonads. No longer routine nationally, but Pennsylvania still requires it when the gonads are in the useful beam unless it would interfere with the exam."
+  },
+  {
+    "t": "medical child abuse",
+    "a": [],
+    "d": "A caregiver fakes, exaggerates or causes a child's illness, exposing the child to unneeded and risky care."
+  },
+  {
+    "t": "neglect",
+    "a": [
+      "self-neglect"
+    ],
+    "d": "Failure to meet a dependent person's needs (food, shelter, supervision, medical care). In older adults it can be by a caregiver or by the person themself (self-neglect).",
+    "courses": [
+      "Patient Care"
+    ]
+  },
+  {
+    "t": "classic metaphyseal lesion",
+    "a": [
+      "classic metaphyseal lesions"
+    ],
+    "d": "Small fractures at the growing ends of long bones; with posterior rib fractures in an infant and fractures of different ages, a red flag for abuse."
+  },
+  {
+    "t": "ChildLine",
+    "a": [],
+    "d": "Pennsylvania's child abuse reporting line (800-932-0313). Mandated reporters call it directly and immediately, then notify the person in charge; a written report follows within 48 hours."
+  },
+  {
+    "t": "mandated reporter",
+    "a": [
+      "mandated reporters"
+    ],
+    "d": "A professional required by law to report suspected abuse. Reasonable suspicion is enough; telling a supervisor doesn't replace the report."
+  },
+  {
+    "t": "delirium",
+    "a": [],
+    "d": "Sudden confusion (hours to days) from illness, drugs or other stress; attention is impaired and it fluctuates. Often reversible: tell the nurse or provider now."
+  },
+  {
+    "t": "dementia",
+    "a": [
+      "Alzheimer disease",
+      "Alzheimer"
+    ],
+    "d": "Gradual (months to years), progressive, irreversible loss of memory and thinking; attention is usually intact early. Alzheimer disease is the commonest type."
+  },
+  {
+    "t": "presbyopia",
+    "a": [],
+    "d": "Age-related loss of near focus as the lens stiffens."
+  },
+  {
+    "t": "cataract",
+    "a": [
+      "cataracts"
+    ],
+    "d": "Clouding of the eye's lens."
+  },
+  {
+    "t": "glaucoma",
+    "a": [],
+    "d": "Eye disease that damages the optic nerve."
+  },
+  {
+    "t": "AMD",
+    "a": [
+      "age-related macular degeneration",
+      "macular degeneration"
+    ],
+    "cs": true,
+    "d": "Age-related macular degeneration: loss of central vision, a leading cause of vision loss in older adults."
+  },
+  {
+    "t": "baroreceptor",
+    "a": [
+      "baroreceptors"
+    ],
+    "d": "Pressure sensors in the aorta and carotid arteries; they respond more slowly with age, so sit a patient up for a moment before standing."
+  },
+  {
+    "t": "diverticula",
+    "a": [
+      "diverticulum",
+      "diverticulosis"
+    ],
+    "d": "Small pouches in the colon wall, common in older adults."
+  },
+  {
+    "t": "retention cuff",
+    "a": [
+      "retention tip"
+    ],
+    "d": "An inflatable cuff on an enema tip that helps hold contrast; inflated only as the radiologist directs, not after recent rectal surgery."
+  },
+  {
+    "t": "proprioception",
+    "a": [],
+    "d": "The sense of where the body's parts are; it declines with age, raising fall risk."
+  },
+  {
+    "t": "elder abuse",
+    "a": [],
+    "d": "Physical, sexual, emotional, neglect or financial abuse of an older adult; domestic, institutional or self-neglect. In Pennsylvania, abuse of anyone 60+ goes to Older Adult Protective Services."
+  },
+  {
+    "t": "Huntington disease",
+    "a": [
+      "Huntington"
+    ],
+    "d": "An inherited brain disease (symptoms usually start 30–50) with involuntary movements of the face, fingers, feet or trunk."
+  },
+  {
+    "t": "Parkinson disease",
+    "a": [
+      "Parkinson"
+    ],
+    "d": "A progressive brain disease of movement: tremor, stiff muscles, slow movement."
+  },
+  {
+    "t": "cerebral palsy",
+    "a": [
+      "CP",
+      "spastic CP"
+    ],
+    "d": "Movement, balance and posture disorders from early brain injury or abnormal development; most have spastic CP (stiff, tight muscles).",
+    "courses": [
+      "Patient Care"
+    ]
+  },
+  {
+    "t": "autism",
+    "a": [
+      "autism spectrum disorder"
+    ],
+    "d": "Differences in social communication and behavior. Keep steps predictable, show before you do, limit noise and waiting."
+  },
+  {
+    "t": "ADHD",
+    "a": [
+      "attention-deficit/hyperactivity disorder"
+    ],
+    "cs": true,
+    "d": "Attention-deficit/hyperactivity disorder."
+  },
+  {
+    "t": "psychosis",
+    "a": [
+      "psychotic"
+    ],
+    "d": "Loss of contact with reality."
+  },
+  {
+    "t": "delusion",
+    "a": [
+      "delusions"
+    ],
+    "d": "A fixed false belief. Don't join a conversation about it; that can validate it and raise agitation."
+  },
+  {
+    "t": "anxiolytic",
+    "a": [
+      "anxiolytics"
+    ],
+    "d": "An anti-anxiety medicine, which a provider may order for a claustrophobic patient."
+  },
+  {
+    "t": "moderate sedation",
+    "a": [],
+    "d": "A planned level of sedation that can drift deeper, so a designated person monitors breathing (observation plus capnography), continuous pulse oximetry and responsiveness."
+  },
+  {
+    "t": "ASA",
+    "a": [
+      "American Society of Anesthesiologists"
+    ],
+    "cs": true,
+    "d": "American Society of Anesthesiologists, which sets sedation monitoring standards (e.g. capnography)."
+  },
+  {
+    "t": "OMB",
+    "a": [
+      "Office of Management and Budget"
+    ],
+    "cs": true,
+    "d": "Office of Management and Budget, which sets federal race and ethnicity categories; race is a social, not biological, category."
+  },
+  {
+    "t": "interpreter",
+    "a": [
+      "medical interpreter",
+      "qualified medical interpreter"
+    ],
+    "d": "A person who conveys spoken or signed language (a translator works with written text). Use a qualified medical interpreter, not family or your own partial fluency.",
+    "courses": [
+      "Patient Care"
+    ]
+  },
+  {
+    "t": "cultural competence",
+    "a": [],
+    "d": "Ongoing learning and skill in caring for patients of different cultures, reassessed over time; not a one-time orientation."
+  },
+  {
+    "t": "C-arm",
+    "a": [
+      "C-arms",
+      "mobile fluoroscopy"
+    ],
+    "d": "Mobile fluoroscopy unit with the tube and receptor facing each other on a C-shaped arm; keep the tube under the table and the receptor close to the patient."
+  },
+  {
+    "t": "last image hold",
+    "a": [],
+    "d": "Fluoroscopy feature that keeps the last frame on screen after the beam stops."
+  },
+  {
+    "t": "mobile radiography",
+    "a": [
+      "mobile unit",
+      "mobile exam",
+      "portable"
+    ],
+    "d": "Bedside radiography with a battery-powered unit for patients too ill or injured to travel. Stand 2 m from the tube and receptor or wear an apron.",
+    "courses": [
+      "Patient Care"
+    ]
+  },
+  {
+    "t": "concussion",
+    "a": [],
+    "d": "A brain injury from the brain being jolted against the inside of the skull; watch for any change in how the patient responds."
+  },
+  {
+    "t": "TBI",
+    "a": [
+      "traumatic brain injury"
+    ],
+    "cs": true,
+    "d": "Traumatic brain injury; GCS grades it mild (13–15), moderate (9–12) or severe (3–8)."
+  },
+  {
+    "t": "epidural hematoma",
+    "a": [],
+    "d": "Blood between the skull and the dura."
+  },
+  {
+    "t": "subdural hematoma",
+    "a": [],
+    "d": "Blood beneath the dura, over the brain surface."
+  },
+  {
+    "t": "basal skull fracture",
+    "a": [
+      "skull base fracture"
+    ],
+    "d": "A fracture at the skull base; it can tear the dura and leak CSF, so never suction through the nose."
+  },
+  {
+    "t": "sacral sparing",
+    "a": [
+      "incomplete spinal cord injury",
+      "complete spinal cord injury"
+    ],
+    "d": "Some feeling or movement preserved at S4–S5 after a cord injury: it makes the injury incomplete. Complete means none at S4–S5."
+  },
+  {
+    "t": "spinal motion restriction",
+    "a": [],
+    "d": "Keeping the spine in line and moving as little as possible (collar plus board, scoop, vacuum mattress or cot) until a physician clears it; replaced long-board immobilization in 2018."
+  },
+  {
+    "t": "NEXUS",
+    "a": [
+      "Canadian C-Spine Rule"
+    ],
+    "cs": true,
+    "d": "Clinical rules that identify low-risk neck trauma patients who may need no C-spine imaging."
+  },
+  {
+    "t": "jaw thrust",
+    "a": [],
+    "d": "Opening the airway by lifting the jaw forward without moving the neck; first choice with a possible spine injury."
+  },
+  {
+    "t": "log roll",
+    "a": [
+      "log-roll"
+    ],
+    "d": "Turning a patient as one unit with the spine straight, led by the person at the head; then check the nose–sternum–symphysis line."
+  },
+  {
+    "t": "cross-table lateral",
+    "a": [
+      "swimmer's lateral"
+    ],
+    "d": "A horizontal-beam lateral taken without moving the patient; for the C-spine it must show C1–C7 and the top of T1 (a swimmer's lateral shows C7–T1 through the shoulders)."
+  },
+  {
+    "t": "open fracture",
+    "a": [
+      "compound fracture",
+      "closed fracture"
+    ],
+    "d": "A fracture with a wound connecting to it (bone need not show). A closed fracture has intact skin."
+  },
+  {
+    "t": "crepitus",
+    "a": [],
+    "d": "A grating feel or sound when broken bone ends rub; a sign of fracture."
+  },
+  {
+    "t": "flail chest",
+    "a": [],
+    "d": "Three or more adjacent ribs each broken in two or more places, so a segment moves opposite to breathing."
+  },
+  {
+    "t": "pelvic binder",
+    "a": [],
+    "d": "A wide band or sheet around the hips that stabilizes a pelvic fracture; it stays on for the first images."
+  },
+  {
+    "t": "intramedullary rod",
+    "a": [
+      "intramedullary nail"
+    ],
+    "d": "A rod placed inside a long bone's canal to fix a fracture."
+  },
+  {
+    "t": "abrasion",
+    "a": [],
+    "d": "Skin scraped away by friction."
+  },
+  {
+    "t": "laceration",
+    "a": [],
+    "d": "A cut or tear through the skin."
+  },
+  {
+    "t": "skin tear",
+    "a": [
+      "skin tears"
+    ],
+    "d": "Thin, fragile skin separated by shear or friction, common in older adults."
+  },
+  {
+    "t": "tissue adhesive",
+    "a": [
+      "Dermabond",
+      "skin glue"
+    ],
+    "d": "Skin glue for closing wounds; it usually sloughs off in 5–10 days."
+  },
+  {
+    "t": "Steri-Strip",
+    "a": [
+      "skin closure strips",
+      "Steri-Strips"
+    ],
+    "d": "Skin closure strips, left on until they fall off."
+  },
+  {
+    "t": "partial-thickness burn",
+    "a": [
+      "partial thickness",
+      "partial-thickness",
+      "second degree",
+      "second-degree"
+    ],
+    "d": "A burn into the dermis (old \"second degree\"). Superficial partial: blisters, moist, pink, very painful. Deep partial: mottled, less pain."
+  },
+  {
+    "t": "full-thickness burn",
+    "a": [
+      "full thickness",
+      "full-thickness",
+      "third degree",
+      "third-degree"
+    ],
+    "d": "A burn through the epidermis and dermis: white, leathery or charred, with little pain because nerves are destroyed."
+  },
+  {
+    "t": "ARDS",
+    "a": [
+      "acute respiratory distress syndrome"
+    ],
+    "cs": true,
+    "d": "Acute respiratory distress syndrome: severe lung injury that can follow smoke inhalation, sepsis or trauma over the following days."
+  },
+  {
+    "t": "sepsis",
+    "a": [
+      "septic"
+    ],
+    "d": "A life-threatening body response to infection; burn patients are at high risk."
+  },
+  {
+    "t": "CRNA",
+    "a": [
+      "certified registered nurse anesthetist"
+    ],
+    "cs": true,
+    "d": "Certified registered nurse anesthetist: gives anesthesia and monitors the patient; not sterile."
+  },
+  {
+    "t": "circulating nurse",
+    "a": [
+      "circulator"
+    ],
+    "d": "The nonsterile OR nurse who protects patient safety and runs the room; can lift a drape so you can place the IR."
+  },
+  {
+    "t": "scrub person",
+    "a": [
+      "scrub nurse",
+      "surgical technologist"
+    ],
+    "d": "The sterile team member (nurse or surgical technologist) who sets up the sterile field and passes instruments.",
+    "courses": [
+      "Patient Care"
+    ]
+  },
+  {
+    "t": "semirestricted area",
+    "a": [
+      "semirestricted",
+      "restricted area",
+      "unrestricted area"
+    ],
+    "d": "OR areas: unrestricted (street clothes), semirestricted (scrubs and hair covered), restricted (plus masks where sterile supplies are open). Not the same as MR zones."
+  },
+  {
+    "t": "AORN",
+    "a": [
+      "Association of periOperative Registered Nurses"
+    ],
+    "cs": true,
+    "d": "Association of periOperative Registered Nurses, whose guidelines set OR attire."
+  },
+  {
+    "t": "dosimeter",
+    "a": [
+      "dosimeters",
+      "badge",
+      "collar badge",
+      "fetal badge"
+    ],
+    "d": "A badge that records radiation dose over time. Collar badge outside the apron; a declared pregnant worker adds one at the waist under the apron.",
+    "courses": [
+      "Patient Care"
+    ]
+  },
+  {
+    "t": "declared pregnancy",
+    "a": [
+      "declare a pregnancy",
+      "declaring a pregnancy"
+    ],
+    "d": "A worker's voluntary written notice of pregnancy; then the embryo/fetus limit is 5 mSv (0.5 rem) for the whole pregnancy."
+  },
+  {
+    "t": "NRC",
+    "a": [
+      "Nuclear Regulatory Commission"
+    ],
+    "cs": true,
+    "d": "Nuclear Regulatory Commission; its 5 mSv declared-pregnancy limit is adopted by Pennsylvania for x-ray work."
+  },
+  {
+    "t": "mobile shield",
+    "a": [],
+    "d": "A rolling lead or leaded-glass barrier that staff stand behind during fluoroscopy."
   }
 ]
