@@ -975,7 +975,8 @@
     "t": "atrial fibrillation",
     "a": [
       "A-fib",
-      "afib"
+      "afib",
+      "AF"
     ],
     "d": "Irregularly irregular rhythm with no distinct P waves; the atria quiver instead of beating. Makes cardiac gating hard."
   },
@@ -6540,5 +6541,69 @@
     "t": "mobile shield",
     "a": [],
     "d": "A rolling lead or leaded-glass barrier that staff stand behind during fluoroscopy."
+  },
+  {
+    "t": "sinoatrial node",
+    "a": [
+      "SA node"
+    ],
+    "d": "The heart's natural pacemaker in the right atrium, firing about 60 to 100 times a minute."
+  },
+  {
+    "t": "atrioventricular node",
+    "a": [
+      "AV node",
+      "AV junction"
+    ],
+    "d": "The deliberately slow relay between atria and ventricles, giving the ventricles time to fill; it can pace at about 40 to 60 a minute if the SA node fails."
+  },
+  {
+    "t": "basic life support",
+    "a": [
+      "BLS"
+    ],
+    "d": "CPR, rescue breathing, AED use and choking relief, started by whoever recognizes the arrest while help is on the way."
+  },
+  {
+    "t": "OSHA",
+    "a": [
+      "Occupational Safety and Health Administration"
+    ],
+    "d": "Federal workplace-safety agency in the Department of Labor; writes and enforces standards such as the Bloodborne Pathogens Standard."
+  },
+  {
+    "t": "NIOSH",
+    "a": [
+      "National Institute for Occupational Safety and Health"
+    ],
+    "d": "The research institute inside the CDC that certifies respirators such as the N95."
+  },
+  {
+    "t": "EPA",
+    "a": [
+      "Environmental Protection Agency"
+    ],
+    "d": "Federal agency that registers disinfectants for environmental surfaces and governs disposal of infectious waste."
+  },
+  {
+    "t": "AAMI",
+    "a": [
+      "Association for the Advancement of Medical Instrumentation"
+    ],
+    "d": "Standards body for sterile processing; with AORN, its position is that sterility is event-related, not time-related."
+  },
+  {
+    "t": "OPQRST",
+    "a": [
+      "OLD CARTS"
+    ],
+    "d": "Hospital mnemonics for a symptom history; they cover the same ground as the course's six elements (localization, chronology, quality, onset, aggravating/alleviating factors, associated manifestations)."
+  },
+  {
+    "t": "blood pressure",
+    "a": [
+      "BP"
+    ],
+    "d": "The pressure of blood against artery walls, written systolic over diastolic in mm Hg."
   }
 ]
