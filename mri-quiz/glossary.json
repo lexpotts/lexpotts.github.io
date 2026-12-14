@@ -5918,7 +5918,8 @@
   {
     "t": "National Performance Goal",
     "a": [
-      "National Performance Goals"
+      "National Performance Goals",
+      "NPG"
     ],
     "d": "The Joint Commission's 2026 goals; Goal 1 \"Right Patient, Right Care\" covers patient ID and the Universal Protocol, Goal 4 covers equity."
   },
@@ -6605,5 +6606,28 @@
       "BP"
     ],
     "d": "The pressure of blood against artery walls, written systolic over diastolic in mm Hg."
+  },
+  {
+    "t": "COPD",
+    "a": [
+      "chronic obstructive pulmonary disease"
+    ],
+    "cs": true,
+    "d": "Chronic obstructive pulmonary disease, including emphysema; more common after 65. A patient with COPD may not tolerate lying flat for long."
+  },
+  {
+    "t": "RSNA",
+    "a": [
+      "Radiological Society of North America"
+    ],
+    "cs": true,
+    "d": "Radiological Society of North America; one of the four groups behind the Image Wisely campaign for adult imaging."
+  },
+  {
+    "t": "actinic keratosis",
+    "a": [
+      "keratosis"
+    ],
+    "d": "Rough, thickened skin patches from years of sun exposure; thick ones can show on images."
   }
 ]
