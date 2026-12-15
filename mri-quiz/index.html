@@ -60,7 +60,8 @@ footer a:hover{color:var(--accent)}
   <p class="lede">Free study tools for MRI students. Everything you do here stays in your own browser.</p>
   <div class="grid" id="tools"></div>
   <footer id="host" hidden>
-    </footer>
+    <a href="analytics.html">Analytics</a>
+  </footer>
 </div>
 <script>
 // Add a tool: one entry here (and its route in server.js). stat() fills the small line at the bottom.
@@ -86,6 +87,8 @@ if (STATIC) { document.title = 'MIRS Study Aid: tools'; document.querySelector('
 const TOOLS = [
   { pub: true, href: '/quiz', icon: 'quiz', tone: 'teal', title: 'Quiz', text: 'Practice questions from your course decks, weighted toward the next exams.',
     stat: async () => `${(await (await fetch(api('/api/questions', 'bank.json'))).json()).length} questions` },
+  // The LAN server's analytics is Alex's (footer link, this computer only); the static site's charts the visitor's own answers.
+  { pub: true, staticOnly: true, href: '/analytics', icon: 'chart', tone: 'blue', title: 'Your study analytics', text: 'Charts of your own quiz history: how much of the bank you have seen, accuracy by chapter and by day, when you study, and each session. Drawn from this browser only.' },
   { pub: true, href: '/viewer', icon: 'scan', tone: 'violet', title: 'MRI sample viewer', text: 'Scroll through real MRI scans in all three planes and in 3D, with reference lines, window/level and side-by-side sequences.',
     stat: async () => { const all = await (await fetch(api('/api/scans', 'scans/catalog.json'))).json(), s = all.filter(x => x.kind !== 'mask'), h = all.length - s.length;
       return `${s.length} series · ${new Set(s.map(x => x.region)).size} body regions${h ? ` · ${h} highlights` : ''}`; } },
@@ -111,7 +114,7 @@ const TOOLS = [
 ];
 const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
 const grid = document.getElementById('tools');
-for (const t of TOOLS.filter(t => !STATIC || t.pub)) {
+for (const t of TOOLS.filter(t => STATIC ? t.pub : !t.staticOnly)) {
   const a = document.createElement('a');
   a.className = 'tool' + (t.tone ? ' tone-' + t.tone : ''); a.href = link(t.href);
   a.innerHTML = `<span class="icon">${svg(t.icon)}</span><h2>${t.title}</h2><p>${t.text}</p><span class="stat"></span>`;

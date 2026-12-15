@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>window.STATIC_SITE = true;</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Study Analytics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Same tokens as the quiz and proctor pages, plus chart roles. Layout: one wide column. Stat tiles, then
+   completion over time (the lead chart), completion by chapter, then study patterns (days, hours,
+   sessions table). Every chart is inline SVG drawn by the script below, with hover tooltips. */
+:root{
+  --bg:#f3f6f8; --surface:#ffffff; --ink:#14212b; --muted:#5b6b78; --line:#d6e0e7;
+  --accent:#0f6f8c; --accent-ink:#ffffff; --accent-soft:#e1f0f5;
+  --font-display:"Space Grotesk",system-ui,sans-serif;
+  --font-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --r:12px;
+  /* chart roles (validated trio: blue, orange, aqua) */
+  --series-1:#2a78d6; --series-2:#eb6834; --series-3:#1baf7a; --grid:#e6ecf0; --axis:#9aa8b3; --rule:#5b6b78;
+  --track:#e8eef2;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0d151b; --surface:#15212a; --ink:#e6eef3; --muted:#93a5b2; --line:#26353f;
+  --accent:#5cc0dd; --accent-ink:#06222c; --accent-soft:#163543;
+  --series-1:#3987e5; --series-2:#d95926; --series-3:#199e70; --grid:#203039; --axis:#5f7381; --rule:#93a5b2; --track:#1f2e38; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d151b; --surface:#15212a; --ink:#e6eef3; --muted:#93a5b2; --line:#26353f;
+  --accent:#5cc0dd; --accent-ink:#06222c; --accent-soft:#163543;
+  --series-1:#3987e5; --series-2:#d95926; --series-3:#199e70; --grid:#203039; --axis:#5f7381; --rule:#93a5b2; --track:#1f2e38; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--font-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:14px 10px;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:1.25rem} h2{font-size:1.15rem} h3{font-size:1rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.muted{color:var(--muted)} .small{font-size:.88rem}
+a{color:var(--accent)}
+select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+section{display:flex;flex-direction:column;gap:12px}
+.label{font:500 .72rem var(--font-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.lede{margin:0;color:var(--muted);font-size:.95rem;max-width:70ch}
+
+/* stat tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.tile .value{font:700 1.9rem var(--font-display);line-height:1.1}
+.tile .sub{font-size:.86rem;color:var(--muted)}
+.tile.hero .value{font-size:3rem}
+
+/* charts */
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font:500 11px var(--font-mono);fill:var(--muted)}
+.chart .grid{stroke:var(--grid);stroke-width:1}
+.chart .axis{stroke:var(--axis);stroke-width:1}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.88rem;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.legend i.sq{width:10px;height:10px;border-radius:2px}
+.tip{position:absolute;z-index:4;pointer-events:none;background:var(--ink);color:var(--bg);font:400 .82rem/1.4 var(--font-body);
+  padding:8px 10px;border-radius:8px;box-shadow:0 6px 20px rgb(0 0 0 / .25);white-space:nowrap;transform:translate(-50%,calc(-100% - 12px))}
+.tip b{font-family:var(--font-display)}
+.tip .k{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:baseline}
+.empty{color:var(--muted);font-size:.9rem;padding:24px 0;text-align:center}
+
+/* chapter meters (HTML, not SVG, so long names wrap on phones) */
+.meters{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) auto;gap:8px 14px;align-items:center}
+.meter{height:12px;border-radius:6px;background:var(--track);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--series-1);border-radius:6px}
+.meters .num{font:500 .8rem var(--font-mono);color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.course-h{grid-column:1/-1;margin-top:6px}
+/* phones: chapter name on its own line, then the bar with the numbers beside it */
+@media (max-width:640px){.meters{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}.meters .name{grid-column:1/-1;margin-top:6px}}
+
+/* sessions table */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font:500 .72rem var(--font-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+td.n{font-variant-numeric:tabular-nums;font-family:var(--font-mono);font-size:.85rem}
+/* small multiples */
+.multiples{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px 24px}
+.panel{display:flex;flex-direction:column;gap:4px;min-width:0}
+.panel-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px 12px;flex-wrap:wrap}
+.panel-h .num{font:500 .8rem var(--font-mono);color:var(--muted);white-space:nowrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:.86rem;color:var(--muted);background:var(--surface);border:0;padding:6px 12px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--ink);font-weight:700}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 data-you="Your study analytics">Study analytics</h1>
+    <div class="row">
+      <label class="small muted" for="who" id="who-label">Showing</label>
+      <select id="who"></select>
+      <a class="small" href="quiz.html">Open the quiz</a>
+      <a class="small" href="./">Home</a>
+    </div>
+  </header>
+  <p id="local-note" class="small muted" hidden>Drawn only from the answers saved in this browser; nothing is sent anywhere. To include answers from another device, save a progress file in the quiz there and load it in the quiz here.</p>
+  <p id="loading" class="muted">Loading…</p>
+
+  <section id="main" hidden>
+    <div class="tiles" id="tiles"></div>
+
+    <div class="card">
+      <h2>Completion over time</h2>
+      <p class="lede" data-you="How many questions were in the bank at each moment, how many different ones you had answered, and how many of those you had right on your latest try. Dashed lines mark exams.">How many questions were in the bank at each moment, how many different ones she had answered, and how many of those she had right on her latest try. Dashed lines mark exams. Questions written before the project was in git are dated by the first answer to any question in the same file.</p>
+      <div class="legend" id="comp-legend"></div>
+      <div class="chart" id="comp-chart"></div>
+    </div>
+
+    <div class="card">
+      <div class="panel-h">
+        <h2>By subject over time</h2>
+        <div class="seg" id="sub-toggle" role="group" aria-label="Group by">
+          <button type="button" data-by="course" aria-pressed="true">Courses</button>
+          <button type="button" data-by="chapter" aria-pressed="false">Patient Care chapters</button>
+        </div>
+      </div>
+      <p class="lede" data-you="The same three lines for each subject: when its questions were added and how you have worked through them. Each panel has its own scale, so read the counts in its corner.">The same three lines for each subject: when we added its questions and how she has worked through them. Each panel has its own scale, so read the counts in its corner.</p>
+      <div class="legend" id="sub-legend"></div>
+      <div class="multiples" id="sub-grid"></div>
+    </div>
+
+    <div class="card">
+      <h2>Completion by chapter</h2>
+      <p class="lede" data-you="Questions seen out of each chapter's total, with your accuracy on your latest answer to each. Bar length is how much of the chapter you have seen.">Questions seen out of each chapter's total, with her accuracy on her latest answer to each. Bar length is how much of the chapter she has seen.</p>
+      <div class="meters" id="meters"></div>
+    </div>
+
+    <h2>Study patterns</h2>
+    <div class="two">
+      <div class="card">
+        <h3>Answers per day</h3>
+        <div class="chart" id="day-chart"></div>
+      </div>
+      <div class="card">
+        <h3>Accuracy per day</h3>
+        <p class="lede small">Share of that day's answers that were right. Days with fewer than 5 answers are left out.</p>
+        <div class="chart" id="acc-chart"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3 data-you="When you study">When she studies</h3>
+      <p class="lede small">Answers by day and hour. Darker means more answers in that hour.</p>
+      <div class="chart" id="heat-chart"></div>
+      <div class="legend" id="heat-legend"></div>
+    </div>
+    <div class="card">
+      <h3>Sessions</h3>
+      <p class="lede small" data-you="Each quiz round you started, newest first. Time is from your first to your last answer in the round.">Each quiz round she started, newest first. Time is from her first to her last answer in the round.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Started</th><th>Length</th><th>Answers</th><th>Right</th><th>Median time / question</th><th>Courses</th></tr></thead>
+        <tbody id="sessions"></tbody>
+      </table></div>
+    </div>
+  </section>
+</div>
+
+<script src="grade.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const SVG = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){ const e = document.createElementNS(SVG, tag); for (const [k,v] of Object.entries(attrs||{})) e.setAttribute(k, v); if (parent) parent.append(e); return e }
+function h(tag, attrs, ...kids){ const e = document.createElement(tag); for (const [k,v] of Object.entries(attrs||{})) { if (k==='class') e.className=v; else e.setAttribute(k,v) } for (const c of kids.flat()) if (c!=null) e.append(c.nodeType?c:String(c)); return e }
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+// Exams marked on the time charts; the upcoming one comes from the weights file (meta.date, 9 AM class).
+const EXAMS = [{ t: new Date('2026-11-24T09:00:00'), label: 'Exam 3' }];
+const dayKey = d => d.toLocaleDateString('en-CA');
+const fmtDay = d => d.toLocaleDateString([], { weekday:'short', month:'numeric', day:'numeric' });
+const fmtTime = d => d.toLocaleString([], { weekday:'short', month:'short', day:'numeric', hour:'numeric', minute:'2-digit' });
+const fmtDur = ms => { const m = Math.round(ms/60000); return m < 60 ? `${m} min` : `${Math.floor(m/60)} h ${m%60} min` };
+const pct = (a,b) => b ? Math.round(100*a/b) : 0;
+
+let D = null, WEIGHTS = null, WMETA = null, WHO = null, HIST = null;
+
+// One shared tooltip per chart container.
+function tooltip(box){
+  let t = box.querySelector('.tip'); if (!t) { t = h('div', {class:'tip', role:'status'}); t.hidden = true; box.append(t) }
+  return { show(x, y, html){ t.innerHTML = html; t.hidden = false;
+    const w = box.clientWidth, half = t.offsetWidth/2; t.style.left = Math.max(half, Math.min(w-half, x)) + 'px'; t.style.top = y + 'px' },
+    hide(){ t.hidden = true } };
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// Two ways to run, like the quiz. On Alex's LAN server it reads everyone's answers from the proctor API (this
+// computer only). On the static site (window.STATIC_SITE, set by tools/build-static.js) there is no server: it
+// reads the answers this browser's quiz saved, so each visitor sees only their own data and nothing leaves the device.
+const STATIC = !!window.STATIC_SITE;
+async function load(){
+  if (STATIC) return loadStatic();
+  const r = await fetch('/api/proctor/data');
+  if (!r.ok) { $('#loading').textContent = (await r.json().catch(()=>({}))).error || 'Could not load.'; return }
+  D = await r.json();
+  try { const w = await (await fetch('/weights/current.json')).json(); WEIGHTS = w.weights; WMETA = w.meta || {} } catch {}
+  try { const r = await fetch("/api/proctor/question-history"); if (r.ok) HIST = await r.json() } catch {}
+  start('Mer');
+}
+function start(preferred){
+  // Upcoming exams with a known date get a dashed line on the time charts (9 AM is a placeholder time).
+  for (const e of WMETA?.exams || (WMETA?.date ? [WMETA] : [])) if (e.date && !EXAMS.some(x => x.label === e.short)) EXAMS.push({ t: new Date(e.date + 'T09:00:00'), label: e.short });
+  const count = {}; for (const a of D.answers) if (!a.fromHost) count[a.who] = (count[a.who] || 0) + 1;
+  const names = Object.keys(count).sort((a, b) => count[b] - count[a]);
+  WHO = names.includes(preferred) ? preferred : names[0];
+  $('#who').replaceChildren(...names.map(n => h('option', {value:n}, n || '(no name)'))); $('#who').value = WHO ?? '';
+  if (STATIC && names.length < 2) $('#who').hidden = $('#who-label').hidden = true;   // one person in this browser: nothing to choose
+  $('#loading').hidden = true; $('#main').hidden = false;
+  render();
+}
+
+// ---------- static site: this browser's own answers ----------
+async function loadStatic(){
+  document.title = 'Your study analytics';
+  for (const e of document.querySelectorAll('[data-you]')) e.textContent = e.dataset.you;
+  $('#local-note').hidden = false;
+  const getJ = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json() });
+  let cfg = {}; try { cfg = await getJ('quiz-config.json?t=' + Date.now()) } catch {}
+  const v = '?v=' + encodeURIComponent(cfg.version || '');
+  let questions;
+  try { questions = await getJ('bank.json' + v) } catch { $('#loading').textContent = 'Could not load the questions. Check your internet connection, then reload.'; return }
+  const byId = Object.fromEntries(questions.map(q => [q.id, q]));
+  const answers = (await localAnswers()).map(migrateAnswer).map(a => regrade(a, byId));
+  if (!answers.length) {
+    $('#who').hidden = $('#who-label').hidden = true;
+    $('#loading').replaceChildren('No answers are saved in this browser yet. ', h('a', {href:'quiz.html'}, 'Answer a few questions in the quiz'),
+      ' (or load a progress file there), then come back.');
+    return;
+  }
+  D = { questions, answers };
+  try { const w = await getJ('weights/current.json' + v); WEIGHTS = w.weights; WMETA = w.meta || {} } catch {}
+  try { HIST = await getJ('question-history.json' + v) } catch {}
+  let me = ''; try { me = localStorage.getItem('quiz-who') || '' } catch {}
+  start(me);
+}
+// A read-only look at the quiz's storage (IndexedDB "mer-quiz", store "answers"; see the backwards-compatibility
+// contract in index.html). It opens the database WITHOUT a version, so this page can never create or upgrade it:
+// if the quiz has never run in this browser, the open is aborted and no database is made. The quiz falls back to
+// localStorage when IndexedDB is unavailable, so those answers are read too (merged by uid).
+function localAnswers(){
+  const fromLS = () => { try { return JSON.parse(localStorage.getItem('mer-quiz-answers-fallback') || '[]') } catch { return [] } };
+  const merge = list => [...new Map([...fromLS(), ...list].map(a => [a.uid, a])).values()];
+  return new Promise(res => {
+    let r; try { r = indexedDB.open('mer-quiz') } catch { return res(merge([])) }
+    r.onupgradeneeded = () => r.transaction.abort();
+    r.onerror = () => res(merge([]));
+    r.onsuccess = () => {
+      const db = r.result; db.onversionchange = () => db.close();   // never hold up a newer quiz tab's upgrade
+      if (!db.objectStoreNames.contains('answers')) { db.close(); return res(merge([])) }
+      const q = db.transaction('answers', 'readonly').objectStore('answers').getAll();
+      q.onsuccess = () => { db.close(); res(merge(q.result)) };
+      q.onerror = () => { db.close(); res(merge([])) };
+    };
+  });
+}
+// Same as the quiz (index.html): bring old record formats up to date in memory, and re-grade against today's key.
+function migrateAnswer(a){ const r = { ...a }; r.v ??= 1; r.answeredAt ??= r.ts || null; r.who ??= ''; return r }
+function regrade(a, byId){
+  const q = byId[a.qid]; if (!q) return a;
+  if (q.type === 'fill') { if (!a.override && typeof a.response === 'string' && window.Grade) a.correct = Grade.gradeFill(q, a.response) }
+  else if (Array.isArray(a.response) && Array.isArray(q.answer)) a.correct = a.response.length === q.answer.length && a.response.every(i => q.answer.includes(i));
+  return a;
+}
+$('#who').onchange = e => { WHO = e.target.value; render() };
+
+// Answers for the selected person, oldest first, with a real Date on each.
+function answers(){
+  return D.answers.filter(a => !a.fromHost && a.who === WHO)
+    .map(a => ({ ...a, t: new Date(a.answeredAt || a.ts) }))
+    .filter(a => !isNaN(a.t)).sort((a,b) => a.t - b.t);
+}
+
+function render(){
+  const A = answers();
+  if (!A.length) { $('#tiles').replaceChildren(h('p', {class:'empty'}, 'No answers yet.')); return }
+  const Q = Object.fromEntries(D.questions.map(q => [q.id, q]));
+  renderTiles(A, Q); renderCompletion(A, Q); renderSubjects(A, Q); renderMeters(A, Q);
+  renderDays(A); renderAccuracy(A); renderHeat(A); renderSessions(A, Q);
+}
+
+// ---------- tiles ----------
+function renderTiles(A, Q){
+  const last = {}; for (const a of A) last[a.qid] = a;
+  const seen = Object.keys(last).filter(id => Q[id]), right = seen.filter(id => last[id].correct).length;
+  const bank = D.questions.length;
+  const study = A.reduce((s,a) => s + Math.min(a.ms || 0, 5*60000), 0);   // cap: a tab left open isn't study time
+  const days = new Set(A.map(a => dayKey(a.t))).size;
+  // Weighted coverage per upcoming exam: share of that exam's likely material she has answered at least once.
+  const cover = {};
+  if (WEIGHTS) for (const q of D.questions) { const v = WEIGHTS[q.id]; if (!v?.w) continue; const c = (cover[v.exam || 'all'] ||= { tot: 0, seen: 0, n: 0, s: 0 }); c.tot += v.w; c.n++; if (last[q.id]) { c.seen += v.w; c.s++ } }
+  const examList = WMETA?.exams || [{ id: 'all', short: WMETA?.short || 'Exam', date: WMETA?.date }];
+  const fmtDate = d => d ? new Date(d + 'T12:00:00').toLocaleDateString([], { weekday: 'short', month: 'numeric', day: 'numeric' }) : 'date TBD';
+  const tile = (label, value, sub, hero) => h('div', {class:'card tile' + (hero ? ' hero' : '')}, h('span', {class:'label'}, label), h('span', {class:'value'}, value), sub ? h('span', {class:'sub'}, sub) : null);
+  $('#tiles').replaceChildren(
+    tile('Questions seen', `${pct(seen.length, bank)}%`, `${seen.length} of ${bank} questions`, true),
+    tile('Right on latest try', `${pct(right, seen.length)}%`, `${right} of ${seen.length} seen`),
+    ...examList.filter(e => cover[e.id]).map(e => tile(`${e.short} covered`, `${pct(cover[e.id].seen, cover[e.id].tot)}%`, `${cover[e.id].s} of ${cover[e.id].n} questions · ${fmtDate(e.date)}`)),
+    tile('Answers', A.length.toLocaleString(), `${days} ${days === 1 ? 'day' : 'days'} of studying`),
+    tile('Time answering', fmtDur(study), `median ${Math.round(median(A.map(a => a.ms || 0))/1000)} s per question`),
+  );
+}
+function median(xs){ const s = xs.filter(x => x > 0).sort((a,b) => a-b); return s.length ? s[s.length >> 1] : 0 }
+
+// ---------- completion over time (lead chart + per-subject small multiples) ----------
+// Three step series over one time axis: questions in the bank (from git history / first answers, via
+// /api/proctor/question-history), questions she has seen, and how many of those are right on her latest try.
+const SERIES = [
+  { key:'bank',  color:'--series-3', name:'Questions in the bank', short:'Bank' },
+  { key:'seen',  color:'--series-1', name:'Seen',                  short:'Seen' },
+  { key:'right', color:'--series-2', name:'Right on latest try',   short:'Right' },
+];
+function timeline(A, Q, keep){
+  const ev = [];
+  for (const q of D.questions) if (keep(q)) {
+    const t = HIST?.added?.[q.id] ? new Date(HIST.added[q.id]) : null;
+    ev.push({ t: t && !isNaN(t) ? t : null, add: q.id });
+  }
+  for (const a of A) if (Q[a.qid] && keep(Q[a.qid])) ev.push({ t: a.t, a });
+  const known = ev.filter(e => e.t), start = known.length ? new Date(Math.min(...known.map(e => +e.t))) : new Date();
+  for (const e of ev) if (!e.t) e.t = start;            // no history: treat as there from the start
+  ev.sort((x, y) => x.t - y.t || (x.add ? -1 : 0) - (y.add ? -1 : 0));
+  const latest = {}, pts = [{ t: start, bank: 0, seen: 0, right: 0 }];
+  let bank = 0, seen = 0, right = 0;
+  for (const e of ev) {
+    if (e.add) bank++;
+    else { const prev = latest[e.a.qid]; if (!prev) seen++; if (prev?.correct) right--; if (e.a.correct) right++; latest[e.a.qid] = e.a }
+    const p = pts[pts.length-1];
+    if (+p.t === +e.t) Object.assign(p, { bank, seen, right }); else pts.push({ t: e.t, bank, seen, right });
+  }
+  return pts;
+}
+function niceStep(max, n){ const raw = Math.max(1, max) / n, mag = 10 ** Math.floor(Math.log10(raw)); return [1, 2, 5, 10].map(m => m * mag).find(s => s >= raw) }
+
+// Draws one step chart into box. opts: x0, x1, H, small (no direct labels, fewer ticks), label (aria).
+function stepChart(box, pts, opts){
+  box.innerHTML = '';
+  const series = HIST ? SERIES : SERIES.slice(1);
+  const W = Math.max(opts.small ? 220 : 320, box.clientWidth), small = opts.small || W < 560;
+  const H = opts.H, M = { l: opts.small ? 34 : 44, r: small ? 10 : 84, t: 12, b: 26 };
+  const top = Math.max(...pts.map(p => Math.max(p.bank, p.seen))), tickStep = niceStep(top, opts.small ? 3 : 5), yMax = Math.ceil(Math.max(1, top) / tickStep) * tickStep;
+  const { x0, x1 } = opts;
+  const X = t => M.l + (W - M.l - M.r) * ((+t - x0) / (x1 - x0 || 1));
+  const Y = v => H - M.b - (H - M.t - M.b) * (v / yMax);
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role:'img', 'aria-label': opts.label }, box);
+  for (let v = 0; v <= yMax; v += tickStep) { el('line', { class:'grid', x1:M.l, x2:W-M.r, y1:Y(v), y2:Y(v) }, svg); el('text', { x:M.l-6, y:Y(v)+4, 'text-anchor':'end' }, svg).textContent = v }
+  // day ticks at midnight; label every day if there's room
+  const d = new Date(x0); d.setHours(24,0,0,0);
+  const pxDay = (W - M.l - M.r) * 864e5 / (x1 - x0 || 1), every = Math.max(1, Math.ceil((opts.small ? 44 : 70) / pxDay));
+  for (let i = 0; +d < x1; d.setDate(d.getDate()+1), i++) {
+    el('line', { class:'axis', x1:X(d), x2:X(d), y1:H-M.b, y2:H-M.b+5 }, svg);
+    if (i % every === 0) el('text', { x:X(d)+3, y:H-M.b+17 }, svg).textContent = opts.small ? d.toLocaleDateString([], { month:'numeric', day:'numeric' }) : fmtDay(d);
+  }
+  el('line', { class:'axis', x1:M.l, x2:W-M.r, y1:H-M.b, y2:H-M.b }, svg);
+  for (const ex of EXAMS) if (+ex.t > x0 && +ex.t < x1) {
+    el('line', { x1:X(ex.t), x2:X(ex.t), y1:M.t, y2:H-M.b, stroke:css('--rule'), 'stroke-dasharray':'4 4', 'stroke-width':1 }, svg);
+    if (!opts.small) el('text', { x:X(ex.t)+5, y:M.t+10 }, svg).textContent = ex.label;
+  }
+  if (!HIST) {  // no history: fall back to a flat "in the bank today" reference
+    const n = D.questions.length;
+    el('line', { x1:M.l, x2:W-M.r, y1:Y(n), y2:Y(n), stroke:css('--axis'), 'stroke-dasharray':'2 4' }, svg);
+  }
+  // run every line from the left edge (at zero until this subject's first question) to now
+  const all = [...(+pts[0].t > x0 ? [{ t: new Date(x0), bank: 0, seen: 0, right: 0 }] : []), ...pts, { ...pts[pts.length-1], t: new Date(x1) }];
+  const path = key => all.map((p,i) => (i ? `H${X(p.t).toFixed(1)}V${Y(p[key]).toFixed(1)}` : `M${X(p.t).toFixed(1)},${Y(p[key]).toFixed(1)}`)).join('');
+  for (const s of series) el('path', { d: path(s.key), fill:'none', stroke:css(s.color), 'stroke-width':2, 'stroke-linejoin':'round' }, svg);
+  const lastP = all[all.length-1];
+  if (!small) {
+    // direct labels at the line ends, pushed apart so they never overlap
+    const lab = series.map(s => ({ s, y: Y(lastP[s.key]) + 4 })).sort((a,b) => a.y - b.y);
+    for (let i = 1; i < lab.length; i++) lab[i].y = Math.max(lab[i].y, lab[i-1].y + 13);
+    const over = lab[lab.length-1].y - (H - M.b); if (over > 0) lab.forEach(l => l.y -= over);
+    for (const { s, y } of lab) { const tx = el('text', { x:W-M.r+8, y }, svg); tx.textContent = `${s.short} ${lastP[s.key]}`; tx.style.fill = css('--ink') }
+  }
+  // crosshair + tooltip
+  const hair = el('line', { y1:M.t, y2:H-M.b, stroke:css('--axis'), 'stroke-width':1, visibility:'hidden' }, svg);
+  const dots = series.map(s => el('circle', { r: opts.small ? 4 : 5, fill:css(s.color), stroke:css('--surface'), 'stroke-width':2, visibility:'hidden' }, svg));
+  const tip = tooltip(box);
+  const hit = el('rect', { x:M.l, y:M.t, width:W-M.l-M.r, height:H-M.t-M.b, fill:'transparent' }, svg);
+  const move = ev => {
+    const r = svg.getBoundingClientRect(), mx = (ev.clientX - r.left) * (W / r.width);
+    const t = Math.max(x0, Math.min(x1, x0 + (mx - M.l) / (W - M.l - M.r) * (x1 - x0)));
+    let i = 0; while (i + 1 < all.length && +all[i+1].t <= t) i++;
+    const p = all[i], px = X(t);
+    hair.setAttribute('x1', px); hair.setAttribute('x2', px); hair.setAttribute('visibility', 'visible');
+    series.forEach((s, j) => { dots[j].setAttribute('cx', px); dots[j].setAttribute('cy', Y(p[s.key])); dots[j].setAttribute('visibility', 'visible') });
+    tip.show(px * r.width / W, Y(Math.max(p.bank, p.seen)) * r.height / H,
+      `<b>${esc(fmtTime(new Date(t)))}</b>` + series.map(s => `<br><span class="k" style="background:var(${s.color})"></span>${s.name} ${p[s.key]}`).join(''));
+  };
+  hit.addEventListener('pointermove', move); hit.addEventListener('pointerdown', move);
+  hit.addEventListener('pointerleave', () => { hair.setAttribute('visibility','hidden'); dots.forEach(d => d.setAttribute('visibility','hidden')); tip.hide() });
+}
+function legendFor(target){
+  const series = HIST ? SERIES : SERIES.slice(1);
+  target.replaceChildren(...series.map(s => h('span', {}, Object.assign(h('i'), { style:`background:var(${s.color})` }), s.name)));
+}
+let RANGE = null;
+function renderCompletion(A, Q){
+  const pts = timeline(A, Q, () => true);
+  RANGE = { x0: +pts[0].t, x1: Math.max(Date.now(), +pts[pts.length-1].t) };
+  const box = $('#comp-chart'), last = pts[pts.length-1];
+  stepChart(box, pts, { ...RANGE, H: box.clientWidth < 560 ? 240 : 300,
+    label: `Questions in the bank grew to ${last.bank}; ${STATIC ? 'you have' : 'she has'} seen ${last.seen}, with ${last.right} right on the latest try.` });
+  legendFor($('#comp-legend'));
+}
+
+let BYSUB = 'course';
+function renderSubjects(A, Q){
+  const groups = new Map();
+  if (BYSUB === 'course') {
+    const courses = [...new Set(D.questions.map(q => q.course))].sort((a,b) => (a === 'Patient Care' ? -1 : b === 'Patient Care' ? 1 : a.localeCompare(b)));
+    for (const c of courses) groups.set(c, q => q.course === c);
+  } else {
+    const chs = [...new Set(D.questions.filter(q => q.course === 'Patient Care').map(q => q.chapter || 'Other'))]
+      .sort((a,b) => { const x = chapterKey(a), y = chapterKey(b); return x[0]-y[0] || x[1]-y[1] || x[2].localeCompare(y[2]) });
+    for (const c of chs) groups.set(c, q => q.course === 'Patient Care' && (q.chapter || 'Other') === c);
+  }
+  const grid = $('#sub-grid'); grid.innerHTML = '';
+  const boxes = [];
+  for (const [name, keep] of groups) {
+    const pts = timeline(A, Q, keep), last = pts[pts.length-1];
+    const chart = h('div', { class:'chart' });
+    grid.append(h('div', { class:'panel' },
+      h('div', { class:'panel-h' }, h('h3', {}, name),
+        h('span', { class:'num' }, `${last.seen}/${last.bank} seen` + (last.seen ? ` · ${pct(last.right, last.seen)}% right` : ''))),
+      chart));
+    boxes.push([chart, pts, name, last]);
+  }
+  // draw after layout so each panel knows its width
+  for (const [chart, pts, name, last] of boxes)
+    stepChart(chart, pts, { ...RANGE, H: 150, small: true, label: `${name}: ${last.bank} questions, ${last.seen} seen, ${last.right} right.` });
+  legendFor($('#sub-legend'));
+  document.querySelectorAll('#sub-toggle button').forEach(b => b.setAttribute('aria-pressed', b.dataset.by === BYSUB));
+}
+document.querySelectorAll('#sub-toggle button').forEach(b => b.onclick = () => { BYSUB = b.dataset.by; D && render() });
+
+// ---------- chapter meters ----------
+const chapterKey = c => { const m = /^Ch\s*(\d+)/.exec(c || ''); return m ? [0, +m[1], c] : [1, 0, c || ''] };
+function renderMeters(A, Q){
+  const last = {}; for (const a of A) last[a.qid] = a;
+  const groups = {};
+  for (const q of D.questions) { const g = (groups[q.course] ||= {}); const c = (g[q.chapter || 'Other'] ||= { total:0, seen:0, right:0 }); c.total++; if (last[q.id]) { c.seen++; if (last[q.id].correct) c.right++ } }
+  const out = [];
+  const order = Object.keys(groups).sort((a,b) => (a === 'Patient Care' ? -1 : b === 'Patient Care' ? 1 : a.localeCompare(b)));
+  for (const course of order) {
+    out.push(h('h3', {class:'course-h'}, course));
+    const chs = Object.entries(groups[course]).sort((a,b) => { const x = chapterKey(a[0]), y = chapterKey(b[0]); return x[0]-y[0] || x[1]-y[1] || x[2].localeCompare(y[2]) });
+    for (const [name, c] of chs) {
+      const bar = h('div', {class:'meter', role:'img', 'aria-label':`${name}: ${c.seen} of ${c.total} seen`}, Object.assign(h('i'), { style:`width:${pct(c.seen, c.total)}%` }));
+      out.push(h('span', {class:'name'}, name), bar, h('span', {class:'num'}, `${c.seen}/${c.total} seen` + (c.seen ? ` · ${pct(c.right, c.seen)}% right` : '')));
+    }
+  }
+  $('#meters').replaceChildren(...out);
+}
+
+// ---------- days ----------
+function dayBuckets(A){
+  const first = new Date(A[0].t); first.setHours(0,0,0,0);
+  const lastD = new Date(Math.max(Date.now(), +A[A.length-1].t)); lastD.setHours(0,0,0,0);
+  const days = [];
+  for (const d = new Date(first); +d <= +lastD; d.setDate(d.getDate()+1)) days.push({ d: new Date(d), key: dayKey(d), n: 0, right: 0, ms: 0 });
+  const byKey = Object.fromEntries(days.map(x => [x.key, x]));
+  for (const a of A) { const b = byKey[dayKey(a.t)]; if (b) { b.n++; if (a.correct) b.right++; b.ms += Math.min(a.ms || 0, 5*60000) } }
+  return days;
+}
+function barChart(box, items, { value, label, tipHtml, max, fmt = v => v, color = '--series-1' }){
+  box.innerHTML = '';
+  const W = Math.max(300, box.clientWidth), H = 220, M = { l: 40, r: 8, t: 14, b: 28 };
+  const top = max ?? Math.max(5, ...items.map(value)), nice = top <= 10 ? 10 : Math.ceil(top / (top > 200 ? 100 : top > 50 ? 25 : 10)) * (top > 200 ? 100 : top > 50 ? 25 : 10);
+  const Y = v => H - M.b - (H - M.t - M.b) * (v / nice);
+  const svg = el('svg', { viewBox:`0 0 ${W} ${H}`, role:'img' }, box);
+  for (let i = 0; i <= 4; i++) { const v = nice * i / 4; el('line', { class:'grid', x1:M.l, x2:W-M.r, y1:Y(v), y2:Y(v) }, svg); el('text', { x:M.l-6, y:Y(v)+4, 'text-anchor':'end' }, svg).textContent = fmt(v) }
+  const slot = (W - M.l - M.r) / items.length, bw = Math.min(42, slot * 0.62);
+  const tip = tooltip(box);
+  items.forEach((it, i) => {
+    const v = value(it), cx = M.l + slot * (i + 0.5);
+    if (v != null && v > 0) {
+      const y = Y(v), hgt = H - M.b - y, r = Math.min(4, hgt, bw/2);
+      // rounded top, square at the baseline
+      el('path', { d:`M${cx-bw/2},${H-M.b}V${y+r}Q${cx-bw/2},${y} ${cx-bw/2+r},${y}H${cx+bw/2-r}Q${cx+bw/2},${y} ${cx+bw/2},${y+r}V${H-M.b}Z`, fill:css(color) }, svg);
+    }
+    if (items.length <= 14 || i % Math.ceil(items.length / 10) === 0) el('text', { x:cx, y:H-M.b+16, 'text-anchor':'middle' }, svg).textContent = label(it);
+    const hit = el('rect', { x:cx-slot/2, y:M.t, width:slot, height:H-M.t-M.b, fill:'transparent' }, svg);
+    hit.addEventListener('pointerenter', () => { const r = svg.getBoundingClientRect(); tip.show(cx * r.width / W, Y(v || 0) * r.height / H, tipHtml(it)) });
+    hit.addEventListener('pointerleave', () => tip.hide());
+  });
+  el('line', { class:'axis', x1:M.l, x2:W-M.r, y1:H-M.b, y2:H-M.b }, svg);
+}
+function renderDays(A){
+  barChart($('#day-chart'), dayBuckets(A), {
+    value: d => d.n, label: d => fmtDay(d.d),
+    tipHtml: d => `<b>${esc(fmtDay(d.d))}</b><br>${d.n} answers` + (d.n ? `<br>${pct(d.right, d.n)}% right · ${fmtDur(d.ms)}` : ''),
+  });
+}
+function renderAccuracy(A){
+  const days = dayBuckets(A).map(d => ({ ...d, acc: d.n >= 5 ? Math.round(100 * d.right / d.n) : null }));
+  barChart($('#acc-chart'), days, {
+    value: d => d.acc, label: d => fmtDay(d.d), max: 100, fmt: v => v + '%',
+    tipHtml: d => `<b>${esc(fmtDay(d.d))}</b><br>` + (d.acc == null ? (d.n ? `Only ${d.n} answers` : 'No studying') : `${d.acc}% right (${d.right} of ${d.n})`),
+  });
+}
+
+// ---------- day × hour heatmap ----------
+function renderHeat(A){
+  const box = $('#heat-chart'); box.innerHTML = '';
+  const days = dayBuckets(A), grid = {};
+  for (const a of A) { const k = dayKey(a.t) + '|' + a.t.getHours(); grid[k] = (grid[k] || 0) + 1 }
+  const hours = A.map(a => a.t.getHours()), h0 = Math.max(0, Math.min(...hours) - 1), h1 = Math.min(23, Math.max(...hours) + 1);
+  const max = Math.max(...Object.values(grid));
+  const W = Math.max(320, box.clientWidth), cols = h1 - h0 + 1, M = { l: 70, r: 4, t: 18, b: 4 };
+  const cw = (W - M.l - M.r) / cols, ch = Math.min(28, Math.max(18, cw * 0.8)), H = M.t + M.b + ch * days.length;
+  const svg = el('svg', { viewBox:`0 0 ${W} ${H}`, role:'img', 'aria-label':'Answers by day and hour' }, box);
+  const blue = css('--series-1'), surf = css('--surface');
+  const shade = n => n ? `color-mix(in srgb, ${blue} ${Math.round(18 + 82 * n / max)}%, ${surf})` : css('--track');
+  for (let hr = h0; hr <= h1; hr++) if (cols <= 12 || hr % 2 === 0) el('text', { x:M.l + cw * (hr - h0) + cw/2, y:12, 'text-anchor':'middle' }, svg).textContent = hr === 0 ? '12a' : hr < 12 ? hr + 'a' : hr === 12 ? '12p' : (hr - 12) + 'p';
+  const tip = tooltip(box);
+  days.forEach((d, r) => {
+    el('text', { x:M.l - 8, y:M.t + ch * r + ch/2 + 4, 'text-anchor':'end' }, svg).textContent = fmtDay(d.d);
+    for (let hr = h0; hr <= h1; hr++) {
+      const n = grid[d.key + '|' + hr] || 0, x = M.l + cw * (hr - h0), y = M.t + ch * r;
+      const cell = el('rect', { x:x+1, y:y+1, width:Math.max(1, cw-2), height:ch-2, rx:3, fill:shade(n) }, svg);
+      cell.addEventListener('pointerenter', () => { const b = svg.getBoundingClientRect(), hl = x => `${x % 12 || 12} ${x < 12 ? 'am' : 'pm'}`;
+        tip.show((x + cw/2) * b.width / W, y * b.height / H, `<b>${esc(fmtDay(d.d))}, ${hl(hr)}–${hl((hr + 1) % 24)}</b><br>${n} answers`) });
+      cell.addEventListener('pointerleave', () => tip.hide());
+    }
+  });
+  $('#heat-legend').replaceChildren(h('span', {}, 'Fewer'), ...[0.15, 0.4, 0.7, 1].map(f => Object.assign(h('i', {class:'sq'}), { style:`background:${shade(Math.max(1, Math.round(f * max)))}` })), h('span', {}, `More (busiest hour: ${max} answers)`));
+}
+
+// ---------- sessions table ----------
+function renderSessions(A, Q){
+  const by = {};
+  for (const a of A) (by[a.session || dayKey(a.t)] ||= []).push(a);
+  const rows = Object.values(by).map(list => {
+    const start = list[0].t, end = list[list.length-1].t, right = list.filter(a => a.correct).length;
+    const courses = [...new Set(list.map(a => Q[a.qid]?.course).filter(Boolean))];
+    return { start, len: end - start + (list[list.length-1].ms || 0), n: list.length, right, med: median(list.map(a => a.ms || 0)), courses };
+  }).sort((a,b) => b.start - a.start);
+  $('#sessions').replaceChildren(...rows.map(s => h('tr', {},
+    h('td', {}, fmtTime(s.start)), h('td', {class:'n'}, fmtDur(s.len)), h('td', {class:'n'}, s.n),
+    h('td', {class:'n'}, `${s.right} (${pct(s.right, s.n)}%)`), h('td', {class:'n'}, `${Math.round(s.med/1000)} s`), h('td', {}, s.courses.join(', ')))));
+}
+
+let resizeT = 0;
+addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => D && render(), 150) });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => D && render());
+load();
+</script>
+</body>
+</html>
