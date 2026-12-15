@@ -1,9 +1,9 @@
 {
   "mode": "static",
   "title": "MIRS Study Aid",
-  "version": "db26c2ae19c4",
+  "version": "493d13c8fe4e",
   "history": "7624cfea4902",
   "sync": "https://mri-quiz-sync.lexpotts.workers.dev",
-  "built": "2026-12-15T01:32:26.982Z",
+  "built": "2026-12-15T01:39:08.710Z",
   "questions": 1287
 }

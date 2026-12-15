@@ -135,6 +135,8 @@ section{display:flex;flex-direction:column;gap:12px}
 /* exam checkboxes for the smart mix: a chip with a real checkbox inside */
 #exam-weights{display:flex;flex-direction:column;gap:10px}
 #exam-weights[hidden]{display:none}
+#focus-weak{display:flex;flex-direction:column;gap:10px}
+#focus-weak[hidden]{display:none}
 .check-chip{display:inline-flex;align-items:center;gap:8px;user-select:none}
 .check-chip input{width:16px;height:16px;margin:0;accent-color:var(--accent);cursor:pointer}
 .check-chip:has(input:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
@@ -206,6 +208,10 @@ section{display:flex;flex-direction:column;gap:12px}
         <div class="label" id="exam-weights-label">Weight the smart mix for</div>
         <div class="row" id="exam-checks" role="group" aria-labelledby="exam-weights-label"></div>
         <p class="topic-key">Questions likely on the ticked exams come first, with a nudge toward whichever exam is soonest. Untick every exam to order by missed and new only.</p>
+      </div>
+      <div id="focus-weak" hidden>
+        <div class="row"><label class="chip check-chip"><input type="checkbox" id="focus-box"> Your weak chapters first</label></div>
+        <p class="topic-key" id="focus-note"></p>
       </div>
       <div class="label">How many</div>
       <div class="row" id="counts">
@@ -543,6 +549,7 @@ function renderPicker(){
     ? (n ? `${n} new ${n===1?'question':'questions'} you haven't answered yet` : 'No new questions here. You\'ve answered them all.')
     : `${n} questions match`;
   if (!sel.topics.size && n) $('#pool-note').textContent += sel.chapters.size ? ` (${sel.chapters.size} ${sel.chapters.size===1?'chapter':'chapters'}, all topics)` : ' (all topics)';
+  renderFocus();
 }
 for (const b of document.querySelectorAll('#modes .chip')) b.onclick = () => { sel.mode=b.dataset.mode; document.querySelectorAll('#modes .chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); renderPicker(); renderExamChecks(); };
 for (const b of document.querySelectorAll('#counts .chip')) b.onclick = () => { sel.n=+b.dataset.n; document.querySelectorAll('#counts .chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); };
@@ -578,6 +585,41 @@ function weightOf(q){
   let m = 0; for (const e of activeExams()) m = Math.max(m, (v.by[e.id] || 0) * soonness(e)); return m;
 }
 const weightsOn = () => !!WEIGHTS && (!WMETA?.exams || activeExams().length > 0);
+
+// ---------- weak chapters first (only for Mer) ----------
+// Shown only for her: on the LAN copy when quizzing as Mer, on the static site when the name typed in is the one
+// that unlocked her history (kept only in her browser as quiz-sync-name, so her name is never in this file).
+// Each chapter's first-try miss rate, pulled toward her overall rate (FOCUS_SHRINK answers' worth, like the
+// analytics readiness), relative to that overall rate, is a factor of 0.6–2.5 on the smart-mix score: a chapter
+// she misses twice as often as usual comes up about twice as readily. Chapters she hasn't tried stay at ×1.
+const FOCUS_SHRINK = 5;
+const isHer = () => STATIC ? !!syncName() && who() === syncName() : who().toLowerCase() === 'mer';
+const focusOn = () => isHer() && store.get('quiz-focus-weak', 'on') === 'on';
+const chapKey = q => q.course + ' | ' + (q.chapter || q.topic);
+function weakness(){
+  const first = {}; for (const h of HISTORY) if (h.who === who() && !(h.qid in first)) first[h.qid] = h.correct;
+  const byId = new Map(BANK.map(q => [q.id, q])), g = new Map(); let n = 0, wrong = 0;
+  for (const [id, c] of Object.entries(first)) {
+    const q = byId.get(id); if (!q) continue;
+    const k = chapKey(q); if (!g.has(k)) g.set(k, { name: q.chapter || q.topic, course: q.course, seen: 0, wrong: 0 });
+    const x = g.get(k); x.seen++; n++; if (!c) { x.wrong++; wrong++ }
+  }
+  const mAll = (wrong + 1) / (n + 2);
+  for (const x of g.values()) x.f = Math.max(0.6, Math.min(2.5, ((x.wrong + FOCUS_SHRINK * mAll) / (x.seen + FOCUS_SHRINK)) / mAll));
+  return g;
+}
+function renderFocus(){
+  const smart = sel.mode === 'smart' || sel.mode === 'smart-new';
+  $('#focus-weak').hidden = !(isHer() && smart);
+  if ($('#focus-weak').hidden) return;
+  const box = $('#focus-box'); box.checked = focusOn();
+  box.onchange = () => { store.set('quiz-focus-weak', box.checked ? 'on' : 'off'); renderFocus() };
+  const inPool = new Set(pool().map(chapKey)), g = weakness();
+  const top = [...g.entries()].filter(([k, x]) => inPool.has(k) && x.f >= 1.08).sort((a, b) => b[1].f - a[1].f).slice(0, 4);
+  $('#focus-note').textContent = !box.checked ? 'Off: the smart mix ignores which chapters you miss most.'
+    : top.length ? 'Coming up more: ' + top.map(([, x]) => `${x.name} (${Math.round(100 * (x.seen - x.wrong) / x.seen)}% right on first tries, ×${x.f.toFixed(1)})`).join(', ') + '.'
+    : 'No chapter in this selection stands out as weak yet.';
+}
 const examDate = (d, opt) => new Date(d + 'T12:00:00').toLocaleDateString([], opt);
 function labelSmartChips(){
   const all = WMETA?.exams, act = activeExams();
@@ -624,7 +666,8 @@ function pickRound(p){
     if (weightsOn()) {
       // Need × exam likelihood (for the ticked exams), with a little randomness so rounds vary. A likely exam
       // question not yet seen can outrank an unlikely one that was missed; weight 0 comes last.
-      const score = q => need(q) * ((weightOf(q) ?? 50) + 10) * (0.85 + Math.random() * 0.3);
+      const weak = focusOn() ? weakness() : null, focus = q => weak?.get(chapKey(q))?.f ?? 1;
+      const score = q => need(q) * ((weightOf(q) ?? 50) + 10) * focus(q) * (0.85 + Math.random() * 0.3);
       const s = new Map(p.map(q => [q.id, score(q)]));
       p = p.sort((a,b) => s.get(b.id) - s.get(a.id));
     } else {
