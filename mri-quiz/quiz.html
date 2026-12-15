@@ -298,6 +298,17 @@ const $ = s => document.querySelector(s);
 const store = { get(k,d){try{return localStorage.getItem(k)??d}catch{return d}}, set(k,v){try{localStorage.setItem(k,v)}catch{}} };
 let BANK = [], HISTORY = [];
 let sel = { course: 'all', chapters: new Set(), topics: new Set(), mode: 'smart', n: 10 };
+// A link can open the quiz with a course and chapters already picked (the analytics page's "Quiz it"):
+// quiz.html#course=Patient%20Care&chapter=Ch%204%20Ethics%20%26%20law. Applied once, then the hash is cleared.
+let presetDone = false;
+function applyPreset(){
+  presetDone = true;
+  const p = new URLSearchParams(location.hash.slice(1)), course = p.get('course');
+  if (!course || !BANK.some(q => q.course === course)) return;
+  sel.course = course; sel.topics.clear();
+  sel.chapters = new Set(p.getAll('chapter').filter(c => BANK.some(q => q.course === course && q.chapter === c)));
+  try { history.replaceState(null, '', location.pathname + location.search) } catch {}
+}
 // "Ch 1–2 …" < "Ch 3 …" < "Ch 10 …"; lectures without a number sort alphabetically after.
 const chapterKey = c => { const m = /^Ch\s*(\d+)/.exec(c || ''); return m ? [0, +m[1], c] : [1, 0, c || ''] };
 const byChapter = (a, b) => { const x = chapterKey(a), y = chapterKey(b); return x[0]-y[0] || x[1]-y[1] || x[2].localeCompare(y[2]) };
@@ -478,6 +489,7 @@ async function load(){
 }
 
 function renderPicker(){
+  if (!presetDone && BANK.length) applyPreset();
   const courses = ['all', ...new Set(BANK.map(q=>q.course))];
   const c = $('#courses'); c.innerHTML='';
   for (const name of courses){

@@ -95,6 +95,22 @@ td.n{font-variant-numeric:tabular-nums;font-family:var(--font-mono);font-size:.8
 .seg button+button{border-left:1px solid var(--line)}
 .seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--ink);font-weight:700}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px}
+/* exam readiness: one block per upcoming exam */
+.exam{display:flex;flex-direction:column;gap:10px;padding-top:16px;border-top:1px solid var(--line)}
+.exam:first-child{border-top:0;padding-top:4px}
+.exam-h{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.exam-h h3{margin:0}
+.exam-h .when{font:500 .8rem var(--font-mono);color:var(--muted)}
+.score{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px}
+.score b{font:700 2.2rem/1 var(--font-display);font-variant-numeric:tabular-nums}
+.score span{color:var(--muted)}
+.rbar{position:relative;height:10px;border-radius:5px;background:var(--track);max-width:520px}
+.rbar .band{position:absolute;top:0;bottom:0;border-radius:5px;background:color-mix(in srgb,var(--series-1) 35%,var(--track))}
+.rbar .mark{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;border-radius:2px;background:var(--series-1)}
+.rscale{display:flex;justify-content:space-between;max-width:520px;font:500 .7rem var(--font-mono);color:var(--muted)}
+.facts{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.9rem}
+.facts .gap{color:var(--series-2)}
+td.risk{font-weight:700}
 </style>
 </head>
 <body>
@@ -113,6 +129,12 @@ td.n{font-variant-numeric:tabular-nums;font-family:var(--font-mono);font-size:.8
 
   <section id="main" hidden>
     <div class="tiles" id="tiles"></div>
+
+    <div class="card" id="ready-card" hidden>
+      <h2>Exam readiness</h2>
+      <p class="lede" data-you="A rough predicted score for each upcoming exam, from your FIRST try at each question (a repeat is easier, so later tries overstate what you know), weighted by how likely each chapter is to be on the exam. Chapters you haven't tried count at your average for that exam. The table shows where the most points are at stake: a big chapter you miss often, or haven't seen.">A rough predicted score for each upcoming exam, from her FIRST try at each question (a repeat is easier, so later tries overstate what she knows), weighted by how likely each chapter is to be on the exam. Chapters she hasn't tried count at her average for that exam. The table shows where the most points are at stake: a big chapter she misses often, or hasn't seen.</p>
+      <div id="ready"></div>
+    </div>
 
     <div class="card">
       <h2>Completion over time</h2>
@@ -285,7 +307,7 @@ function render(){
   const A = answers();
   if (!A.length) { $('#tiles').replaceChildren(h('p', {class:'empty'}, 'No answers yet.')); return }
   const Q = Object.fromEntries(D.questions.map(q => [q.id, q]));
-  renderTiles(A, Q); renderCompletion(A, Q); renderSubjects(A, Q); renderMeters(A, Q);
+  renderTiles(A, Q); renderReadiness(A, Q); renderCompletion(A, Q); renderSubjects(A, Q); renderMeters(A, Q);
   renderDays(A); renderAccuracy(A); renderHeat(A); renderSessions(A, Q);
 }
 
@@ -311,6 +333,85 @@ function renderTiles(A, Q){
   );
 }
 function median(xs){ const s = xs.filter(x => x > 0).sort((a,b) => a-b); return s.length ? s[s.length >> 1] : 0 }
+
+// ---------- exam readiness ----------
+// For each upcoming exam in weights/current.json. Questions are grouped by the section they count under on that exam
+// (weights sec[exam]: a chapter, or a physics block). A section's share of the exam is the model's expected share
+// (meta.exams[].sections) when it gives one, so a block with few bank questions still counts for its quarter;
+// otherwise it is the section's share of the exam's total question weight.
+// Predicted score = Σ share × p(section), where p is her first-try accuracy in that section, pulled toward her
+// first-try accuracy across the whole exam by SHRINK pretend tries (so 2 lucky answers don't read as 100%, and an
+// untried chapter counts at her exam average). The range (~90%) adds the uncertainty of each chapter's estimate to
+// the luck of drawing ITEMS questions on the day. Rough on purpose: the page says so.
+const SHRINK = 5, ITEMS = 100, MIN_TRIED = 10;
+function renderReadiness(A, Q){
+  const card = $('#ready-card'), box = $('#ready');
+  const exams = (WMETA?.exams || []).filter(e => e.id && e.id !== 'all');
+  if (!WEIGHTS || !exams.length) { card.hidden = true; return }
+  const first = {}, last = {};
+  for (const a of A) if (Q[a.qid]) { first[a.qid] ??= a; last[a.qid] = a }   // A is oldest first
+  const you = STATIC ? 'you' : 'she', your = STATIC ? 'your' : 'her';
+  const quizHref = (course, chapters) => (STATIC ? 'quiz.html' : '/quiz') + '#' + new URLSearchParams([['course', course], ...[...chapters].map(c => ['chapter', c])]);
+  const blocks = [];
+  for (const ex of exams) {
+    const qs = D.questions.filter(q => WEIGHTS[q.id]?.by?.[ex.id] > 0); if (!qs.length) continue;
+    const wt = q => WEIGHTS[q.id].by[ex.id], W = qs.reduce((s, q) => s + wt(q), 0);
+    const tried = qs.filter(q => first[q.id]);
+    const fr = tried.filter(q => first[q.id].correct).length, lr = tried.filter(q => last[q.id].correct).length;
+    const seenW = tried.reduce((s, q) => s + wt(q), 0);
+    const days = ex.date ? Math.round((new Date(ex.date + 'T00:00:00') - new Date(new Date().toDateString())) / 864e5) : null;
+    const when = ex.date ? new Date(ex.date + 'T12:00:00').toLocaleDateString([], { weekday:'short', month:'numeric', day:'numeric' }) + (days === 0 ? ' · today' : days === 1 ? ' · tomorrow' : days > 1 ? ` · in ${days} days` : '') : 'date TBD';
+    const head = h('div', {class:'exam-h'}, h('h3', {}, ex.exam || ex.short), h('span', {class:'when'}, when));
+    if (tried.length < MIN_TRIED) {
+      blocks.push(h('div', {class:'exam'}, head, h('p', {class:'muted small'},
+        `Not enough first tries yet for a prediction: ${tried.length} of ${qs.length} questions answered (${MIN_TRIED} needed). `,
+        h('a', {href: STATIC ? 'quiz.html' : '/quiz'}, 'Quiz some'), ` with the smart mix set to ${ex.short || 'this exam'}.`)));
+      continue;
+    }
+    const pAll = (fr + 1) / (tried.length + 2);
+    const groups = new Map(), group = k => groups.get(k) || groups.set(k, { name: k, course: null, chapters: new Set(), w: 0, n: 0, seen: 0, right: 0 }).get(k);
+    for (const q of qs) {
+      const g = group(WEIGHTS[q.id].sec?.[ex.id] || q.chapter || q.topic || q.course);
+      g.course ??= q.course; if (q.chapter) g.chapters.add(q.chapter);
+      g.w += wt(q); g.n++; if (first[q.id]) { g.seen++; if (first[q.id].correct) g.right++ }
+    }
+    const S = ex.sections;
+    if (S) for (const k of Object.keys(S)) group(k);   // a section with no bank questions still counts, at her average
+    let pred = 0, v = 0;
+    for (const g of groups.values()) {
+      g.share = S ? (S[g.name] || 0) : g.w / W; g.p = (g.right + SHRINK * pAll) / (g.seen + SHRINK);
+      g.risk = 100 * g.share * (1 - g.p);
+      pred += g.share * g.p; v += g.share ** 2 * g.p * (1 - g.p) / (g.seen + SHRINK);
+    }
+    v += pred * (1 - pred) / ITEMS;
+    const sd = Math.sqrt(v), lo = Math.max(0, pred - 1.645 * sd), hi = Math.min(1, pred + 1.645 * sd);
+    const P = x => Math.round(100 * x);
+    const bar = h('div', {class:'rbar', role:'img', 'aria-label':`Predicted ${P(pred)}%, likely between ${P(lo)}% and ${P(hi)}%`},
+      Object.assign(h('i', {class:'band'}), { style:`left:${100*lo}%;width:${100*(hi-lo)}%` }),
+      Object.assign(h('i', {class:'mark'}), { style:`left:${100*pred}%` }));
+    const firstPct = P(fr / tried.length), lastPct = P(lr / tried.length);
+    const facts = h('div', {class:'facts'},
+      h('span', {}, `First try: ${firstPct}% right on ${tried.length} questions`),
+      h('span', {class: lastPct - firstPct >= 10 ? 'gap' : ''}, `Latest try: ${lastPct}%` + (lastPct > firstPct ? ` (+${lastPct - firstPct} from repeats)` : '')),
+      h('span', {}, `Seen ${P(seenW / W)}% of the likely material`));
+    const top = [...groups.values()].sort((a, b) => b.risk - a.risk).slice(0, 6);
+    const table = h('div', {class:'tablewrap'}, h('table', {},
+      h('thead', {}, h('tr', {}, ...['Where the points are', 'Share of exam', 'Seen', 'First try', 'Points at risk', ''].map(t => h('th', {}, t)))),
+      h('tbody', {}, ...top.map(g => h('tr', {},
+        h('td', {}, g.name),
+        h('td', {class:'n'}, `${P(g.share)}%`),
+        h('td', {class:'n'}, `${g.seen}/${g.n}`),
+        h('td', {class:'n'}, g.seen ? `${P(g.right / g.seen)}%` : '—'),
+        h('td', {class:'n risk', title:`About ${g.risk.toFixed(1)} of every 100 exam points: ${P(g.share)}% of the exam × ${P(1 - g.p)}% expected misses`}, g.risk.toFixed(1)),
+        h('td', {}, g.chapters.size ? h('a', {href: quizHref(g.course, g.chapters)}, 'Quiz it') : ''))))));
+    blocks.push(h('div', {class:'exam'}, head,
+      h('div', {class:'score'}, h('b', {}, `${P(pred)}%`), h('span', {}, `predicted · likely ${P(lo)}–${P(hi)}%`)),
+      bar, h('div', {class:'rscale'}, h('span', {}, '0'), h('span', {}, '50'), h('span', {}, '100')), facts, table,
+      h('p', {class:'small muted'}, `Points at risk: of every 100 points on this exam, about how many ${you} would lose in that chapter at ${your} first-try rate. A chapter with nothing seen counts at ${your} average, so seeing it can move it either way.`)));
+  }
+  card.hidden = !blocks.length;
+  box.replaceChildren(...blocks);
+}
 
 // ---------- completion over time (lead chart + per-subject small multiples) ----------
 // Three step series over one time axis: questions in the bank (from git history / first answers, via
